@@ -1,6 +1,6 @@
 // Generic offline OFX host runner for AC Suite (Phase 0).
 
-// Loads build\DistanceGradation.ofx.bundle\Contents\Win64\DistanceGradation.ofx,
+// Loads the OFX plugin passed via --plugin,
 
 // checks plugin metadata/parameters, renders test images and verifies pixels.
 
