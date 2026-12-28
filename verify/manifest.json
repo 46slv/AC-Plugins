@@ -1,0 +1,10 @@
+{
+  "schema": "ac-verify-manifest/v1",
+  "manifestId": "ac-plugins-all-v1",
+  "components": [
+    {"id": "animecomp-suite", "path": "animecomp-suite", "manifest": ".pi/verify-manifest.json"},
+    {"id": "distance-gradation", "path": "distance-gradation", "manifest": ".pi/verify-manifest.json"},
+    {"id": "celrestore", "path": "celrestore", "manifest": ".pi/verify-manifest.json"},
+    {"id": "ac-colorkey-smoother", "path": "ac-colorkey-smoother", "manifest": ".pi/verify-manifest.json"}
+  ]
+}

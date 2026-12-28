@@ -1,0 +1,217 @@
+-- AnimeComp TargetGrad Fuse (DCTL, P1-7)
+-- Category: AnimeComp. Linear/Radial gradient repainted onto targeted pixels.
+
+FuRegisterClass("AnimeComp_TargetGrad", CT_Tool, {
+    REGS_Name = "AC TargetGrad",
+    REGS_Category = "AnimeComp",
+    REGS_ToolTip = "AC TargetGrad (Linear/Radial gradient on targeted color)",
+    REG_Icon = "",
+    REG_NoTile = true,
+    REG_NoToolMenu = false,
+})
+
+function Create()
+    self:AddInput("Input", "Input", {
+        LINK_Main = edef("Input"),
+        INP_ID = "Input",
+        LINKID_DataType = "Image",
+        LINK_Max = 1,
+    })
+    self:AddInput("GradMode", "Grad Mode", {
+        LINK_Main = 1, INP_ID = "GradMode", INPN_Default = 0,
+        INPID_InputControl = "ComboControl",
+        INP_Integer = true,
+        INP_ComboBox = true,
+        INP_ComboBoxValues = {"Linear", "Radial"},
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("StartX", "Start X", {
+        LINK_Main = 1, INP_ID = "StartX", INPN_Default = 0.0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 1.0, INP_Integer = false, INP_Scaled = true,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("StartY", "Start Y", {
+        LINK_Main = 1, INP_ID = "StartY", INPN_Default = 0.0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 1.0, INP_Integer = false, INP_Scaled = true,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("EndX", "End X", {
+        LINK_Main = 1, INP_ID = "EndX", INPN_Default = 1.0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 1.0, INP_Integer = false, INP_Scaled = true,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("EndY", "End Y", {
+        LINK_Main = 1, INP_ID = "EndY", INPN_Default = 1.0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 1.0, INP_Integer = false, INP_Scaled = true,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("StartColor", "Start Color", {
+        LINK_Main = 1, INP_ID = "StartColor", INPN_Default = {1.0, 0.8, 0.2},
+        INPID_InputControl = "ColorControl",
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("EndColor", "End Color", {
+        LINK_Main = 1, INP_ID = "EndColor", INPN_Default = {0.1, 0.2, 0.8},
+        INPID_InputControl = "ColorControl",
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("Gamma", "Gamma", {
+        LINK_Main = 1, INP_ID = "Gamma", INPN_Default = 1.0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.1, INP_MaxScale = 5.0, INP_Integer = false, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("TargetAll", "Target All", {
+        LINK_Main = 1, INP_ID = "TargetAll", INPN_Default = 1,
+        INPID_InputControl = "CheckboxControl",
+        INP_Integer = true,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("TargetColor", "Target Color", {
+        LINK_Main = 1, INP_ID = "TargetColor", INPN_Default = {1.0, 1.0, 1.0},
+        INPID_InputControl = "ColorControl",
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("ColorTolerance", "Color Tolerance", {
+        LINK_Main = 1, INP_ID = "ColorTolerance", INPN_Default = 0.08,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 1.0, INP_Integer = false, INP_Scaled = true,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("Opacity", "Opacity", {
+        LINK_Main = 1, INP_ID = "Opacity", INPN_Default = 1.0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 1.0, INP_Integer = false, INP_Scaled = true,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("BlendMode", "Blend Mode", {
+        LINK_Main = 1, INP_ID = "BlendMode", INPN_Default = 0,
+        INPID_InputControl = "ComboControl",
+        INP_Integer = true,
+        INP_ComboBox = true,
+        INP_ComboBoxValues = {"Normal", "Screen", "Add", "Multiply"},
+        ICS_ControlPage = "Controls",
+    })
+    self:AddOutput("Output", "Output", {
+        LINK_Main = 1,
+        INP_ID = "Output",
+        LINKID_DataType = "Image",
+    })
+end
+
+local DCTLKernel = [==[
+__KERNEL__ void target_grad(__IMAGE__ fg, sampler_t sampler,
+    int gradMode, float startX, float startY, float endX, float endY,
+    float startR, float startG, float startB, float endR, float endG, float endB,
+    float gamma, int targetAll, float targetR, float targetG, float targetB,
+    float colorTolerance, float opacity, int blendMode,
+    float imgW, float imgH,
+    out __IMAGE__ dst)
+{
+    float4 f = read_imagef(fg, sampler, coords);
+    float fa = clamp(f.w, 0.0, 1.0);
+    float4 outpx;
+    if (opacity <= 0.0) {
+        outpx = f;
+        if (outpx.w <= 0.0) outpx = (float4)(0.0, 0.0, 0.0, 0.0);
+        write_imagef(dst, coords, outpx);
+        return;
+    }
+    // Normalized coordinates (0..1), matching the core implementation.
+    float iw = max(imgW - 1.0, 1.0);
+    float ih = max(imgH - 1.0, 1.0);
+    float u = coords.x / iw;
+    float v = coords.y / ih;
+    float3 fs = (fa > 1e-7) ? (f.xyz / fa) : (float3)(0.0, 0.0, 0.0);
+    float m = 0.0;
+    if (fa > 0.0) {
+        if (targetAll != 0) {
+            m = fa;
+        } else {
+            float d = max(abs(fs.x - targetR), max(abs(fs.y - targetG), abs(fs.z - targetB)));
+            if (d <= colorTolerance) m = fa;
+        }
+    }
+    float t = 0.0;
+    float dx = endX - startX;
+    float dy = endY - startY;
+    if (gradMode == 1) {
+        float r = max(1e-4, sqrt(dx * dx + dy * dy));
+        float2 dd = (float2)(u - startX, v - startY);
+        t = clamp(sqrt(dd.x * dd.x + dd.y * dd.y) / r, 0.0, 1.0);
+    } else {
+        float len2 = max(1e-6, dx * dx + dy * dy);
+        t = clamp(((u - startX) * dx + (v - startY) * dy) / len2, 0.0, 1.0);
+    }
+    t = pow(t, max(gamma, 0.05));
+    float3 gc = mix((float3)(startR, startG, startB), (float3)(endR, endG, endB), t);
+    gc = max(gc, 0.0);
+    float tt = clamp(m, 0.0, 1.0) * clamp(opacity, 0.0, 1.0);
+    float3 blended = fs;
+    if (blendMode == 0) blended = gc;                                     // Normal
+    else if (blendMode == 1) blended = 1.0 - (1.0 - fs) * (1.0 - gc);     // Screen
+    else if (blendMode == 2) blended = fs + gc;                           // Add
+    else blended = fs * gc;                                               // Multiply
+    float3 res = fs * (1.0 - tt) + blended * tt;
+    outpx = (fa <= 0.0) ? (float4)(0.0, 0.0, 0.0, 0.0) : (float4)(max(res, 0.0) * fa, fa);
+    if (!isfinite(outpx.x)) outpx.x = 0.0;
+    if (!isfinite(outpx.y)) outpx.y = 0.0;
+    if (!isfinite(outpx.z)) outpx.z = 0.0;
+    if (!isfinite(outpx.w)) outpx.w = 0.0;
+    outpx.w = clamp(outpx.w, 0.0, 1.0);
+    if (outpx.w <= 0.0) { outpx.xyz = 0.0; outpx.w = 0.0; }
+    write_imagef(dst, coords, outpx);
+}
+]==]
+
+function Process(req)
+    local img = self.Input:GetValue(req)
+    if not img then return end
+    local function num(id, def)
+        local v = self[id]:GetValue(req)
+        if v == nil then return def end
+        return v
+    end
+    local function color(id, dr, dg, db)
+        local c = self[id]:GetValue(req)
+        local r, g, b = dr, dg, db
+        if c then
+            if c.R then r, g, b = c.R, c.G, c.B
+            elseif type(c) == "table" then r, g, b = c[1] or dr, c[2] or dg, c[3] or db end
+        end
+        return r, g, b
+    end
+    local gradMode = math.floor(num("GradMode", 0))
+    local startX = num("StartX", 0.0)
+    local startY = num("StartY", 0.0)
+    local endX = num("EndX", 1.0)
+    local endY = num("EndY", 1.0)
+    local sr, sg, sb = color("StartColor", 1.0, 0.8, 0.2)
+    local er, eg, eb = color("EndColor", 0.1, 0.2, 0.8)
+    local gamma = num("Gamma", 1.0)
+    local targetAll = math.floor(num("TargetAll", 1))
+    local tr, tg, tb = color("TargetColor", 1.0, 1.0, 1.0)
+    local tol = num("ColorTolerance", 0.08)
+    local opacity = num("Opacity", 1.0)
+    local blendMode = math.floor(num("BlendMode", 0))
+    local imgW = img.Width or 1920
+    local imgH = img.Height or 1080
+    local ok, node = pcall(function()
+        return DVIPComputeNode({Name = "AnimeCompTargetGradDCTL", Kernel = DCTLKernel})
+    end)
+    if ok and node then
+        local outimg = node:Process(req, img, gradMode, startX, startY, endX, endY,
+            sr, sg, sb, er, eg, eb, gamma, targetAll, tr, tg, tb, tol, opacity, blendMode,
+            imgW, imgH)
+        if outimg then
+            self.Output:Set(req, outimg)
+            return
+        end
+    end
+    -- CPU fallback: pass foreground through unchanged (premultiplied-safe).
+    self.Output:Set(req, img)
+end

@@ -1,0 +1,8 @@
+build/
+tests/fixtures/png/
+*.rgba32f
+*.user
+*.suo
+.vs/
+__pycache__/
+*.pyc

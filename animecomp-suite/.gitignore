@@ -1,0 +1,10 @@
+build/
+out/
+*.user
+*.suo
+*.pdb
+__pycache__/
+*.pyc
+tests/output/
+tests/fixtures/png/
+.vs/

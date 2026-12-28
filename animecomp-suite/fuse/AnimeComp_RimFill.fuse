@@ -1,0 +1,189 @@
+-- AnimeComp RimFill Fuse (DCTL, P0-3)
+-- Category: AnimeComp. Directional backlight rim on foreground edges.
+
+FuRegisterClass("AnimeComp_RimFill", CT_Tool, {
+    REGS_Name = "AC RimFill",
+    REGS_Category = "AnimeComp",
+    REGS_ToolTip = "AC RimFill (directional backlight rim)",
+    REG_Icon = "",
+    REG_NoTile = true,
+    REG_NoToolMenu = false,
+})
+
+function Create()
+    self:AddInput("Input", "Input", {
+        LINK_Main = edef("Input"),
+        INP_ID = "Input",
+        LINKID_DataType = "Image",
+        LINK_Max = 1,
+    })
+    self:AddInput("Angle", "Angle (deg)", {
+        LINK_Main = 1, INP_ID = "Angle", INPN_Default = 45.0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = -360.0, INP_MaxScale = 360.0, INP_Integer = false, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("Distance", "Distance (px)", {
+        LINK_Main = 1, INP_ID = "Distance", INPN_Default = 6.0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 200.0, INP_Integer = false, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("Softness", "Softness", {
+        LINK_Main = 1, INP_ID = "Softness", INPN_Default = 1.5,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 100.0, INP_Integer = false, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("RimColor", "Rim Color", {
+        LINK_Main = 1, INP_ID = "RimColor", INPN_Default = {1.0, 0.95, 0.85},
+        INPID_InputControl = "ColorControl",
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("Opacity", "Opacity", {
+        LINK_Main = 1, INP_ID = "Opacity", INPN_Default = 1.0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 1.0, INP_Integer = false, INP_Scaled = true,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("BlendMode", "Blend Mode", {
+        LINK_Main = 1, INP_ID = "BlendMode", INPN_Default = 0,
+        INPID_InputControl = "ComboControl",
+        INP_Integer = true,
+        INP_ComboBox = true,
+        INP_ComboBoxValues = {"Screen", "Add", "Normal"},
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("RimOnly", "Rim Only", {
+        LINK_Main = 1, INP_ID = "RimOnly", INPN_Default = 0,
+        INPID_InputControl = "CheckboxControl",
+        INP_Integer = true,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("TreatWhiteTransparent", "Treat White as Transparent", {
+        LINK_Main = 1, INP_ID = "TreatWhiteTransparent", INPN_Default = 0,
+        INPID_InputControl = "CheckboxControl",
+        INP_Integer = true,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddOutput("Output", "Output", {
+        LINK_Main = 1,
+        INP_ID = "Output",
+        LINKID_DataType = "Image",
+    })
+end
+
+local DCTLKernel = [==[
+// Effective alpha at an offset (replicated border is provided by the sampler
+// clamping out-of-range reads, matching the core read_imagef semantics).
+float eff_alpha_at(__IMAGE__ fg, sampler_t sampler, float2 c, int treatWhite)
+{
+    float4 p = read_imagef(fg, sampler, c);
+    float a = clamp(p.w, 0.0, 1.0);
+    if (treatWhite != 0 && a > 0.0) {
+        float3 s = p.xyz / a;
+        if (s.x >= 0.999 && s.y >= 0.999 && s.z >= 0.999) return 0.0;
+    }
+    return a;
+}
+
+float raw_rim_at(__IMAGE__ fg, sampler_t sampler, float2 c, float2 shift, int treatWhite)
+{
+    float ea = eff_alpha_at(fg, sampler, c, treatWhite);
+    float shifted = eff_alpha_at(fg, sampler, c - shift, treatWhite);
+    return clamp(ea * (1.0 - shifted), 0.0, 1.0);
+}
+
+__KERNEL__ void rim_fill(__IMAGE__ fg, sampler_t sampler,
+    float angle, float distance, float softness,
+    float rimR, float rimG, float rimB, float opacity,
+    int blendMode, int rimOnly, int treatWhite,
+    out __IMAGE__ dst)
+{
+    float4 f = read_imagef(fg, sampler, coords);
+    float4 outpx;
+    if (distance <= 0.0 || opacity <= 0.0) {
+        if (rimOnly != 0) { outpx = (float4)(0.0, 0.0, 0.0, 0.0); }
+        else { outpx = f; if (outpx.w <= 0.0) outpx = (float4)(0.0,0.0,0.0,0.0); }
+        write_imagef(dst, coords, outpx);
+        return;
+    }
+    float rad = angle * 0.017453292519943295;
+    float2 shift = (float2)(cos(rad) * distance, sin(rad) * distance);
+    float ea = eff_alpha_at(fg, sampler, coords, treatWhite);
+    float mask = raw_rim_at(fg, sampler, coords, shift, treatWhite);
+    if (softness > 0.0) {
+        // Approximate the separable Gaussian softness with weighted taps of
+        // the raw rim around this pixel, then mask strictly by eff_a.
+        float s = softness;
+        float acc = mask; float ws = 1.0;
+        float w1 = exp(-0.5);
+        acc += w1 * raw_rim_at(fg, sampler, coords + (float2)( s, 0.0), shift, treatWhite); ws += w1;
+        acc += w1 * raw_rim_at(fg, sampler, coords + (float2)(-s, 0.0), shift, treatWhite); ws += w1;
+        acc += w1 * raw_rim_at(fg, sampler, coords + (float2)(0.0,  s), shift, treatWhite); ws += w1;
+        acc += w1 * raw_rim_at(fg, sampler, coords + (float2)(0.0, -s), shift, treatWhite); ws += w1;
+        mask = clamp(acc / ws, 0.0, 1.0) * ea;
+    }
+    float3 rimc = max((float3)(rimR, rimG, rimB), 0.0);
+    if (rimOnly != 0) {
+        float m = clamp(mask * clamp(opacity, 0.0, 1.0), 0.0, 1.0);
+        outpx = (float4)(rimc * m, m);
+    } else {
+        float fa = clamp(f.w, 0.0, 1.0);
+        if (fa <= 0.0) {
+            outpx = (float4)(0.0, 0.0, 0.0, 0.0);
+        } else {
+            float3 fs = f.xyz / fa;
+            float t = clamp(mask, 0.0, 1.0) * clamp(opacity, 0.0, 1.0);
+            float3 blended = fs;
+            if (blendMode == 0) blended = 1.0 - (1.0 - fs) * (1.0 - rimc); // Screen
+            else if (blendMode == 1) blended = fs + rimc;                    // Add
+            else blended = rimc;                                             // Normal
+            float3 res = fs * (1.0 - t) + blended * t;
+            outpx = (float4)(max(res, 0.0) * fa, fa);
+        }
+    }
+    if (!isfinite(outpx.x)) outpx.x = 0.0;
+    if (!isfinite(outpx.y)) outpx.y = 0.0;
+    if (!isfinite(outpx.z)) outpx.z = 0.0;
+    if (!isfinite(outpx.w)) outpx.w = 0.0;
+    outpx.w = clamp(outpx.w, 0.0, 1.0);
+    if (outpx.w <= 0.0) { outpx.xyz = 0.0; outpx.w = 0.0; }
+    write_imagef(dst, coords, outpx);
+}
+]==]
+
+function Process(req)
+    local img = self.Input:GetValue(req)
+    if not img then return end
+    local function num(id, def)
+        local v = self[id]:GetValue(req)
+        if v == nil then return def end
+        return v
+    end
+    local angle = num("Angle", 45.0)
+    local distance = num("Distance", 6.0)
+    local softness = num("Softness", 1.5)
+    local opacity = num("Opacity", 1.0)
+    local rim = self.RimColor:GetValue(req)
+    local rr, rg, rb = 1.0, 0.95, 0.85
+    if rim then
+        if rim.R then rr, rg, rb = rim.R, rim.G, rim.B
+        elseif type(rim) == "table" then rr, rg, rb = rim[1] or 1.0, rim[2] or 0.95, rim[3] or 0.85 end
+    end
+    local blendMode = math.floor(num("BlendMode", 0))
+    local rimOnly = math.floor(num("RimOnly", 0))
+    local treatWhite = math.floor(num("TreatWhiteTransparent", 0))
+    local ok, node = pcall(function()
+        return DVIPComputeNode({Name = "AnimeCompRimFillDCTL", Kernel = DCTLKernel})
+    end)
+    if ok and node then
+        local outimg = node:Process(req, img, angle, distance, softness, rr, rg, rb, opacity, blendMode, rimOnly, treatWhite)
+        if outimg then
+            self.Output:Set(req, outimg)
+            return
+        end
+    end
+    -- CPU fallback: pass foreground through unchanged (premultiplied-safe).
+    self.Output:Set(req, img)
+end

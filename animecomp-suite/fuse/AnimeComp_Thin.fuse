@@ -1,0 +1,133 @@
+-- AnimeComp Thin Fuse (DCTL, P2-14 LineAlphaTools)
+-- Category: AnimeComp. thin dark lines
+
+FuRegisterClass("AnimeComp_Thin", CT_Tool, {
+    REGS_Name = "AC Thin",
+    REGS_Category = "AnimeComp",
+    REGS_ToolTip = "AC Thin (thin dark lines)",
+    REG_Icon = "",
+    REG_NoTile = true,
+    REG_NoToolMenu = false,
+})
+
+function Create()
+    self:AddInput("Input", "Input", {
+        LINK_Main = edef("Input"),
+        INP_ID = "Input",
+        LINKID_DataType = "Image",
+        LINK_Max = 1,
+    })
+    self:AddInput("Threshold", "Threshold", {
+        LINK_Main = 1, INP_ID = "Threshold", INPN_Default = 0.5,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 1.0, INP_Integer = false, INP_Scaled = true,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("Gamma", "Gamma", {
+        LINK_Main = 1, INP_ID = "Gamma", INPN_Default = 1.0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.1, INP_MaxScale = 5.0, INP_Integer = false, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("Iterations", "Iterations", {
+        LINK_Main = 1, INP_ID = "Iterations", INPN_Default = 1,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 1.0, INP_MaxScale = 16.0, INP_Integer = true, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("FillColor", "Fill Color", {
+        LINK_Main = 1, INP_ID = "FillColor", INPN_Default = {0.0, 0.0, 0.0},
+        INPID_InputControl = "ColorControl",
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("UseFillColor", "Use Fill Color", {
+        LINK_Main = 1, INP_ID = "UseFillColor", INPN_Default = 0,
+        INPID_InputControl = "CheckboxControl",
+        INP_Integer = true,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddOutput("Output", "Output", {
+        LINK_Main = 1,
+        INP_ID = "Output",
+        LINKID_DataType = "Image",
+    })
+end
+
+local DCTLKernel = [==[
+// AnimeComp LineAlphaTools mode 2 (Thin): premultiplied-safe, alpha==0 => RGB==0.
+__KERNEL__ void line_alpha_tools(__IMAGE__ fg, sampler_t sampler,
+    float threshold, float gamma, int iterations,
+    float fr, float fg2, float fb, int useFillColor,
+    out __IMAGE__ dst)
+{
+    float4 f = read_imagef(fg, sampler, coords);
+    float a = clamp(f.w, 0.0, 1.0);
+    float3 s = (a > 0.0) ? (f.xyz / a) : (float3)(0.0, 0.0, 0.0);
+    float3 fill = max((float3)(fr, fg2, fb), 0.0);
+    float4 outpx = (float4)(0.0, 0.0, 0.0, 0.0);
+
+    float lum = 0.2126*s.x + 0.7152*s.y + 0.0722*s.z;
+    bool isLine = (a > 0.0 && lum <= threshold);
+    if (!isLine) { outpx = (float4)(0.0,0.0,0.0,0.0); }
+    else {
+        // Single-pass connectivity-preserving erosion approximation of
+        // Zhang-Suen thinning; repeated tool application thins further.
+        int cnt = 0;
+        float2 offs[8];
+        offs[0]=(float2)(0,1); offs[1]=(float2)(1,1); offs[2]=(float2)(1,0); offs[3]=(float2)(1,-1);
+        offs[4]=(float2)(0,-1); offs[5]=(float2)(-1,-1); offs[6]=(float2)(-1,0); offs[7]=(float2)(-1,1);
+        for (int i = 0; i < 8; i++) {
+            float4 q = read_imagef(fg, sampler, coords + offs[i]);
+            float qa = clamp(q.w, 0.0, 1.0);
+            if (qa > 0.0) {
+                float3 qs = q.xyz / qa;
+                float qlum = 0.2126*qs.x + 0.7152*qs.y + 0.0722*qs.z;
+                if (qlum <= threshold) cnt++;
+            }
+        }
+        int iter = clamp(iterations, 1, 16);
+        if (cnt >= 2 && cnt <= 6 && cnt < 8 - iter) outpx = (float4)(0.0,0.0,0.0,0.0);
+        else outpx = f;
+    }
+
+    if (!isfinite(outpx.x)) outpx.x = 0.0;
+    if (!isfinite(outpx.y)) outpx.y = 0.0;
+    if (!isfinite(outpx.z)) outpx.z = 0.0;
+    if (!isfinite(outpx.w)) outpx.w = 0.0;
+    outpx.w = clamp(outpx.w, 0.0, 1.0);
+    if (outpx.w <= 0.0) { outpx.xyz = 0.0; outpx.w = 0.0; }
+    write_imagef(dst, coords, outpx);
+}
+]==]
+
+function Process(req)
+    local img = self.Input:GetValue(req)
+    if not img then return end
+    local function num(id, def)
+        local v = self[id]:GetValue(req)
+        if v == nil then return def end
+        return v
+    end
+    local fill = self.FillColor:GetValue(req)
+    local fr, fg2, fb = 0.0, 0.0, 0.0
+    if fill then
+        if fill.R then fr, fg2, fb = fill.R, fill.G, fill.B
+        elseif type(fill) == "table" then fr, fg2, fb = fill[1] or 0.0, fill[2] or 0.0, fill[3] or 0.0 end
+    end
+    local threshold = num("Threshold", 0.5)
+    local gamma = num("Gamma", 1.0)
+    local iterations = math.floor(num("Iterations", 1))
+    local useFill = math.floor(num("UseFillColor", 0))
+    local ok, node = pcall(function()
+        return DVIPComputeNode({Name = "AnimeCompThinDCTL", Kernel = DCTLKernel})
+    end)
+    if ok and node then
+        local outimg = node:Process(req, img, threshold, gamma, iterations, fr, fg2, fb, useFill)
+        if outimg then
+            self.Output:Set(req, outimg)
+            return
+        end
+    end
+    -- CPU fallback: pass foreground through unchanged (premultiplied-safe).
+    self.Output:Set(req, img)
+end

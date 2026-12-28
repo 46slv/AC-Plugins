@@ -1,0 +1,19 @@
+Distance Gradation
+Copyright 2026 DistanceGradation contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product implements the "Distance Gradation" pipeline as an original
+C++17 / OpenFX implementation, based on the documented behavior of the
+following Apache-2.0 licensed works:
+
+  - OLM Digital, Inc. R&D Division, "OLM Distance Gradation" (OLM OpenTools)
+    https://www.olm.co.jp/post/distance-gradation
+    Licensed under the Apache License, Version 2.0.
+
+  - onmokoworks/OLM-for-mac
+    https://github.com/onmokoworks/OLM-for-mac
+    Licensed under the Apache License, Version 2.0.
+    Used as an algorithm reference only; no source code was copied.
+
+No third-party source code is included.

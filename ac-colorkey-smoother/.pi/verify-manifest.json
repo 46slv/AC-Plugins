@@ -1,0 +1,47 @@
+{
+  "schema": "ac-verify-manifest/v1",
+  "manifestId": "ac-colorkey-smoother-v2-cuda",
+  "assertionScanPaths": ["tests/contract_tests.cpp", "tests/ofx_host_test.cpp"],
+  "checks": [
+    {
+      "id": "configure",
+      "required": true,
+      "command": ["cmake", "-S", ".", "-B", "build", "-G", "Visual Studio 16 2019", "-A", "x64"],
+      "cwd": ".",
+      "timeoutMs": 180000,
+      "expected": { "exitCode": 0 }
+    },
+    {
+      "id": "build",
+      "required": true,
+      "command": ["cmake", "--build", "build", "--config", "Release"],
+      "cwd": ".",
+      "timeoutMs": 300000,
+      "expected": { "exitCode": 0 }
+    },
+    {
+      "id": "contract-tests",
+      "required": true,
+      "command": ["build\\Release\\ac_contract_tests.exe"],
+      "cwd": ".",
+      "timeoutMs": 120000,
+      "expected": { "exitCode": 0, "stdoutIncludes": ["ALL AC CONTRACT TESTS PASSED"] }
+    },
+    {
+      "id": "bundles-exist",
+      "required": true,
+      "command": ["pwsh", "-NoProfile", "-Command", "if (-not (Test-Path 'build/ACColorKey.ofx.bundle/Contents/Win64/ACColorKey.ofx')) { Write-Output 'ACColorKey MISSING'; exit 1 }; if (-not (Test-Path 'build/ACSmoother.ofx.bundle/Contents/Win64/ACSmoother.ofx')) { Write-Output 'ACSmoother MISSING'; exit 1 }; Write-Output 'BOTH BUNDLES OK'"],
+      "cwd": ".",
+      "timeoutMs": 60000,
+      "expected": { "exitCode": 0, "stdoutIncludes": ["BOTH BUNDLES OK"] }
+    },
+    {
+      "id": "ofx-host-test-cuda",
+      "required": true,
+      "command": ["build\\Release\\ac_ofx_host_test.exe", "--require-cuda"],
+      "cwd": ".",
+      "timeoutMs": 120000,
+      "expected": { "exitCode": 0, "stdoutIncludes": ["ALL AC OFX HOST TESTS PASSED"] }
+    }
+  ]
+}

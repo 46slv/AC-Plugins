@@ -1,0 +1,63 @@
+{
+  "schema": "ac-verify-manifest/v1",
+  "manifestId": "celrestore-v1",
+  "assertionScanPaths": ["tests/contract_tests.cpp", "tests/gate_check.py"],
+  "checks": [
+    {
+      "id": "configure",
+      "required": true,
+      "command": ["cmake", "-S", ".", "-B", "build", "-G", "Visual Studio 16 2019", "-A", "x64"],
+      "cwd": ".",
+      "timeoutMs": 180000,
+      "expected": { "exitCode": 0 }
+    },
+    {
+      "id": "build",
+      "required": true,
+      "command": ["cmake", "--build", "build", "--config", "Release"],
+      "cwd": ".",
+      "timeoutMs": 300000,
+      "expected": { "exitCode": 0 }
+    },
+    {
+      "id": "contract-tests",
+      "required": true,
+      "command": ["build\\Release\\celrestore_contract_tests.exe"],
+      "cwd": ".",
+      "timeoutMs": 120000,
+      "expected": { "exitCode": 0, "stdoutIncludes": ["ALL CELRESTORE CONTRACT TESTS PASSED"] }
+    },
+    {
+      "id": "generate-fixtures",
+      "required": true,
+      "command": ["python", "tests/fixtures/generate_fixtures.py"],
+      "cwd": ".",
+      "timeoutMs": 60000,
+      "expected": { "exitCode": 0, "stdoutIncludes": ["FIXTURES GENERATED"] }
+    },
+    {
+      "id": "ofx-host-test",
+      "required": true,
+      "command": ["python", "tests/harness/verify_suite.py"],
+      "cwd": ".",
+      "timeoutMs": 180000,
+      "expected": { "exitCode": 0, "stdoutIncludes": ["CELRESTORE VERIFY PASSED"] }
+    },
+    {
+      "id": "independent-gate",
+      "required": true,
+      "command": ["python", "tests/gate_check.py"],
+      "cwd": ".",
+      "timeoutMs": 180000,
+      "expected": { "exitCode": 0, "stdoutIncludes": ["ALL CELRESTORE INDEPENDENT GATE CHECKS PASSED"] }
+    },
+    {
+      "id": "bundle-exists",
+      "required": true,
+      "command": ["pwsh", "-NoProfile", "-Command", "if (-not (Test-Path 'build/CelRestore.ofx.bundle/Contents/Win64/CelRestore.ofx')) { Write-Output 'BUNDLE MISSING'; exit 1 }; if (-not (Test-Path 'build/Release/ofx_host_runner.exe')) { Write-Output 'RUNNER MISSING'; exit 1 }; if (-not (Test-Path 'build/Release/celrestore_contract_tests.exe')) { Write-Output 'TESTS MISSING'; exit 1 }; Write-Output 'CELRESTORE ARTIFACTS OK'"],
+      "cwd": ".",
+      "timeoutMs": 60000,
+      "expected": { "exitCode": 0, "stdoutIncludes": ["CELRESTORE ARTIFACTS OK"] }
+    }
+  ]
+}

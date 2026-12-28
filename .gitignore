@@ -1,0 +1,9 @@
+build/
+**/build/
+__pycache__/
+*.pyc
+verify-results.json
+*.log
+*.drp
+Thumbs.db
+.DS_Store

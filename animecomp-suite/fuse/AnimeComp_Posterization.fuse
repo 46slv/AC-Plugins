@@ -1,0 +1,91 @@
+-- AnimeComp Posterization Fuse (DCTL, P3-19)
+-- Category: AnimeComp. Posterizes straight RGB to N levels, alpha preserved.
+-- Uses CT_Tool (required in DaVinci Resolve Fusion).
+
+FuRegisterClass("AnimeComp_Posterization", CT_Tool, {
+    REGS_Name = "AC Posterization",
+    REGS_Category = "AnimeComp",
+    REGS_ToolTip = "AC Posterization (levels, alpha preserved)",
+    REG_Icon = "",
+    REG_NoTile = true,
+    REG_NoToolMenu = false,
+})
+
+function Create()
+    self:AddInput("Input", "Input", {
+        LINK_Main = edef("Input"),
+        INP_ID = "Input",
+        LINKID_DataType = "Image",
+        LINK_Max = 1,
+    })
+    self:AddInput("Levels", "Levels", {
+        LINK_Main = 1, INP_ID = "Levels", INPN_Default = 6,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 2.0, INP_MaxScale = 64.0, INP_Integer = true, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("Opacity", "Opacity", {
+        LINK_Main = 1, INP_ID = "Opacity", INPN_Default = 1.0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 1.0, INP_Integer = false, INP_Scaled = true,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddOutput("Output", "Output", {
+        LINK_Main = 1,
+        INP_ID = "Output",
+        LINKID_DataType = "Image",
+    })
+end
+
+local DCTLKernel = [==[
+// Posterization DCTL kernel (AnimeComp): quantize straight RGB.
+__KERNEL__ void posterization(__IMAGE__ fg, sampler_t sampler, int levels, float opacity, out __IMAGE__ dst)
+{
+    float4 f = read_imagef(fg, sampler, coords);
+    float a = clamp(f.w, 0.0, 1.0);
+    float4 outpx;
+    if (a <= 0.0) {
+        outpx = (float4)(0.0, 0.0, 0.0, 0.0);
+        write_imagef(dst, coords, outpx);
+        return;
+    }
+    int lv = clamp(levels, 2, 64);
+    float inv = 1.0 / (float)(lv - 1);
+    float3 s = clamp(f.xyz / a, 0.0, 1.0);
+    float3 q = floor(s * (float)(lv - 1) + 0.5) * inv;
+    float op = clamp(opacity, 0.0, 1.0);
+    float3 blended = s * (1.0 - op) + q * op;
+    outpx = (float4)(blended * a, a);
+    if (!isfinite(outpx.x)) outpx.x = 0.0;
+    if (!isfinite(outpx.y)) outpx.y = 0.0;
+    if (!isfinite(outpx.z)) outpx.z = 0.0;
+    if (!isfinite(outpx.w)) outpx.w = 0.0;
+    outpx.w = clamp(outpx.w, 0.0, 1.0);
+    if (outpx.w <= 0.0) { outpx.xyz = 0.0; outpx.w = 0.0; }
+    write_imagef(dst, coords, outpx);
+}
+]==]
+
+function Process(req)
+    local img = self.Input:GetValue(req)
+    if not img then return end
+    local function num(id, def)
+        local v = self[id]:GetValue(req)
+        if v == nil then return def end
+        return v
+    end
+    local levels = math.floor(num("Levels", 6))
+    local opacity = num("Opacity", 1.0)
+    local ok, node = pcall(function()
+        return DVIPComputeNode({Name = "AnimeCompPosterizationDCTL", Kernel = DCTLKernel})
+    end)
+    if ok and node then
+        local outimg = node:Process(req, img, levels, opacity)
+        if outimg then
+            self.Output:Set(req, outimg)
+            return
+        end
+    end
+    -- CPU fallback: pass foreground through unchanged (premultiplied-safe).
+    self.Output:Set(req, img)
+end

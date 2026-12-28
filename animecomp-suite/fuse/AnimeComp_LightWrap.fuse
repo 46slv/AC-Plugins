@@ -1,0 +1,190 @@
+-- AnimeComp Light Wrap Fuse (DCTL, P0-2)
+-- Category: AnimeComp. Wraps bright Background light inside foreground edges.
+
+FuRegisterClass("AnimeComp_LightWrap", CT_Tool, {
+    REGS_Name = "AC Light Wrap",
+    REGS_Category = "AnimeComp",
+    REGS_ToolTip = "AC Light Wrap (BG highlight wrap inside FG)",
+    REG_Icon = "",
+    REG_NoTile = true,
+    REG_NoToolMenu = false,
+})
+
+function Create()
+    self:AddInput("Input", "Input", {
+        LINK_Main = edef("Input"),
+        INP_ID = "Input",
+        LINKID_DataType = "Image",
+        LINK_Max = 1,
+    })
+    self:AddInput("Background", "Background", {
+        LINK_Main = 2,
+        INP_ID = "Background",
+        LINKID_DataType = "Image",
+        LINK_Max = 1,
+        INP_Required = false,
+    })
+    self:AddInput("WrapWidth", "Wrap Width (px)", {
+        LINK_Main = 1, INP_ID = "WrapWidth", INPN_Default = 12.0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 200.0, INP_Integer = false, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("Intensity", "Intensity", {
+        LINK_Main = 1, INP_ID = "Intensity", INPN_Default = 0.75,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 5.0, INP_Integer = false, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("LumaThreshold", "Luma Threshold", {
+        LINK_Main = 1, INP_ID = "LumaThreshold", INPN_Default = 0.2,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 1.0, INP_Integer = false, INP_Scaled = true,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("BgBlur", "BG Blur (px)", {
+        LINK_Main = 1, INP_ID = "BgBlur", INPN_Default = 6.0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 100.0, INP_Integer = false, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("TintColor", "Tint Color", {
+        LINK_Main = 1, INP_ID = "TintColor", INPN_Default = {1.0, 1.0, 1.0},
+        INPID_InputControl = "ColorControl",
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("BlendMode", "Blend Mode", {
+        LINK_Main = 1, INP_ID = "BlendMode", INPN_Default = 0,
+        INPID_InputControl = "ComboControl",
+        INP_Integer = true,
+        INP_ComboBox = true,
+        INP_ComboBoxValues = {"Screen", "Add", "Normal"},
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("WrapOnly", "Wrap Only", {
+        LINK_Main = 1, INP_ID = "WrapOnly", INPN_Default = 0,
+        INPID_InputControl = "CheckboxControl",
+        INP_Integer = true,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddOutput("Output", "Output", {
+        LINK_Main = 1,
+        INP_ID = "Output",
+        LINKID_DataType = "Image",
+    })
+end
+
+local DCTLKernel = [==[
+__KERNEL__ void light_wrap(__IMAGE__ fg, __IMAGE__ bg, sampler_t sampler,
+    float wrapWidth, float intensity, float lumaThreshold, float bgBlur,
+    float tintR, float tintG, float tintB, int blendMode, int wrapOnly,
+    out __IMAGE__ dst)
+{
+    float4 f = read_imagef(fg, sampler, coords);
+    float fa = clamp(f.w, 0.0, 1.0);
+    float4 outpx;
+    if (wrapWidth <= 0.0 || intensity <= 0.0) {
+        if (wrapOnly != 0) { outpx = (float4)(0.0, 0.0, 0.0, 0.0); }
+        else { outpx = f; if (outpx.w <= 0.0) outpx = (float4)(0.0,0.0,0.0,0.0); }
+        write_imagef(dst, coords, outpx);
+        return;
+    }
+    // Background highlight (straight RGB, premul-safe) at this pixel.
+    float4 b = read_imagef(bg, sampler, coords);
+    float ba = clamp(b.w, 0.0, 1.0);
+    float3 bs = (ba > 1e-7) ? (b.xyz / ba) : (float3)(0.0, 0.0, 0.0);
+    float luma = 0.2126 * bs.x + 0.7152 * bs.y + 0.0722 * bs.z;
+    float thr = clamp(lumaThreshold, 0.0, 1.0);
+    float denom = max(1e-4, 1.0 - thr);
+    float hlw = clamp((luma - thr) / denom, 0.0, 1.0);
+    float3 hl = bs * hlw * ba;
+    // Diffusion: weighted taps at radii bgBlur, 2x, 4x (approximates the
+    // separable Gaussian diffusion of the core/OFX implementation).
+    float3 diff = hl * 0.5;
+    float r = max(bgBlur, 0.0);
+    if (r > 0.0) {
+        float3 acc1 = hl; float3 acc2 = hl; float wsum = 1.0;
+        // 4-neighbour taps weighted by exp(-d^2/(2 sigma^2))
+        for (int pass = 0; pass < 2; ++pass) {
+            float sigma = (pass == 0) ? r : 2.0 * r;
+            float rr = (pass == 0) ? r : 2.0 * r;
+            float3 acc = (pass == 0) ? acc1 : acc2;
+            float ws = 1.0;
+            float4 s;
+            s = read_imagef(bg, sampler, coords + (float2)( rr, 0.0)); acc += s.xyz * exp(-0.5); ws += exp(-0.5);
+            s = read_imagef(bg, sampler, coords + (float2)(-rr, 0.0)); acc += s.xyz * exp(-0.5); ws += exp(-0.5);
+            s = read_imagef(bg, sampler, coords + (float2)(0.0,  rr)); acc += s.xyz * exp(-0.5); ws += exp(-0.5);
+            s = read_imagef(bg, sampler, coords + (float2)(0.0, -rr)); acc += s.xyz * exp(-0.5); ws += exp(-0.5);
+            if (pass == 0) { acc1 = acc / ws; } else { acc2 = acc / ws; }
+            (void)sigma; (void)wsum;
+        }
+        float4 s4 = read_imagef(bg, sampler, coords + (float2)(4.0 * r, 0.0));
+        float3 acc4 = (hl + s4.xyz) * 0.5;
+        diff = 0.5 * acc1 + 0.3 * acc2 + 0.2 * acc4;
+    }
+    // Inner mask: blurred (1 - fg alpha) * fg alpha; sample fg alpha offsets.
+    float sigmaW = max(0.5, wrapWidth * 0.5);
+    float4 t;
+    t = read_imagef(fg, sampler, coords + (float2)( sigmaW, 0.0)); float ia1 = 1.0 - clamp(t.w, 0.0, 1.0);
+    t = read_imagef(fg, sampler, coords + (float2)(-sigmaW, 0.0)); float ia2 = 1.0 - clamp(t.w, 0.0, 1.0);
+    t = read_imagef(fg, sampler, coords + (float2)(0.0,  sigmaW)); float ia3 = 1.0 - clamp(t.w, 0.0, 1.0);
+    t = read_imagef(fg, sampler, coords + (float2)(0.0, -sigmaW)); float ia4 = 1.0 - clamp(t.w, 0.0, 1.0);
+    float blurredInv = clamp(((1.0 - fa) + ia1 + ia2 + ia3 + ia4) / 5.0, 0.0, 1.0);
+    float inner = blurredInv * fa;
+    float3 wrapc = max(diff * (float3)(tintR, tintG, tintB) * intensity, 0.0);
+    if (wrapOnly != 0) {
+        if (inner <= 0.0) outpx = (float4)(0.0, 0.0, 0.0, 0.0);
+        else outpx = (float4)(wrapc * inner, inner);
+    } else {
+        float3 fs = (fa > 1e-7) ? (f.xyz / fa) : (float3)(0.0, 0.0, 0.0);
+        float3 blended = fs;
+        if (blendMode == 0) blended = 1.0 - (1.0 - fs) * (1.0 - wrapc);      // Screen
+        else if (blendMode == 1) blended = fs + wrapc;                        // Add
+        else blended = wrapc;                                                 // Normal
+        float3 res = fs * (1.0 - inner) + blended * inner;
+        float oa = fa;
+        outpx = (oa <= 0.0) ? (float4)(0.0,0.0,0.0,0.0) : (float4)(max(res, 0.0) * oa, oa);
+    }
+    if (!isfinite(outpx.x)) outpx.x = 0.0;
+    if (!isfinite(outpx.y)) outpx.y = 0.0;
+    if (!isfinite(outpx.z)) outpx.z = 0.0;
+    if (!isfinite(outpx.w)) outpx.w = 0.0;
+    if (outpx.w <= 0.0) { outpx.xyz = 0.0; outpx.w = 0.0; }
+    write_imagef(dst, coords, outpx);
+}
+]==]
+
+function Process(req)
+    local img = self.Input:GetValue(req)
+    if not img then return end
+    local bg = self.Background:GetValue(req)
+    local function num(id, def)
+        local v = self[id]:GetValue(req)
+        if v == nil then return def end
+        return v
+    end
+    local wrapWidth = num("WrapWidth", 12.0)
+    local intensity = num("Intensity", 0.75)
+    local lumaThreshold = num("LumaThreshold", 0.2)
+    local bgBlur = num("BgBlur", 6.0)
+    local tint = self.TintColor:GetValue(req)
+    local tr, tg, tb = 1.0, 1.0, 1.0
+    if tint then
+        if tint.R then tr, tg, tb = tint.R, tint.G, tint.B
+        elseif type(tint) == "table" then tr, tg, tb = tint[1] or 1.0, tint[2] or 1.0, tint[3] or 1.0 end
+    end
+    local blendMode = math.floor(num("BlendMode", 0))
+    local wrapOnly = math.floor(num("WrapOnly", 0))
+    local ok, node = pcall(function()
+        return DVIPComputeNode({Name = "AnimeCompLightWrapDCTL", Kernel = DCTLKernel})
+    end)
+    if ok and node then
+        local outimg = node:Process(req, img, bg, wrapWidth, intensity, lumaThreshold, bgBlur, tr, tg, tb, blendMode, wrapOnly)
+        if outimg then
+            self.Output:Set(req, outimg)
+            return
+        end
+    end
+    -- CPU fallback: pass foreground through unchanged (premultiplied-safe).
+    self.Output:Set(req, img)
+end
