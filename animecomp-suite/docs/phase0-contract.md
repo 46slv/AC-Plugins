@@ -1,4 +1,4 @@
-# AnimeComp Suite — Phase 0 Contract
+# AC Suite — Phase 0 Contract
 
 対象: DaVinci Resolve Studio 21.x (Windows x64) / OpenFX 1.4 / Fusion DCTL Fuse。
 正本: 本ファイル、`core/include/animecomp/image.h`、`core/include/animecomp/filters.h`、`tests/phase0_core_tests.cpp`、`.pi/verify-manifest.json`。
@@ -9,8 +9,8 @@
 - `core/include/animecomp/` — ホスト非依存の純粋 C++17 ヘッダ（Float32 RGBA、Premultiplied/Straight 明示切替）
 - `core/src/` — `animecomp_core` 静的ライブラリ実装
 - `ofx/common/` — OpenFX 1.4 共通ヘルパ（BitDepth変換・Premul/Unpremul・RoD/Window・任意CUDA動的ロード基盤）
-- `ofx/template_passthrough/` — Phase 0 検証用テンプレート OFX (`com.46slv.animecomp.passthrough`, group `AnimeComp`)
-- `fuse/` — Fusion `.fuse` (DCTL カーネル内蔵) プラグイン群（Phase 0: `AnimeComp_Passthrough.fuse`）
+- `ofx/template_passthrough/` — Phase 0 検証用テンプレート OFX (`com.46slv.ac.passthrough`, group `AC`)
+- `fuse/` — Fusion `.fuse` (DCTL カーネル内蔵) プラグイン群（Phase 0: `AC_Passthrough.fuse`）
 - `tests/fixtures/` — 合成アニメセル PNG 素材生成スクリプト (`generate_fixtures.py`)
 - `tests/harness/` — 汎用オフライン OFX ホストランナー (`ofx_host_runner.cpp`)・自動回帰テストランナー (`verify_suite.py`)・Resolve 1フレームスモーク (`resolve_smoke.py`)
 - `tests/phase0_core_tests.cpp` — コア単体テスト（変更禁止）
@@ -22,7 +22,7 @@
   (`OpenFX-1.4/include`, `Support/include`, `Support/Library/ofxs*.cpp`)
 - 必須ターゲット:
   1. `animecomp_core` (STATIC, `core/src/filters.cpp`)
-  2. `AnimeCompPassthrough` (MODULE, 出力 `build/AnimeCompPassthrough.ofx.bundle/Contents/Win64/AnimeCompPassthrough.ofx`)
+  2. `ACPassthrough` (MODULE, 出力 `build/ACPassthrough.ofx.bundle/Contents/Win64/ACPassthrough.ofx`)
   3. `phase0_core_tests` (EXE, 出力 `build/Release/phase0_core_tests.exe`)
   4. `ofx_host_runner` (EXE, 出力 `build/Release/ofx_host_runner.exe` — OFX SDK include のみ使用し `ofxs*.cpp` はリンクしない)
 
@@ -53,7 +53,7 @@
   4. ゴールデン比較（`--golden-dir` 指定時）: `PSNR >= 40.0 dB` かつ `SSIM >= 0.99`。不一致時は差分 PNG を保存して exit 1。`--update-golden` でゴールデン更新。
   5. 性能ベンチ: `--bench-1080p` の `ms/frame` を JSON レポートへ記録。
 - `--phase0-smoke` モード:
-  - 生成済み PNG フィクスチャを `.rgba32f` 変換し、`ofx_host_runner.exe` で `AnimeCompPassthrough.ofx` を Float / Byte 両深度で実行、入力との PSNR >= 60dB (Float は完全一致)、NaN=0、フリンジ=0、1080p ベンチ記録を検証し、`PHASE0 HARNESS SMOKE PASSED` を出力して exit 0。
+  - 生成済み PNG フィクスチャを `.rgba32f` 変換し、`ofx_host_runner.exe` で `ACPassthrough.ofx` を Float / Byte 両深度で実行、入力との PSNR >= 60dB (Float は完全一致)、NaN=0、フリンジ=0、1080p ベンチ記録を検証し、`PHASE0 HARNESS SMOKE PASSED` を出力して exit 0。
 
 ## 5. Resolve 1フレームスモークテスト (`tests/harness/resolve_smoke.py`) 仕様
 
@@ -65,7 +65,7 @@
 
 `.pi/verify-manifest.json` の必須チェック（`configure` / `build` / `generate-fixtures` / `phase0-core-tests` / `phase0-ofx-smoke` / `bundle-exists`）を同一 HEAD で全 pass し、`verify_status` で `gate.canDone == true` を確認すること。
 
-## 7. 命名規約（2026-12-27 決定）
+## 7. 命名規約（2026-12-28 決定）
 
-- 新規に作成するプラグイン／ノードのプレフィックス・表示名には `AnimeComp` を入れず、**2〜3文字**（例: `AC ` / `AC_`）にする。
-- 既にデプロイ済みの `AnimeComp*` バンドル ID・ラベルは、保存済みプロジェクト互換のため独断でリネームしない（改名移行が必要な場合はメンテナーへ事前提案する）。
+- すべてのプラグイン／ノードは `AC`（`AC ` / `AC_`）を用いる。
+- 旧 `AnimeComp*` バンドル ID・ラベル・グループ・Fuse ID は AC に改名済み（2026-12-28 決定；保存済みプロジェクト互換は制約としない）。

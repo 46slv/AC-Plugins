@@ -1,4 +1,4 @@
-// AnimeComp Filters - OFX 1.4 plugin. See docs/contracts/p3-vfx-filters.md.
+// AC Filters - OFX 1.4 plugin. See docs/contracts/p3-vfx-filters.md.
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -19,9 +19,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.filters";
+const char* kPluginId = "com.46slv.ac.filters";
 const char* kPluginLabel = "AC Filters";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kCudaKey = "filters";
 
 // Deterministic hash RNG: identical recipe to core/src/p3_vfx_filters.cpp.

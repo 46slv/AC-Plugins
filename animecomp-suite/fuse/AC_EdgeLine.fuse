@@ -1,10 +1,10 @@
--- AnimeComp ColorSwitch Fuse (DCTL, P2-13 ColorTools)
--- Category: AnimeComp. replace matched color
+-- AC EdgeLine Fuse (DCTL, P2-13 ColorTools)
+-- Category: AC. paint target/secondary boundary
 
-FuRegisterClass("AnimeComp_ColorSwitch", CT_Tool, {
-    REGS_Name = "AC ColorSwitch",
-    REGS_Category = "AnimeComp",
-    REGS_ToolTip = "AC ColorSwitch (replace matched color)",
+FuRegisterClass("AC_EdgeLine", CT_Tool, {
+    REGS_Name = "AC EdgeLine",
+    REGS_Category = "AC",
+    REGS_ToolTip = "AC EdgeLine (paint target/secondary boundary)",
     REG_Icon = "",
     REG_NoTile = true,
     REG_NoToolMenu = false,
@@ -18,7 +18,7 @@ function Create()
         LINK_Max = 1,
     })
     self:AddInput("TargetColor", "Target Color", {
-        LINK_Main = 1, INP_ID = "TargetColor", INPN_Default = {0.2, 0.4, 0.8},
+        LINK_Main = 1, INP_ID = "TargetColor", INPN_Default = {0.0, 0.0, 0.0},
         INPID_InputControl = "ColorControl",
         ICS_ControlPage = "Controls",
     })
@@ -58,7 +58,7 @@ function Create()
 end
 
 local DCTLKernel = [==[
-// AnimeComp ColorTools mode 1 (ColorSwitch): premultiplied-safe, alpha==0 => RGB==0.
+// AC ColorTools mode 2 (EdgeLine): premultiplied-safe, alpha==0 => RGB==0.
 float3 straight_at(__IMAGE__ fg, sampler_t sampler, float2 c)
 {
     float4 p = read_imagef(fg, sampler, c);
@@ -88,7 +88,20 @@ __KERNEL__ void color_tools(__IMAGE__ fg, sampler_t sampler,
     float3 replace = max((float3)(rr, rg, rb), 0.0);
     bool m = match_at(fg, sampler, coords, target, tolerance);
 
-    if (m && a > 0.0) outpx = (float4)(replace * a, a);
+    bool isSec = match_at(fg, sampler, coords, secondary, tolerance);
+    bool edge = false;
+    float2 offs[4];
+    offs[0] = (float2)(1.0, 0.0); offs[1] = (float2)(-1.0, 0.0);
+    offs[2] = (float2)(0.0, 1.0); offs[3] = (float2)(0.0, -1.0);
+    for (int i = 0; i < 4; i++) {
+        float2 nc = coords + offs[i];
+        bool qt = match_at(fg, sampler, nc, target, tolerance);
+        bool qs = match_at(fg, sampler, nc, secondary, tolerance);
+        float qa = clamp(read_imagef(fg, sampler, nc).w, 0.0, 1.0);
+        if (m && (qs || qa <= 0.0)) edge = true;
+        if (isSec && qt) edge = true;
+    }
+    if (edge && a > 0.0) outpx = (float4)(replace * a, a);
     else outpx = f;
 
     if (!isfinite(outpx.x)) outpx.x = 0.0;
@@ -117,14 +130,14 @@ function Process(req)
         end
         return dr, dg, db
     end
-    local tr, tg, tb = col("TargetColor", 0.2, 0.4, 0.8)
+    local tr, tg, tb = col("TargetColor", 0.0, 0.0, 0.0)
     local sr, sg, sb = col("SecondaryColor", 1.0, 1.0, 1.0)
     local rr, rg, rb = col("ReplaceColor", 1.0, 0.0, 0.0)
     local tolerance = num("Tolerance", 0.08)
     local blurRadius = num("BlurRadius", 4.0)
     local invert = math.floor(num("Invert", 0))
     local ok, node = pcall(function()
-        return DVIPComputeNode({Name = "AnimeCompColorSwitchDCTL", Kernel = DCTLKernel})
+        return DVIPComputeNode({Name = "ACEdgeLineDCTL", Kernel = DCTLKernel})
     end)
     if ok and node then
         local outimg = node:Process(req, img, tr, tg, tb, sr, sg, sb, rr, rg, rb, tolerance, blurRadius, invert)

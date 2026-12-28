@@ -1,10 +1,10 @@
--- AnimeComp Outline Fuse (DCTL, P1-11)
--- Category: AnimeComp. Alpha dilation/erosion outline (Outer/Inner/Center).
+-- AC Outline Fuse (DCTL, P1-11)
+-- Category: AC. Alpha dilation/erosion outline (Outer/Inner/Center).
 -- Uses CT_Tool (the OptoTool variant is nil in DaVinci Resolve Fusion).
 
-FuRegisterClass("AnimeComp_Outline", CT_Tool, {
+FuRegisterClass("AC_Outline", CT_Tool, {
     REGS_Name = "AC Outline",
-    REGS_Category = "AnimeComp",
+    REGS_Category = "AC",
     REGS_ToolTip = "AC Outline (Outer/Inner/Center alpha outline)",
     REG_Icon = "",
     REG_NoTile = true,
@@ -172,7 +172,7 @@ function Process(req)
     end
     local outlineOnly = math.floor(num("OutlineOnly", 0))
     local ok, node = pcall(function()
-        return DVIPComputeNode({Name = "AnimeCompOutlineDCTL", Kernel = DCTLKernel})
+        return DVIPComputeNode({Name = "ACOutlineDCTL", Kernel = DCTLKernel})
     end)
     if ok and node then
         local outimg = node:Process(req, img, thickness, position, softness, cr, cg, cb, opacity, outlineOnly)

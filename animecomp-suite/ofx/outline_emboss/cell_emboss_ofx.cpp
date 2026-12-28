@@ -1,4 +1,4 @@
-// AnimeComp CellEmboss - OFX 1.4 plugin. See docs/contracts/p1-outline-emboss.md.
+// AC CellEmboss - OFX 1.4 plugin. See docs/contracts/p1-outline-emboss.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -20,9 +20,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.cellemboss";
+const char* kPluginId = "com.46slv.ac.cellemboss";
 const char* kPluginLabel = "AC CellEmboss";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kCudaKey = "cellemboss_v1";
 
 // Kernels mirror render_cell_emboss after the OFX premul read: sanitized

@@ -1,4 +1,4 @@
-// AnimeComp RimFill - OFX 1.4 plugin (P0-3). See docs/contracts/rim-fill.md.
+// AC RimFill - OFX 1.4 plugin (P0-3). See docs/contracts/rim-fill.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -20,9 +20,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.rimfill";
+const char* kPluginId = "com.46slv.ac.rimfill";
 const char* kPluginLabel = "AC RimFill";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kCudaKey = "rimfill_v1";
 
 // Kernels mirror render_rim_fill after the OFX premul read: effective

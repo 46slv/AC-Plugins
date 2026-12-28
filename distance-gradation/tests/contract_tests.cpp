@@ -1,4 +1,4 @@
-// Contract tests for Distance Gradation core (project-owned; do not modify).
+// Contract tests for AC DistanceGradation core (project-owned; do not modify).
 // Build: target contract_tests -> build/Release/contract_tests.exe
 #include "distance_gradation_core.h"
 

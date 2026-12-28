@@ -1,9 +1,9 @@
--- AnimeComp TargetGrad Fuse (DCTL, P1-7)
--- Category: AnimeComp. Linear/Radial gradient repainted onto targeted pixels.
+-- AC TargetGrad Fuse (DCTL, P1-7)
+-- Category: AC. Linear/Radial gradient repainted onto targeted pixels.
 
-FuRegisterClass("AnimeComp_TargetGrad", CT_Tool, {
+FuRegisterClass("AC_TargetGrad", CT_Tool, {
     REGS_Name = "AC TargetGrad",
-    REGS_Category = "AnimeComp",
+    REGS_Category = "AC",
     REGS_ToolTip = "AC TargetGrad (Linear/Radial gradient on targeted color)",
     REG_Icon = "",
     REG_NoTile = true,
@@ -201,7 +201,7 @@ function Process(req)
     local imgW = img.Width or 1920
     local imgH = img.Height or 1080
     local ok, node = pcall(function()
-        return DVIPComputeNode({Name = "AnimeCompTargetGradDCTL", Kernel = DCTLKernel})
+        return DVIPComputeNode({Name = "ACTargetGradDCTL", Kernel = DCTLKernel})
     end)
     if ok and node then
         local outimg = node:Process(req, img, gradMode, startX, startY, endX, endY,

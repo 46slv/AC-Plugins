@@ -1,6 +1,6 @@
 # CelRestore OFX — `AC AntiAntiAlias`
 
-> **Integration note:** this plugin's core/OFX is integrated into AnimeComp-Suite as plugin ID `com.46slv.animecomp.antiantialias` (label `AC AntiAntiAlias`, group `AnimeComp`); the separate plugin ID `com.46slv.celrestore.antiantialias` is retired from the suite and kept as the upstream reference. The standalone bundle remains installed until explicit retirement (preserved per the adoption conditions).
+> **Integration note:** this plugin's core/OFX is integrated into AC Suite as plugin ID `com.46slv.ac.antiantialias` (label `AC AntiAntiAlias`, group `AC`); the separate plugin ID `com.46slv.celrestore.antiantialias` is retired from the suite and kept as the upstream reference. The standalone bundle has been retired from deployment; this component is kept as the upstream reference.
 
 DaVinci Resolve 向けの OpenFX プラグイン（v1.1）。セル画スキャンや 3DCG レンダーに含まれる
 アンチエイリアス（AA）を除去し、指定したパレット（＋任意の自動検出色）のみで構成される

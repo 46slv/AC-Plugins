@@ -67,7 +67,7 @@ def check_hygiene(arr: np.ndarray, label: str) -> None:
 
 def main() -> None:
     runner = ROOT / "build" / "Release" / "ofx_host_runner.exe"
-    plugin = ROOT / "build" / "AnimeCompLightWrap.ofx.bundle" / "Contents" / "Win64" / "AnimeCompLightWrap.ofx"
+    plugin = ROOT / "build" / "ACLightWrap.ofx.bundle" / "Contents" / "Win64" / "ACLightWrap.ofx"
     png_dir = ROOT / "tests" / "fixtures" / "png"
     assert runner.is_file(), f"Missing {runner}"
     assert plugin.is_file(), f"Missing {plugin}"
@@ -90,8 +90,8 @@ def main() -> None:
 
         # 1. Identity check (wrapWidth=0)
         meta_id, out_id = run_lw(runner, plugin, fg_p, bg_w_p, tdp / "id.rgba32f", ["wrapWidth=0.0", "intensity=1.0"])
-        assert meta_id["pluginId"] == "com.46slv.animecomp.lightwrap", f"bad pluginId: {meta_id}"
-        assert meta_id["group"] == "AnimeComp", f"bad group: {meta_id}"
+        assert meta_id["pluginId"] == "com.46slv.ac.lightwrap", f"bad pluginId: {meta_id}"
+        assert meta_id["group"] == "AC", f"bad group: {meta_id}"
         check_hygiene(out_id, "identity")
         assert float(np.max(np.abs(out_id - fg))) < 1e-5, "wrapWidth=0 must be exact identity"
 
@@ -146,11 +146,11 @@ def main() -> None:
         assert bench_ms > 0.0, f"Missing bench1080pMs: {meta_w}"
 
     # 5. Fuse check
-    fuse_p = ROOT / "fuse" / "AnimeComp_LightWrap.fuse"
+    fuse_p = ROOT / "fuse" / "AC_LightWrap.fuse"
     assert fuse_p.is_file(), f"Missing {fuse_p}"
     txt = fuse_p.read_text(encoding="utf-8")
-    for tok in ["FuRegisterClass", "AnimeComp", "DCTL", "Process", "Background"]:
-        assert tok in txt, f"AnimeComp_LightWrap.fuse missing '{tok}'"
+    for tok in ["FuRegisterClass", "AC_", "DCTL", "Process", "Background"]:
+        assert tok in txt, f"AC_LightWrap.fuse missing '{tok}'"
 
     print(f"[OK] P0-2 Light Wrap verified: deltaW={delta_w:.4f} > deltaD={delta_d:.4f}, sunset dR={delta_s_r:.4f}>dB={delta_s_b:.4f}, Byte PSNR={p_byte:.2f}dB, 1080p={bench_ms:.2f}ms")
     print("ALL P0-2 LIGHT WRAP GATE CHECKS PASSED")

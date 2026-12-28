@@ -57,8 +57,8 @@ def check_hygiene(arr: np.ndarray, label: str) -> None:
 
 def main() -> None:
     runner = ROOT / "build" / "Release" / "ofx_host_runner.exe"
-    p_cb = ROOT / "build" / "AnimeCompCelBlur.ofx.bundle" / "Contents" / "Win64" / "AnimeCompCelBlur.ofx"
-    p_mb = ROOT / "build" / "AnimeCompMaxBlur.ofx.bundle" / "Contents" / "Win64" / "AnimeCompMaxBlur.ofx"
+    p_cb = ROOT / "build" / "ACCelBlur.ofx.bundle" / "Contents" / "Win64" / "ACCelBlur.ofx"
+    p_mb = ROOT / "build" / "ACMaxBlur.ofx.bundle" / "Contents" / "Win64" / "ACMaxBlur.ofx"
     assert runner.is_file() and p_cb.is_file() and p_mb.is_file()
 
     # 128x128 synthetic cel: solid white square [24:104, 24:104] on transparent background
@@ -72,8 +72,8 @@ def main() -> None:
 
         # --- P1-9 CelBlur ---
         meta_id, out_id = run_ofx(runner, p_cb, in_p, tdp / "cb_id.rgba32f", ["radius=0.0"])
-        assert meta_id["pluginId"] == "com.46slv.animecomp.celblur"
-        assert meta_id["group"] == "AnimeComp"
+        assert meta_id["pluginId"] == "com.46slv.ac.celblur"
+        assert meta_id["group"] == "AC"
         check_hygiene(out_id, "cb_id")
         assert float(np.max(np.abs(out_id - cel))) < 1e-5, "CelBlur radius=0 must be identity"
 
@@ -94,8 +94,8 @@ def main() -> None:
 
         # --- P1-10 MaxBlur ---
         meta_mid, out_mid = run_ofx(runner, p_mb, in_p, tdp / "mb_id.rgba32f", ["mode=0", "radius=0"])
-        assert meta_mid["pluginId"] == "com.46slv.animecomp.maxblur"
-        assert meta_mid["group"] == "AnimeComp"
+        assert meta_mid["pluginId"] == "com.46slv.ac.maxblur"
+        assert meta_mid["group"] == "AC"
         check_hygiene(out_mid, "mb_id")
         assert float(np.max(np.abs(out_mid - cel))) < 1e-5, "MaxBlur radius=0 must be identity"
 

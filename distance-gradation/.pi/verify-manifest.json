@@ -1,6 +1,6 @@
 {
   "schema": "ac-verify-manifest/v1",
-  "manifestId": "distance-gradation-v2",
+  "manifestId": "ac-distance-gradation-v2",
   "assertionScanPaths": ["tests/contract_tests.cpp", "tests/ofx_host_test.cpp"],
   "checks": [
     {
@@ -30,7 +30,7 @@
     {
       "id": "bundle-exists",
       "required": true,
-      "command": ["pwsh", "-NoProfile", "-Command", "if (-not (Test-Path 'build/DistanceGradation.ofx.bundle/Contents/Win64/DistanceGradation.ofx')) { Write-Output 'BUNDLE MISSING'; exit 1 }; Write-Output 'BUNDLE OK'"],
+      "command": ["pwsh", "-NoProfile", "-Command", "if (-not (Test-Path 'build/ACDistanceGradation.ofx.bundle/Contents/Win64/ACDistanceGradation.ofx')) { Write-Output 'BUNDLE MISSING'; exit 1 }; Write-Output 'BUNDLE OK'"],
       "cwd": ".",
       "timeoutMs": 60000,
       "expected": { "exitCode": 0, "stdoutIncludes": ["BUNDLE OK"] }

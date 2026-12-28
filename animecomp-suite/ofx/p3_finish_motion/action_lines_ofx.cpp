@@ -1,4 +1,4 @@
-// AnimeComp ActionLines - OFX 1.4 plugin. See docs/contracts/p3-finish-motion.md.
+// AC ActionLines - OFX 1.4 plugin. See docs/contracts/p3-finish-motion.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -20,9 +20,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.actionlines";
+const char* kPluginId = "com.46slv.ac.actionlines";
 const char* kPluginLabel = "AC ActionLines";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kCudaKey = "actionlines_v1";
 
 // Single kernel mirroring render_action_lines: line/row parameters are

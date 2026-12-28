@@ -1,9 +1,9 @@
--- AnimeComp HeatHaze Fuse (DCTL)
--- Category: AnimeComp. rising anisotropic heat haze (A2a)
+-- AC HeatHaze Fuse (DCTL)
+-- Category: AC. rising anisotropic heat haze (A2a)
 
-FuRegisterClass("AnimeComp_HeatHaze", CT_Tool, {
+FuRegisterClass("AC_HeatHaze", CT_Tool, {
     REGS_Name = "AC HeatHaze",
-    REGS_Category = "AnimeComp",
+    REGS_Category = "AC",
     REGS_ToolTip = "AC HeatHaze (rising anisotropic heat haze (A2a))",
     REG_Icon = "",
     REG_NoTile = true,
@@ -119,7 +119,7 @@ function Process(req)
     local frame = num("Frame", 0)
     local seed = num("Seed", 1)
     local ok, node = pcall(function()
-        return DVIPComputeNode({Name = "AnimeCompHeatHazeDCTL", Kernel = DCTLKernel})
+        return DVIPComputeNode({Name = "ACHeatHazeDCTL", Kernel = DCTLKernel})
     end)
     if ok and node then
         local outimg = node:Process(req, img, amplitude, frequency, holdFrames, frame, seed)

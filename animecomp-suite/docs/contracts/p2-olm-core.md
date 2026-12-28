@@ -1,12 +1,12 @@
 # P2-12 AnimeSmoother & P2-15 AntiAntiAlias / UVMap — Contract v1
 
-対象: DaVinci Resolve Studio 21.x (Windows x64) / OpenFX 1.4 (`AnimeCompAnimeSmoother.ofx.bundle`, `AnimeCompAntiAntiAlias.ofx.bundle`, `AnimeCompUVMap.ofx.bundle`).
+対象: DaVinci Resolve Studio 21.x (Windows x64) / OpenFX 1.4 (`ACAnimeSmoother.ofx.bundle`, `ACAntiAntiAlias.ofx.bundle`, `ACUVMap.ofx.bundle`).
 正本: 本ファイル、`core/include/animecomp/p2_olm.h`、`tests/p2_olm_gate.py`、`.pi/verify-manifest.json`。
 
-## 1. P2-12 `AnimeSmoother` (`com.46slv.animecomp.animesmoother`)
+## 1. P2-12 `AnimeSmoother` (`com.46slv.ac.animesmoother`)
 
-- ラベル: `AC AnimeSmoother`、グループ: `AnimeComp`、コンテキスト: Filter + General
-- 出力パス: `build/AnimeCompAnimeSmoother.ofx.bundle/Contents/Win64/AnimeCompAnimeSmoother.ofx`
+- ラベル: `AC AnimeSmoother`、グループ: `AC`、コンテキスト: Filter + General
+- 出力パス: `build/ACAnimeSmoother.ofx.bundle/Contents/Win64/ACAnimeSmoother.ofx`
 - アルゴリズム（OLM Smoother / セル塗りジャギー低減相当）:
   1. `strength <= 0.0f` なら identity（サニタイズした `fg`）。
   2. 輝度＋アルファ（`alpha_aware == true` 時）から水平・垂直エッジを検出（隣接差 `>= edge_threshold`）。
@@ -15,10 +15,10 @@
 - パラメータ（4 個）:
   `strength` (Double 0..1, default 0.8), `edgeThreshold` (Double 0.01..0.5, default 0.08), `searchLength` (Int 2..16, default 8), `alphaAware` (Bool, default true)。
 
-## 2. P2-15a `AC AntiAntiAlias` (`com.46slv.animecomp.antiantialias`) — 統合版 v1.1
+## 2. P2-15a `AC AntiAntiAlias` (`com.46slv.ac.antiantialias`) — 統合版 v1.1
 
-- ラベル: `AC AntiAntiAlias`、グループ: `AnimeComp`、バージョン: 1.1、コンテキスト: Filter + General
-- 出力パス: `build/AnimeCompAntiAntiAlias.ofx.bundle/Contents/Win64/AnimeCompAntiAntiAlias.ofx`
+- ラベル: `AC AntiAntiAlias`、グループ: `AC`、バージョン: 1.1、コンテキスト: Filter + General
+- 出力パス: `build/ACAntiAntiAlias.ofx.bundle/Contents/Win64/ACAntiAntiAlias.ofx`
 - 正本実装: CelRestore（`celrestore/`）の core/OFX を移植。旧ローカルスナップ実装は退役。旧Suiteプロジェクト/preset互換のため、レガシー `strength`/`edgeThreshold` を保持する（108パラメータ）。
 - アルゴリズム（OLM Anti Anti Alias 1.1.6 互換パイプライン＋セル画向け強化）:
   1. コアは straight（非乗算）RGBA float。OFX は premultiplied/unpremultiplied と Float/Short/Byte を変換して処理する。
@@ -45,11 +45,11 @@
   - 性能: 1080p AA画像の中央値 <= 185 ms（基準値。CelRestore 実測 ~15 ms）、4K AA画像の中央値 <= 41.67 ms（4K24fps 目標。CelRestore 実測 ~37 ms）。共有PCの負荷変動に備え、4Kベンチは最大3回試行して最良の中央値を採用し、全試行値を表示する。統合版は CelRestore の 33.89/35.11 ms と同条件で比較し、非パレット最悪ケースも記録する。実4K Deliver と Viewer FPS は別指標として区別する（未確認条件）。
 - 独立検証（同一HEAD）: V0 既存2 DLL・OFXキャッシュのバックアップ、V1 donor とのビット一致（全 fixture × 深度 × premul/unpremul）、V2 Suite 全ゲート（phase0 1106、12ゲート、p2、4K）、V3 AAA→Smoother チェーン再測（`strength=0.8, edgeThreshold=0.08, searchLength=8, alphaAware=true`）、V4 Resolve 21.2.1.7 実機（ロード・描画・UI個別変更・4Kタイムライン）、V5 旧Suite/CelRestoreプロジェクト・preset 再読込（固定コピー、旧4param/キーフレーム、保存し直し・再起動・復帰）。既存2repo・導入済み旧ID（Suite旧DLL/CelRestore v1.1）を保全し、CelRestore別IDは明示退役まで併存させる。単一Writer。
 
-## 3. P2-15b `UVMap` (`com.46slv.animecomp.uvmap`)
+## 3. P2-15b `UVMap` (`com.46slv.ac.uvmap`)
 
-- ラベル: `AC UVMap`、グループ: `AnimeComp`、コンテキスト: General + Filter
+- ラベル: `AC UVMap`、グループ: `AC`、コンテキスト: General + Filter
 - クリップ: `Source` (RGBA テクスチャ), `BG` (RGBA UV マップ: R=U, G=V, A=マスク, optional=true), `Output` (RGBA)
-- 出力パス: `build/AnimeCompUVMap.ofx.bundle/Contents/Win64/AnimeCompUVMap.ofx`
+- 出力パス: `build/ACUVMap.ofx.bundle/Contents/Win64/ACUVMap.ofx`
 - アルゴリズム（OLM UV Map 相当）:
   1. `BG`（UV マップ）が未接続または空なら identity（サニタイズした `Source`）。
   2. 各画素で UV マップの straight R=u, G=v, A=mask を取得。`mask <= 0` なら `(0,0,0,0)`。

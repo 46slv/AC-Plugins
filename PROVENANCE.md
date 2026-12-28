@@ -5,10 +5,10 @@ Source commits (component directory in this repository -> source repository -> c
 
 | Component directory | Source repository | Source commit |
 | --- | --- | --- |
-| `animecomp-suite/` | AnimeComp-Suite | `4680d60` |
-| `distance-gradation/` | DistanceGradation-ofx | `33916e1` |
-| `celrestore/` | CelRestore-ofx | `a8f3427` |
-| `ac-colorkey-smoother/` | AC-ColorKey-Smoother-ofx | `f2317b1` |
+| `animecomp-suite/` | AnimeComp-Suite | `0434220` |
+| `distance-gradation/` | DistanceGradation-ofx | `f81da02` |
+| `celrestore/` | CelRestore-ofx | `3397388` |
+| `ac-colorkey-smoother/` | AC-ColorKey-Smoother-ofx | `88c2bb8` |
 
 ## Snapshot method
 
@@ -25,5 +25,9 @@ initial commit, and leaves the original repositories and their history untouched
 
 Internal development paths, task identifiers, and internal process labels were removed
 or replaced with component-relative references and public descriptions in the copied
-files. No internal paths, task numbers, or internal tool names remain. Public plugin IDs
-(`com.46slv.*`), bundle names, labels, and group names are unchanged.
+files. No internal paths, task numbers, or internal tool names remain.
+
+The AC rename changed plugin IDs (`com.46slv.*` suffixes under `com.46slv.ac.*`),
+bundle names, OFX groups, Fuse class IDs, and Fuse categories to the AC naming
+convention, while repository/component directory names and internal C++ namespaces
+and library names remain unchanged in the source repositories.

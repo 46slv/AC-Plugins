@@ -1,4 +1,4 @@
-// AnimeComp LineAlphaTools - OFX 1.4 plugin. See docs/contracts/p2-utils.md.
+// AC LineAlphaTools - OFX 1.4 plugin. See docs/contracts/p2-utils.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -19,9 +19,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.linealphatools";
+const char* kPluginId = "com.46slv.ac.linealphatools";
 const char* kPluginLabel = "AC LineAlphaTools";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kCudaKey = "linealphatools_v1";
 
 // Kernels mirror render_line_alpha_tools after the OFX premul read:

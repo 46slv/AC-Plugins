@@ -1,4 +1,4 @@
-// Distance Gradation core API (project contract; do not change signatures).
+// AC DistanceGradation core API (project contract; do not change signatures).
 #pragma once
 
 namespace dg {

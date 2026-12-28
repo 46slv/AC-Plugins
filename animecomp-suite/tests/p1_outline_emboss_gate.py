@@ -57,8 +57,8 @@ def check_hygiene(arr: np.ndarray, label: str) -> None:
 
 def main() -> None:
     runner = ROOT / "build" / "Release" / "ofx_host_runner.exe"
-    p_ol = ROOT / "build" / "AnimeCompOutline.ofx.bundle" / "Contents" / "Win64" / "AnimeCompOutline.ofx"
-    p_ce = ROOT / "build" / "AnimeCompCellEmboss.ofx.bundle" / "Contents" / "Win64" / "AnimeCompCellEmboss.ofx"
+    p_ol = ROOT / "build" / "ACOutline.ofx.bundle" / "Contents" / "Win64" / "ACOutline.ofx"
+    p_ce = ROOT / "build" / "ACCellEmboss.ofx.bundle" / "Contents" / "Win64" / "ACCellEmboss.ofx"
     assert runner.is_file() and p_ol.is_file() and p_ce.is_file()
 
     cel = np.zeros((128, 128, 4), dtype=np.float32)
@@ -74,8 +74,8 @@ def main() -> None:
 
         # --- Outline ---
         meta_id, out_id = run_ofx(runner, p_ol, cel_p, tdp / "ol_id.rgba32f", ["thickness=0"])
-        assert meta_id["pluginId"] == "com.46slv.animecomp.outline"
-        assert meta_id["group"] == "AnimeComp"
+        assert meta_id["pluginId"] == "com.46slv.ac.outline"
+        assert meta_id["group"] == "AC"
         check_hygiene(out_id, "ol_id")
         assert float(np.max(np.abs(out_id - cel))) < 1e-5, "Outline thickness=0 must be identity"
 
@@ -102,8 +102,8 @@ def main() -> None:
 
         # --- CellEmboss ---
         meta_cid, out_cid = run_ofx(runner, p_ce, cel_p, tdp / "ce_id.rgba32f", ["distance=0.0"])
-        assert meta_cid["pluginId"] == "com.46slv.animecomp.cellemboss"
-        assert meta_cid["group"] == "AnimeComp"
+        assert meta_cid["pluginId"] == "com.46slv.ac.cellemboss"
+        assert meta_cid["group"] == "AC"
         check_hygiene(out_cid, "ce_id")
         assert float(np.max(np.abs(out_cid - cel))) < 1e-5, "CellEmboss distance=0 must be identity"
 
@@ -126,12 +126,12 @@ def main() -> None:
         bench_ce = float(meta_ce.get("bench1080pMs", 0.0))
         assert bench_ce > 0.0
 
-    fuse_p = ROOT / "fuse" / "AnimeComp_Outline.fuse"
+    fuse_p = ROOT / "fuse" / "AC_Outline.fuse"
     assert fuse_p.is_file(), f"Missing {fuse_p}"
     txt = fuse_p.read_text(encoding="utf-8")
-    assert "CT_OptoTool" not in txt, "AnimeComp_Outline.fuse must NOT use CT_OptoTool!"
-    for tok in ["FuRegisterClass", "CT_Tool", "AnimeComp", "DCTL", "Process"]:
-        assert tok in txt, f"AnimeComp_Outline.fuse missing '{tok}'"
+    assert "CT_OptoTool" not in txt, "AC_Outline.fuse must NOT use CT_OptoTool!"
+    for tok in ["FuRegisterClass", "CT_Tool", "AC_", "DCTL", "Process"]:
+        assert tok in txt, f"AC_Outline.fuse missing '{tok}'"
 
     print(f"[OK] P1-11 Outline (PSNR={psnr_ol:.2f}dB, 1080p={bench_ol:.2f}ms) & CellEmboss (PSNR={psnr_ce:.2f}dB, 1080p={bench_ce:.2f}ms) verified")
     print("ALL P1-11 OUTLINE & EMBOSS GATE CHECKS PASSED")

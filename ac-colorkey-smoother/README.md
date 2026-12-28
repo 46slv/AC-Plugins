@@ -17,7 +17,7 @@ DaVinci Resolve Studio (Windows x64, Color / Fusion) 向けアニメ撮影用 Op
 |---|---|---|
 | `CelRestore` / `AC AntiAntiAlias` | AA除去・パレット復元（ハードエッジ化） | 前処理（キーイング前） |
 | **AC ColorKey**（本リポ・新規） | セル向けマルチカラーキー＆シーム/マット生成 | マット生成（DaVinci反転マスク・Fusion/Color両対応） |
-| **AC Smoother**（本リポ・新規） | マスク誘導・N色境界スムーサー（線画保護・滲みゼロ・CUDA 4K対応） | 仕上げ平滑化（既存 `AnimeComp AnimeSmoother` は後方互換のため無変更で残置） |
+| **AC Smoother**（本リポ・新規） | マスク誘導・N色境界スムーサー（線画保護・滲みゼロ・CUDA 4K対応） | 仕上げ平滑化（既存 `AC AnimeSmoother` は別プラグインとして残置） |
 
 ## ビルド（Windows x64 / VS2019）
 

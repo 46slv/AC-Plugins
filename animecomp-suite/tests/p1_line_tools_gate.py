@@ -69,8 +69,8 @@ def make_cel_with_lines() -> np.ndarray:
 
 def main() -> None:
     runner = ROOT / "build" / "Release" / "ofx_host_runner.exe"
-    p_ilb = ROOT / "build" / "AnimeCompInkingLineBlur.ofx.bundle" / "Contents" / "Win64" / "AnimeCompInkingLineBlur.ofx"
-    p_cle = ROOT / "build" / "AnimeCompCellLineEraser.ofx.bundle" / "Contents" / "Win64" / "AnimeCompCellLineEraser.ofx"
+    p_ilb = ROOT / "build" / "ACInkingLineBlur.ofx.bundle" / "Contents" / "Win64" / "ACInkingLineBlur.ofx"
+    p_cle = ROOT / "build" / "ACCellLineEraser.ofx.bundle" / "Contents" / "Win64" / "ACCellLineEraser.ofx"
     assert runner.is_file() and p_ilb.is_file() and p_cle.is_file()
 
     cel = make_cel_with_lines()
@@ -82,8 +82,8 @@ def main() -> None:
 
         # --- P1-5 InkingLineBlur ---
         meta_id, out_id = run_ofx(runner, p_ilb, in_p, tdp / "ilb_id.rgba32f", ["blurRadius=0.0", "minMax=0"])
-        assert meta_id["pluginId"] == "com.46slv.animecomp.inkinglineblur"
-        assert meta_id["group"] == "AnimeComp"
+        assert meta_id["pluginId"] == "com.46slv.ac.inkinglineblur"
+        assert meta_id["group"] == "AC"
         check_hygiene(out_id, "ilb_id")
         assert float(np.max(np.abs(out_id - cel))) < 1e-5, "InkingLineBlur blur=0,minMax=0 must be identity"
 
@@ -106,8 +106,8 @@ def main() -> None:
         meta_c, out_c = run_ofx(runner, p_cle, in_p, tdp / "cle.rgba32f",
                                 ["targetColor=1,0,0", "colorTolerance=0.08", "maxIterations=16"],
                                 ["--bench-1080p"])
-        assert meta_c["pluginId"] == "com.46slv.animecomp.celllineeraser"
-        assert meta_c["group"] == "AnimeComp"
+        assert meta_c["pluginId"] == "com.46slv.ac.celllineeraser"
+        assert meta_c["group"] == "AC"
         check_hygiene(out_c, "cle")
         # Red trace line at x=64, y=30..50 must be completely erased (no pure red remaining)
         line_patch = out_c[30:50, 63:66, :]

@@ -1,4 +1,4 @@
-// AnimeComp MaxBlur - OFX 1.4 plugin (P1-10). See docs/contracts/p1-blur-morph.md.
+// AC MaxBlur - OFX 1.4 plugin (P1-10). See docs/contracts/p1-blur-morph.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -20,9 +20,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.maxblur";
+const char* kPluginId = "com.46slv.ac.maxblur";
 const char* kPluginLabel = "AC MaxBlur";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kCudaKey = "maxblur_v1";
 
 // Kernels mirror render_max_blur after the OFX premul read: sanitized

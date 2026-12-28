@@ -57,9 +57,9 @@ def check_hygiene(arr: np.ndarray, label: str) -> None:
 
 def main() -> None:
     runner = ROOT / "build" / "Release" / "ofx_host_runner.exe"
-    p_fx = ROOT / "build" / "AnimeCompFinishFX.ofx.bundle" / "Contents" / "Win64" / "AnimeCompFinishFX.ofx"
-    p_al = ROOT / "build" / "AnimeCompActionLines.ofx.bundle" / "Contents" / "Win64" / "AnimeCompActionLines.ofx"
-    p_am = ROOT / "build" / "AnimeCompAnimeMotion.ofx.bundle" / "Contents" / "Win64" / "AnimeCompAnimeMotion.ofx"
+    p_fx = ROOT / "build" / "ACFinishFX.ofx.bundle" / "Contents" / "Win64" / "ACFinishFX.ofx"
+    p_al = ROOT / "build" / "ACActionLines.ofx.bundle" / "Contents" / "Win64" / "ACActionLines.ofx"
+    p_am = ROOT / "build" / "ACAnimeMotion.ofx.bundle" / "Contents" / "Win64" / "ACAnimeMotion.ofx"
     assert runner.is_file() and p_fx.is_file() and p_al.is_file() and p_am.is_file()
 
     cel = np.zeros((128, 128, 4), dtype=np.float32)
@@ -78,7 +78,7 @@ def main() -> None:
                             ["fxMode=3", "amount=0.2", "seed=42", "frame=5"])
         _, out_g3 = run_ofx(runner, p_fx, in_p, tdp / "g3.rgba32f",
                             ["fxMode=3", "amount=0.2", "seed=99", "frame=5"])
-        assert meta_g1["pluginId"] == "com.46slv.animecomp.finishfx"
+        assert meta_g1["pluginId"] == "com.46slv.ac.finishfx"
         check_hygiene(out_g1, "Grain")
         assert float(np.max(np.abs(out_g1 - out_g2))) == 0.0, "Grain not deterministic for same seed!"
         assert float(np.mean(np.abs(out_g1 - out_g3))) > 1e-3, "Grain did not change for different seed!"
@@ -98,7 +98,7 @@ def main() -> None:
                                   ["lineMode=0", "density=1.2", "opacity=0.8", "seed=12"], ["--bench-1080p"])
         _, out_a2 = run_ofx(runner, p_al, in_p, tdp / "al2.rgba32f",
                             ["lineMode=0", "density=1.2", "opacity=0.8", "seed=12"])
-        assert meta_a1["pluginId"] == "com.46slv.animecomp.actionlines"
+        assert meta_a1["pluginId"] == "com.46slv.ac.actionlines"
         check_hygiene(out_a1, "BurstLines")
         assert float(np.max(np.abs(out_a1 - out_a2))) == 0.0, "ActionLines not deterministic!"
         assert float(np.mean(np.abs(out_a1 - cel))) > 1e-3, "ActionLines produced no visible lines!"
@@ -119,7 +119,7 @@ def main() -> None:
                             ["motionMode=0", "amplitude=3.0", "holdFrames=4", "frame=2", "seed=5"])
         _, out_m4 = run_ofx(runner, p_am, in_p, tdp / "am4.rgba32f",
                             ["motionMode=0", "amplitude=3.0", "holdFrames=4", "frame=4", "seed=5"])
-        assert meta_m0["pluginId"] == "com.46slv.animecomp.animemotion"
+        assert meta_m0["pluginId"] == "com.46slv.ac.animemotion"
         check_hygiene(out_m0, "LineBoil")
         # frame 0 and frame 2 fall in same quantized bucket (floor(0/4)==floor(2/4)==0) -> EXACT match!
         assert float(np.max(np.abs(out_m0 - out_m2))) == 0.0, "LineBoil holdFrames quantization failed!"
@@ -137,15 +137,15 @@ def main() -> None:
         assert bench_am > 0.0
 
     fuses = [
-        "AnimeComp_CameraShake.fuse", "AnimeComp_RGBShifter.fuse", "AnimeComp_Grain.fuse",
-        "AnimeComp_LineBoil.fuse", "AnimeComp_HeatHaze.fuse", "AnimeComp_Jitter.fuse",
+        "AC_CameraShake.fuse", "AC_RGBShifter.fuse", "AC_Grain.fuse",
+        "AC_LineBoil.fuse", "AC_HeatHaze.fuse", "AC_Jitter.fuse",
     ]
     for fn in fuses:
         fp = ROOT / "fuse" / fn
         assert fp.is_file(), f"Missing Fuse: {fp}"
         txt = fp.read_text(encoding="utf-8")
         assert "CT_OptoTool" not in txt, f"{fn} must NOT use CT_OptoTool!"
-        for tok in ["FuRegisterClass", "CT_Tool", "AnimeComp", "DCTL", "Process"]:
+        for tok in ["FuRegisterClass", "CT_Tool", "AC_", "DCTL", "Process"]:
             assert tok in txt, f"{fn} missing '{tok}'"
 
     print(f"[OK] P3-16 FinishFX (PSNR={psnr_fx:.2f}dB, {bench_fx:.2f}ms), P3-17 ActionLines (PSNR={psnr_al:.2f}dB, {bench_al:.2f}ms), A1-A3 AnimeMotion (PSNR={psnr_am:.2f}dB, {bench_am:.2f}ms) + 6 CT_Tool Fuses verified")

@@ -1,9 +1,9 @@
--- AnimeComp CameraShake Fuse (DCTL)
--- Category: AnimeComp. deterministic seed+frame shake
+-- AC CameraShake Fuse (DCTL)
+-- Category: AC. deterministic seed+frame shake
 
-FuRegisterClass("AnimeComp_CameraShake", CT_Tool, {
+FuRegisterClass("AC_CameraShake", CT_Tool, {
     REGS_Name = "AC CameraShake",
-    REGS_Category = "AnimeComp",
+    REGS_Category = "AC",
     REGS_ToolTip = "AC CameraShake (deterministic seed+frame shake)",
     REG_Icon = "",
     REG_NoTile = true,
@@ -99,7 +99,7 @@ function Process(req)
     local seed = num("Seed", 1)
     local frame = num("Frame", 0)
     local ok, node = pcall(function()
-        return DVIPComputeNode({Name = "AnimeCompCameraShakeDCTL", Kernel = DCTLKernel})
+        return DVIPComputeNode({Name = "ACCameraShakeDCTL", Kernel = DCTLKernel})
     end)
     if ok and node then
         local outimg = node:Process(req, img, amplitude, seed, frame)

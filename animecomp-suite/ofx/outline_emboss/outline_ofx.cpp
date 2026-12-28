@@ -1,4 +1,4 @@
-// AnimeComp Outline - OFX 1.4 plugin (P1-11). See docs/contracts/p1-outline-emboss.md.
+// AC Outline - OFX 1.4 plugin (P1-11). See docs/contracts/p1-outline-emboss.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -20,9 +20,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.outline";
+const char* kPluginId = "com.46slv.ac.outline";
 const char* kPluginLabel = "AC Outline";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kCudaKey = "outline_v1";
 
 // Kernels mirror render_outline after the OFX premul read: alpha plane,

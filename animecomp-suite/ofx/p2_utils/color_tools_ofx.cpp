@@ -1,4 +1,4 @@
-// AnimeComp ColorTools - OFX 1.4 plugin. See docs/contracts/p2-utils.md.
+// AC ColorTools - OFX 1.4 plugin. See docs/contracts/p2-utils.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -20,9 +20,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.colortools";
+const char* kPluginId = "com.46slv.ac.colortools";
 const char* kPluginLabel = "AC ColorTools";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kCudaKey = "colortools_v1";
 
 // Kernels mirror render_color_tools after the OFX premul read: inline

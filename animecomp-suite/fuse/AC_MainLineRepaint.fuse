@@ -1,9 +1,9 @@
--- AnimeComp MainLineRepaint Fuse (DCTL, P2-13 ColorTools)
--- Category: AnimeComp. repaint main line to darkest neighbour
+-- AC MainLineRepaint Fuse (DCTL, P2-13 ColorTools)
+-- Category: AC. repaint main line to darkest neighbour
 
-FuRegisterClass("AnimeComp_MainLineRepaint", CT_Tool, {
+FuRegisterClass("AC_MainLineRepaint", CT_Tool, {
     REGS_Name = "AC MainLineRepaint",
-    REGS_Category = "AnimeComp",
+    REGS_Category = "AC",
     REGS_ToolTip = "AC MainLineRepaint (repaint main line to darkest neighbour)",
     REG_Icon = "",
     REG_NoTile = true,
@@ -58,7 +58,7 @@ function Create()
 end
 
 local DCTLKernel = [==[
-// AnimeComp ColorTools mode 3 (MainLineRepaint): premultiplied-safe, alpha==0 => RGB==0.
+// AC ColorTools mode 3 (MainLineRepaint): premultiplied-safe, alpha==0 => RGB==0.
 float3 straight_at(__IMAGE__ fg, sampler_t sampler, float2 c)
 {
     float4 p = read_imagef(fg, sampler, c);
@@ -138,7 +138,7 @@ function Process(req)
     local blurRadius = num("BlurRadius", 4.0)
     local invert = math.floor(num("Invert", 0))
     local ok, node = pcall(function()
-        return DVIPComputeNode({Name = "AnimeCompMainLineRepaintDCTL", Kernel = DCTLKernel})
+        return DVIPComputeNode({Name = "ACMainLineRepaintDCTL", Kernel = DCTLKernel})
     end)
     if ok and node then
         local outimg = node:Process(req, img, tr, tg, tb, sr, sg, sb, rr, rg, rb, tolerance, blurRadius, invert)

@@ -1,4 +1,4 @@
-# Distance Gradation OFX (DaVinci Resolve)
+# AC DistanceGradation OFX (DaVinci Resolve)
 
 DaVinci Resolve Studio (Windows x64) 向け OpenFX 1.4 プラグイン。
 OLM Digital「OLM Distance Gradation」(After Effects 用、Apache-2.0) の機能を
@@ -18,12 +18,12 @@ cmake --build build --config Release
 ```
 
 Outputs:
-- `build/DistanceGradation.ofx.bundle/Contents/Win64/DistanceGradation.ofx`
+- `build/ACDistanceGradation.ofx.bundle/Contents/Win64/ACDistanceGradation.ofx`
 - `build/Release/contract_tests.exe`
 
 ## Install
 
-Copy `build/DistanceGradation.ofx.bundle` to
+Copy `build/ACDistanceGradation.ofx.bundle` to
 `C:\Program Files\Common Files\OFX\Plugins\` and restart Resolve.
 
 ## Parameters

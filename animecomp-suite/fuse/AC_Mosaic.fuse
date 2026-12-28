@@ -1,11 +1,11 @@
--- AnimeComp Posterization Fuse (DCTL, P3-19)
--- Category: AnimeComp. Posterizes straight RGB to N levels, alpha preserved.
+-- AC Mosaic Fuse (DCTL, P3-19)
+-- Category: AC. Block-average mosaic (premultiplied average).
 -- Uses CT_Tool (required in DaVinci Resolve Fusion).
 
-FuRegisterClass("AnimeComp_Posterization", CT_Tool, {
-    REGS_Name = "AC Posterization",
-    REGS_Category = "AnimeComp",
-    REGS_ToolTip = "AC Posterization (levels, alpha preserved)",
+FuRegisterClass("AC_Mosaic", CT_Tool, {
+    REGS_Name = "AC Mosaic",
+    REGS_Category = "AC",
+    REGS_ToolTip = "AC Mosaic (block average)",
     REG_Icon = "",
     REG_NoTile = true,
     REG_NoToolMenu = false,
@@ -18,10 +18,10 @@ function Create()
         LINKID_DataType = "Image",
         LINK_Max = 1,
     })
-    self:AddInput("Levels", "Levels", {
-        LINK_Main = 1, INP_ID = "Levels", INPN_Default = 6,
+    self:AddInput("BlockSize", "Block Size (px)", {
+        LINK_Main = 1, INP_ID = "BlockSize", INPN_Default = 8,
         INPID_InputControl = "SliderControl",
-        INP_MinScale = 2.0, INP_MaxScale = 64.0, INP_Integer = true, INP_Scaled = false,
+        INP_MinScale = 1.0, INP_MaxScale = 128.0, INP_Integer = true, INP_Scaled = false,
         ICS_ControlPage = "Controls",
     })
     self:AddInput("Opacity", "Opacity", {
@@ -38,24 +38,28 @@ function Create()
 end
 
 local DCTLKernel = [==[
-// Posterization DCTL kernel (AnimeComp): quantize straight RGB.
-__KERNEL__ void posterization(__IMAGE__ fg, sampler_t sampler, int levels, float opacity, out __IMAGE__ dst)
+// Mosaic DCTL kernel (AC): sample a 4x4 grid inside the
+// pixel's block and average; premultiplied RGBA average.
+__KERNEL__ void mosaic(__IMAGE__ fg, sampler_t sampler, int blockSize, float opacity, out __IMAGE__ dst)
 {
     float4 f = read_imagef(fg, sampler, coords);
-    float a = clamp(f.w, 0.0, 1.0);
-    float4 outpx;
-    if (a <= 0.0) {
-        outpx = (float4)(0.0, 0.0, 0.0, 0.0);
-        write_imagef(dst, coords, outpx);
-        return;
+    float bs = clamp((float)blockSize, 1.0, 128.0);
+    float bx = floor(coords.x / bs) * bs + bs * 0.5;
+    float by = floor(coords.y / bs) * bs + bs * 0.5;
+    float4 acc = (float4)(0.0, 0.0, 0.0, 0.0);
+    float wsum = 0.0;
+    for (int j = 0; j < 4; j++) {
+        for (int i = 0; i < 4; i++) {
+            float ox = ((float)i / 3.0 - 0.5) * max(bs - 1.0, 0.0);
+            float oy = ((float)j / 3.0 - 0.5) * max(bs - 1.0, 0.0);
+            float4 p = read_imagef(fg, sampler, (float2)(bx + ox, by + oy));
+            acc += clamp(p, 0.0, 1.0);
+            wsum += 1.0;
+        }
     }
-    int lv = clamp(levels, 2, 64);
-    float inv = 1.0 / (float)(lv - 1);
-    float3 s = clamp(f.xyz / a, 0.0, 1.0);
-    float3 q = floor(s * (float)(lv - 1) + 0.5) * inv;
+    float4 avg = acc / max(wsum, 1.0);
     float op = clamp(opacity, 0.0, 1.0);
-    float3 blended = s * (1.0 - op) + q * op;
-    outpx = (float4)(blended * a, a);
+    float4 outpx = f * (1.0 - op) + avg * op;
     if (!isfinite(outpx.x)) outpx.x = 0.0;
     if (!isfinite(outpx.y)) outpx.y = 0.0;
     if (!isfinite(outpx.z)) outpx.z = 0.0;
@@ -74,13 +78,13 @@ function Process(req)
         if v == nil then return def end
         return v
     end
-    local levels = math.floor(num("Levels", 6))
+    local blockSize = math.floor(num("BlockSize", 8))
     local opacity = num("Opacity", 1.0)
     local ok, node = pcall(function()
-        return DVIPComputeNode({Name = "AnimeCompPosterizationDCTL", Kernel = DCTLKernel})
+        return DVIPComputeNode({Name = "ACMosaicDCTL", Kernel = DCTLKernel})
     end)
     if ok and node then
-        local outimg = node:Process(req, img, levels, opacity)
+        local outimg = node:Process(req, img, blockSize, opacity)
         if outimg then
             self.Output:Set(req, outimg)
             return

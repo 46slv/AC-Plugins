@@ -1,4 +1,4 @@
-// AnimeComp UVMap - OFX 1.4 plugin. See docs/contracts/p2-olm-core.md.
+// AC UVMap - OFX 1.4 plugin. See docs/contracts/p2-olm-core.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -19,9 +19,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.uvmap";
+const char* kPluginId = "com.46slv.ac.uvmap";
 const char* kPluginLabel = "AC UVMap";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kBGClipName = "BG";
 const char* kCudaKey = "uvmap_v1";
 

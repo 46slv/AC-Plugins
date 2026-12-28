@@ -1,7 +1,7 @@
-// AC AntiAntiAlias OFX plugin: AnimeComp-Suite integration of the CelRestore core (OpenFX 1.4).
+// AC AntiAntiAlias OFX plugin: AC Suite integration of the CelRestore core (OpenFX 1.4).
 // Removes anti-aliasing and posterizes to a palette. See docs/contracts/p2-olm-core.md (v1.1).
 // Copyright 2026 CelRestore contributors. Licensed under the Apache License, Version 2.0 (see NOTICE/LICENSE).
-// Modified for AnimeComp-Suite: suite plugin identity, legacy strength/edgeThreshold
+// Modified for AC Suite: suite plugin identity, legacy strength/edgeThreshold
 // compat parameters, getValueAtTime parameter reads, and a non-finite prescan of the direct path.
 #include "ofxsImageEffect.h"
 #include "ofxsMultiThread.h"
@@ -16,9 +16,9 @@
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.antiantialias";
+const char* kPluginId = "com.46slv.ac.antiantialias";
 const char* kPluginLabel = "AC AntiAntiAlias";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kPluginDescription =
     "AC AntiAntiAlias: AA removal + palette quantization (OLM Anti Anti Alias compatible pipeline, cel-art enhancements)";
 

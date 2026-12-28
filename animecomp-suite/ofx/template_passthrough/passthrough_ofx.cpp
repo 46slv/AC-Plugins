@@ -1,4 +1,4 @@
-// AnimeComp Passthrough   Phase 0 template OFX plugin (OpenFX 1.4 support library).
+// AC Passthrough   Phase 0 template OFX plugin (OpenFX 1.4 support library).
 #include <cmath>
 #include <string>
 
@@ -13,9 +13,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.passthrough";
+const char* kPluginId = "com.46slv.ac.passthrough";
 const char* kPluginLabel = "AC Passthrough";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 
 struct RowArgs {
     const char* src_base = nullptr;

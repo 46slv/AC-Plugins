@@ -1,4 +1,4 @@
-// Generic offline OFX host runner for AnimeComp Suite (Phase 0).
+// Generic offline OFX host runner for AC Suite (Phase 0).
 
 // Loads build\DistanceGradation.ofx.bundle\Contents\Win64\DistanceGradation.ofx,
 
@@ -1013,7 +1013,7 @@ static OfxHost gHost = {nullptr, hFetchSuite};
 
 
 
-// Generic offline OFX host runner (AnimeComp Phase 0)
+// Generic offline OFX host runner (AC Phase 0)
 
 #include <chrono>
 

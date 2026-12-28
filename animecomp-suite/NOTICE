@@ -1,11 +1,11 @@
-AnimeComp-Suite
-Copyright 2026 AnimeComp-Suite contributors
+AC Suite
+Copyright 2026 AC Suite contributors
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
 This product includes the CelRestore core and OFX wrapper ported from CelRestore
 (see ../celrestore/), integrated as the AC AntiAntiAlias plugin
-(com.46slv.animecomp.antiantialias). The ported files carry the CelRestore
+(com.46slv.ac.antiantialias). The ported files carry the CelRestore
 copyright notice; modifications for the suite integration (plugin identity,
 legacy strength/edgeThreshold compatibility parameters, parameter reads at
 render time, and a non-finite prescan) are noted in each modified file.

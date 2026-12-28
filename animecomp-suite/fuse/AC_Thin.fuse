@@ -1,10 +1,10 @@
--- AnimeComp WhiteKeying Fuse (DCTL, P2-14 LineAlphaTools)
--- Category: AnimeComp. white background line matte
+-- AC Thin Fuse (DCTL, P2-14 LineAlphaTools)
+-- Category: AC. thin dark lines
 
-FuRegisterClass("AnimeComp_WhiteKeying", CT_Tool, {
-    REGS_Name = "AC WhiteKeying",
-    REGS_Category = "AnimeComp",
-    REGS_ToolTip = "AC WhiteKeying (white background line matte)",
+FuRegisterClass("AC_Thin", CT_Tool, {
+    REGS_Name = "AC Thin",
+    REGS_Category = "AC",
+    REGS_ToolTip = "AC Thin (thin dark lines)",
     REG_Icon = "",
     REG_NoTile = true,
     REG_NoToolMenu = false,
@@ -54,7 +54,7 @@ function Create()
 end
 
 local DCTLKernel = [==[
-// AnimeComp LineAlphaTools mode 1 (WhiteKeying): premultiplied-safe, alpha==0 => RGB==0.
+// AC LineAlphaTools mode 2 (Thin): premultiplied-safe, alpha==0 => RGB==0.
 __KERNEL__ void line_alpha_tools(__IMAGE__ fg, sampler_t sampler,
     float threshold, float gamma, int iterations,
     float fr, float fg2, float fb, int useFillColor,
@@ -66,15 +66,28 @@ __KERNEL__ void line_alpha_tools(__IMAGE__ fg, sampler_t sampler,
     float3 fill = max((float3)(fr, fg2, fb), 0.0);
     float4 outpx = (float4)(0.0, 0.0, 0.0, 0.0);
 
-    float mn = min(s.x, min(s.y, s.z));
-    float araw = clamp(1.0 - mn, 0.0, 1.0);
-    float aadj = (threshold > 0.0001) ? clamp((araw - (1.0 - threshold)) / threshold, 0.0, 1.0) : araw;
-    aadj = pow(aadj, max(gamma, 0.0001));
-    float na = aadj * a;
-    if (na <= 0.0 || araw <= 0.000001) { outpx = (float4)(0.0,0.0,0.0,0.0); }
+    float lum = 0.2126*s.x + 0.7152*s.y + 0.0722*s.z;
+    bool isLine = (a > 0.0 && lum <= threshold);
+    if (!isLine) { outpx = (float4)(0.0,0.0,0.0,0.0); }
     else {
-        float3 dc = clamp((s - (1.0 - araw)) / max(araw, 0.0001), 0.0, 1.0);
-        outpx = (float4)(dc * na, na);
+        // Single-pass connectivity-preserving erosion approximation of
+        // Zhang-Suen thinning; repeated tool application thins further.
+        int cnt = 0;
+        float2 offs[8];
+        offs[0]=(float2)(0,1); offs[1]=(float2)(1,1); offs[2]=(float2)(1,0); offs[3]=(float2)(1,-1);
+        offs[4]=(float2)(0,-1); offs[5]=(float2)(-1,-1); offs[6]=(float2)(-1,0); offs[7]=(float2)(-1,1);
+        for (int i = 0; i < 8; i++) {
+            float4 q = read_imagef(fg, sampler, coords + offs[i]);
+            float qa = clamp(q.w, 0.0, 1.0);
+            if (qa > 0.0) {
+                float3 qs = q.xyz / qa;
+                float qlum = 0.2126*qs.x + 0.7152*qs.y + 0.0722*qs.z;
+                if (qlum <= threshold) cnt++;
+            }
+        }
+        int iter = clamp(iterations, 1, 16);
+        if (cnt >= 2 && cnt <= 6 && cnt < 8 - iter) outpx = (float4)(0.0,0.0,0.0,0.0);
+        else outpx = f;
     }
 
     if (!isfinite(outpx.x)) outpx.x = 0.0;
@@ -106,7 +119,7 @@ function Process(req)
     local iterations = math.floor(num("Iterations", 1))
     local useFill = math.floor(num("UseFillColor", 0))
     local ok, node = pcall(function()
-        return DVIPComputeNode({Name = "AnimeCompWhiteKeyingDCTL", Kernel = DCTLKernel})
+        return DVIPComputeNode({Name = "ACThinDCTL", Kernel = DCTLKernel})
     end)
     if ok and node then
         local outimg = node:Process(req, img, threshold, gamma, iterations, fr, fg2, fb, useFill)

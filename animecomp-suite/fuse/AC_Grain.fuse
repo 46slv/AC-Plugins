@@ -1,10 +1,10 @@
--- AnimeComp Jitter Fuse (DCTL)
--- Category: AnimeComp. hold-quantized layer jitter (A3)
+-- AC Grain Fuse (DCTL)
+-- Category: AC. deterministic film grain
 
-FuRegisterClass("AnimeComp_Jitter", CT_Tool, {
-    REGS_Name = "AC Jitter",
-    REGS_Category = "AnimeComp",
-    REGS_ToolTip = "AC Jitter (hold-quantized layer jitter (A3))",
+FuRegisterClass("AC_Grain", CT_Tool, {
+    REGS_Name = "AC Grain",
+    REGS_Category = "AC",
+    REGS_ToolTip = "AC Grain (deterministic film grain)",
     REG_Icon = "",
     REG_NoTile = true,
     REG_NoToolMenu = false,
@@ -17,29 +17,22 @@ function Create()
         LINKID_DataType = "Image",
         LINK_Max = 1,
     })
-    self:AddInput("Amplitude", "Amplitude", {
-        LINK_Main = 1, INP_ID = "Amplitude", INPN_Default = 2.0,
+    self:AddInput("Amount", "Amount", {
+        LINK_Main = 1, INP_ID = "Amount", INPN_Default = 0.15,
         INPID_InputControl = "SliderControl",
-        INP_MinScale = 0.0, INP_MaxScale = 50.0,
-        INP_Integer = false, INP_Scaled = false,
+        INP_MinScale = 0.0, INP_MaxScale = 1.0,
+        INP_Integer = false, INP_Scaled = true,
         ICS_ControlPage = "Controls",
     })
-    self:AddInput("HoldFrames", "Hold Frames", {
-        LINK_Main = 1, INP_ID = "HoldFrames", INPN_Default = 3,
-        INPID_InputControl = "SliderControl",
-        INP_MinScale = 1, INP_MaxScale = 24,
-        INP_Integer = true, INP_Scaled = false,
-        ICS_ControlPage = "Controls",
-    })
-    self:AddInput("Frame", "Frame", {
-        LINK_Main = 1, INP_ID = "Frame", INPN_Default = 0,
+    self:AddInput("Seed", "Seed", {
+        LINK_Main = 1, INP_ID = "Seed", INPN_Default = 1,
         INPID_InputControl = "SliderControl",
         INP_MinScale = 0, INP_MaxScale = 99999,
         INP_Integer = true, INP_Scaled = false,
         ICS_ControlPage = "Controls",
     })
-    self:AddInput("Seed", "Seed", {
-        LINK_Main = 1, INP_ID = "Seed", INPN_Default = 1,
+    self:AddInput("Frame", "Frame", {
+        LINK_Main = 1, INP_ID = "Frame", INPN_Default = 0,
         INPID_InputControl = "SliderControl",
         INP_MinScale = 0, INP_MaxScale = 99999,
         INP_Integer = true, INP_Scaled = false,
@@ -81,13 +74,14 @@ void sanitize_out(inout float4 o)
 }
 
 
-__KERNEL__ void jitter(__IMAGE__ fg, sampler_t sampler, float amplitude, float holdFrames, float frame, float seed, out __IMAGE__ dst)
+__KERNEL__ void grain(__IMAGE__ fg, sampler_t sampler, float amount, float seed, float frame, out __IMAGE__ dst)
 {
-    float hold = max(holdFrames, 1.0);
-    float q = floor(max(frame, 0.0) / hold);
-    float dx = (hash12(float2(seed * 0.731, q * 0.419), 9101.0) * 2.0 - 1.0) * amplitude;
-    float dy = (hash12(float2(seed * 0.317, q * 0.883), 9102.0) * 2.0 - 1.0) * amplitude;
-    float4 outpx = read_imagef(fg, sampler, coords + float2(dx, dy));
+    float4 px = read_imagef(fg, sampler, coords);
+    float a = clamp(px.w, 0.0, 1.0);
+    if (a <= 0.0) { write_imagef(dst, coords, (float4)(0.0,0.0,0.0,0.0)); return; }
+    float n = hash12(coords + float2(seed * 12.9898, frame * 78.233), seed * 0.317 + frame * 0.719) * 2.0 - 1.0;
+    float d = clamp(amount, 0.0, 1.0) * n;
+    float4 outpx = (float4)(clamp(px.x + d, 0.0, 1.0), clamp(px.y + d, 0.0, 1.0), clamp(px.z + d, 0.0, 1.0), a);
     sanitize_out(outpx);
     write_imagef(dst, coords, outpx);
 }
@@ -102,15 +96,14 @@ function Process(req)
         if v == nil then return def end
         return v
     end
-    local amplitude = num("Amplitude", 2.0)
-    local holdFrames = math.floor(num("HoldFrames", 3))
-    local frame = num("Frame", 0)
+    local amount = num("Amount", 0.15)
     local seed = num("Seed", 1)
+    local frame = num("Frame", 0)
     local ok, node = pcall(function()
-        return DVIPComputeNode({Name = "AnimeCompJitterDCTL", Kernel = DCTLKernel})
+        return DVIPComputeNode({Name = "ACGrainDCTL", Kernel = DCTLKernel})
     end)
     if ok and node then
-        local outimg = node:Process(req, img, amplitude, holdFrames, frame, seed)
+        local outimg = node:Process(req, img, amount, seed, frame)
         if outimg then
             self.Output:Set(req, outimg)
             return

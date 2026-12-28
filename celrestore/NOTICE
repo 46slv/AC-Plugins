@@ -3,6 +3,9 @@ Copyright 2026 CelRestore contributors
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
+This component is kept as the upstream reference for the AC Suite's
+AC AntiAntiAlias plugin; the standalone bundle has been retired from deployment.
+
 This product implements the "Anti Anti Alias" pipeline (remove anti-aliasing and
 posterize to a palette) as an original C++17 / OpenFX implementation, based on the
 documented behavior of the following Apache-2.0 licensed works:

@@ -1,5 +1,5 @@
-// Minimal offline OFX host harness for Distance Gradation (project-owned; do not modify).
-// Loads build\DistanceGradation.ofx.bundle\Contents\Win64\DistanceGradation.ofx,
+// Minimal offline OFX host harness for AC DistanceGradation (project-owned; do not modify).
+// Loads build\ACDistanceGradation.ofx.bundle\Contents\Win64\ACDistanceGradation.ofx,
 // checks plugin metadata/parameters, renders test images and verifies pixels.
 // Build: target ofx_host_test -> build/Release/ofx_host_test.exe
 #define NOMINMAX
@@ -664,7 +664,7 @@ int main() {
     gMemorySuite.memoryFree = hMemoryFree;
     gMessageSuite.message = hMessage;
 
-    const char *pluginPath = "build\\DistanceGradation.ofx.bundle\\Contents\\Win64\\DistanceGradation.ofx";
+    const char *pluginPath = "build\\ACDistanceGradation.ofx.bundle\\Contents\\Win64\\ACDistanceGradation.ofx";
     HMODULE mod = LoadLibraryA(pluginPath);
     if (!mod) {
         std::printf("FAIL: LoadLibrary(%s) err=%lu\n", pluginPath, GetLastError());
@@ -680,7 +680,7 @@ int main() {
     plug->setHost(&gHost);
 
     std::printf("=== 1. Metadata & Lifecycle ===\n");
-    check(std::strcmp(plug->pluginIdentifier, "com.46slv.distancegradation") == 0, "pluginIdentifier");
+    check(std::strcmp(plug->pluginIdentifier, "com.46slv.ac.distancegradation") == 0, "pluginIdentifier");
     const OfxStatus loadStatus = plug->mainEntry(kOfxActionLoad, nullptr, nullptr, nullptr);
     check(loadStatus == kOfxStatOK, "kOfxActionLoad");
     if (loadStatus != kOfxStatOK) {
@@ -692,8 +692,8 @@ int main() {
     initEffect(plug, effFilter, kOfxImageEffectContextFilter);
     initEffect(plug, effGeneral, kOfxImageEffectContextGeneral);
 
-    check(getStrProp(effFilter.props, kOfxPropLabel) == "Distance Gradation", "label");
-    check(getStrProp(effFilter.props, kOfxImageEffectPluginPropGrouping) == "46slv", "grouping");
+    check(getStrProp(effFilter.props, kOfxPropLabel) == "AC DistanceGradation", "label");
+    check(getStrProp(effFilter.props, kOfxImageEffectPluginPropGrouping) == "AC", "grouping");
     check(getStrProp(effFilter.props, kOfxImageEffectPropSupportedContexts, 0) == kOfxImageEffectContextFilter,
           "supports Filter context");
     check(getStrProp(effFilter.props, kOfxImageEffectPropSupportedContexts, 1) == kOfxImageEffectContextGeneral,

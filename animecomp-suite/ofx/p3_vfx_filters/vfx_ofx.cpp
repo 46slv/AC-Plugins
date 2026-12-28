@@ -1,4 +1,4 @@
-// AnimeComp VFX - OFX 1.4 plugin (P3-18). See docs/contracts/p3-vfx-filters.md.
+// AC VFX - OFX 1.4 plugin (P3-18). See docs/contracts/p3-vfx-filters.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -19,9 +19,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.vfx";
+const char* kPluginId = "com.46slv.ac.vfx";
 const char* kPluginLabel = "AC VFX";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kCudaKey = "vfx_v1";
 
 // Kernels mirror render_vfx after the OFX premul read: exact 32-bit hash,

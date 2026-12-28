@@ -1,10 +1,10 @@
--- AnimeComp RGBShifter Fuse (DCTL)
--- Category: AnimeComp. R/G/B channel shift
+-- AC Jitter Fuse (DCTL)
+-- Category: AC. hold-quantized layer jitter (A3)
 
-FuRegisterClass("AnimeComp_RGBShifter", CT_Tool, {
-    REGS_Name = "AC RGBShifter",
-    REGS_Category = "AnimeComp",
-    REGS_ToolTip = "AC RGBShifter (R/G/B channel shift)",
+FuRegisterClass("AC_Jitter", CT_Tool, {
+    REGS_Name = "AC Jitter",
+    REGS_Category = "AC",
+    REGS_ToolTip = "AC Jitter (hold-quantized layer jitter (A3))",
     REG_Icon = "",
     REG_NoTile = true,
     REG_NoToolMenu = false,
@@ -17,18 +17,32 @@ function Create()
         LINKID_DataType = "Image",
         LINK_Max = 1,
     })
-    self:AddInput("ShiftX", "Shift X", {
-        LINK_Main = 1, INP_ID = "ShiftX", INPN_Default = 3.0,
+    self:AddInput("Amplitude", "Amplitude", {
+        LINK_Main = 1, INP_ID = "Amplitude", INPN_Default = 2.0,
         INPID_InputControl = "SliderControl",
-        INP_MinScale = -100.0, INP_MaxScale = 100.0,
+        INP_MinScale = 0.0, INP_MaxScale = 50.0,
         INP_Integer = false, INP_Scaled = false,
         ICS_ControlPage = "Controls",
     })
-    self:AddInput("ShiftY", "Shift Y", {
-        LINK_Main = 1, INP_ID = "ShiftY", INPN_Default = 0.0,
+    self:AddInput("HoldFrames", "Hold Frames", {
+        LINK_Main = 1, INP_ID = "HoldFrames", INPN_Default = 3,
         INPID_InputControl = "SliderControl",
-        INP_MinScale = -100.0, INP_MaxScale = 100.0,
-        INP_Integer = false, INP_Scaled = false,
+        INP_MinScale = 1, INP_MaxScale = 24,
+        INP_Integer = true, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("Frame", "Frame", {
+        LINK_Main = 1, INP_ID = "Frame", INPN_Default = 0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0, INP_MaxScale = 99999,
+        INP_Integer = true, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("Seed", "Seed", {
+        LINK_Main = 1, INP_ID = "Seed", INPN_Default = 1,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0, INP_MaxScale = 99999,
+        INP_Integer = true, INP_Scaled = false,
         ICS_ControlPage = "Controls",
     })
     self:AddOutput("Output", "Output", {
@@ -67,13 +81,13 @@ void sanitize_out(inout float4 o)
 }
 
 
-__KERNEL__ void rgb_shifter(__IMAGE__ fg, sampler_t sampler, float shiftX, float shiftY, out __IMAGE__ dst)
+__KERNEL__ void jitter(__IMAGE__ fg, sampler_t sampler, float amplitude, float holdFrames, float frame, float seed, out __IMAGE__ dst)
 {
-    float2 s = float2(shiftX, shiftY);
-    float4 c = read_imagef(fg, sampler, coords);
-    float r = read_imagef(fg, sampler, coords + s).x;
-    float b = read_imagef(fg, sampler, coords - s).z;
-    float4 outpx = (float4)(r, c.y, b, c.w);
+    float hold = max(holdFrames, 1.0);
+    float q = floor(max(frame, 0.0) / hold);
+    float dx = (hash12(float2(seed * 0.731, q * 0.419), 9101.0) * 2.0 - 1.0) * amplitude;
+    float dy = (hash12(float2(seed * 0.317, q * 0.883), 9102.0) * 2.0 - 1.0) * amplitude;
+    float4 outpx = read_imagef(fg, sampler, coords + float2(dx, dy));
     sanitize_out(outpx);
     write_imagef(dst, coords, outpx);
 }
@@ -88,13 +102,15 @@ function Process(req)
         if v == nil then return def end
         return v
     end
-    local shiftX = num("ShiftX", 3.0)
-    local shiftY = num("ShiftY", 0.0)
+    local amplitude = num("Amplitude", 2.0)
+    local holdFrames = math.floor(num("HoldFrames", 3))
+    local frame = num("Frame", 0)
+    local seed = num("Seed", 1)
     local ok, node = pcall(function()
-        return DVIPComputeNode({Name = "AnimeCompRGBShifterDCTL", Kernel = DCTLKernel})
+        return DVIPComputeNode({Name = "ACJitterDCTL", Kernel = DCTLKernel})
     end)
     if ok and node then
-        local outimg = node:Process(req, img, shiftX, shiftY)
+        local outimg = node:Process(req, img, amplitude, holdFrames, frame, seed)
         if outimg then
             self.Output:Set(req, outimg)
             return

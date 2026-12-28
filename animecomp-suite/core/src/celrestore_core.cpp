@@ -1,5 +1,5 @@
 // Copyright 2026 CelRestore contributors. Licensed under the Apache License, Version 2.0.
-// Ported into AnimeComp-Suite verbatim from the CelRestore core except this
+// Ported into AC Suite verbatim from the CelRestore core except this
 // notice header; see NOTICE and LICENSE at the suite root. No algorithm changes.
 #include "celrestore/celrestore_core.h"
 

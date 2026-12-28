@@ -1,6 +1,6 @@
 # CelRestore OFX — Slice 1 Contract
 
-> Integrated into AnimeComp-Suite as `com.46slv.animecomp.antiantialias` (`AC AntiAntiAlias` / `AnimeComp`); this separate plugin ID is retired upstream reference (not deployed).
+> Integrated into AC Suite as `com.46slv.ac.antiantialias` (`AC AntiAntiAlias` / `AC`); this separate plugin ID is retired upstream reference (not deployed).
 
 対象: DaVinci Resolve Studio 21.x (Windows x64) / OpenFX 1.4。
 正本: 本ファイル、`core/include/celrestore/celrestore_core.h`、`tests/contract_tests.cpp`、`tests/gate_check.py`、`.pi/verify-manifest.json`、`LICENSE`、`NOTICE`。
@@ -319,7 +319,7 @@ CLI:
 ### 8.1 名前・バージョン・プラグインID
 
 - プラグインのラベル（表示名）を **`AC AntiAntiAlias`** に変更する（2〜3文字プレフィックス規約）。
-- プラグインIDは上流参照リポジトリの `com.46slv.celrestore.antiantialias` を維持する（suite 統合時の `com.46slv.animecomp.antiantialias` への移植は別スライス。本節では上流の CelRestore を強化し、Resolve実機で `AC AntiAntiAlias` としてロード・描画確認する）。
+- プラグインIDは上流参照リポジトリの `com.46slv.celrestore.antiantialias` を維持する（suite 統合時の `com.46slv.ac.antiantialias` への移植は別スライス。本節では上流の CelRestore を強化し、Resolve実機で `AC AntiAntiAlias` としてロード・描画確認する）。
 - グループは `CelRestore` のまま。プラグインバージョンは 1.1（`OFX::PluginFactoryHelper<...>(kPluginId, 1, 1)`）。
 - 説明文（description）は「AA除去＋パレット化（OLM Anti Anti Alias 互換パイプライン）」を維持し、必要ならセル画向け強化の文言を追加してよい。
 

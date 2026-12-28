@@ -1,4 +1,4 @@
-// AnimeComp Light Wrap - OFX 1.4 plugin (P0-2). See docs/contracts/light-wrap.md.
+// AC Light Wrap - OFX 1.4 plugin (P0-2). See docs/contracts/light-wrap.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -20,9 +20,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.lightwrap";
+const char* kPluginId = "com.46slv.ac.lightwrap";
 const char* kPluginLabel = "AC Light Wrap";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kBGClipName = "BG";
 const char* kCudaKey = "lightwrap_v1";
 

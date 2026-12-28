@@ -1,12 +1,12 @@
 # P1-7 TargetGrad (Linear/Radial) & P1-8 FsFlare — Contract v1
 
-対象: DaVinci Resolve Studio 21.x (Windows x64) / OpenFX 1.4 (`AnimeCompTargetGrad.ofx.bundle`, `AnimeCompFsFlare.ofx.bundle`) + Fusion DCTL (`fuse/AnimeComp_TargetGrad.fuse`).
+対象: DaVinci Resolve Studio 21.x (Windows x64) / OpenFX 1.4 (`ACTargetGrad.ofx.bundle`, `ACFsFlare.ofx.bundle`) + Fusion DCTL (`fuse/AC_TargetGrad.fuse`).
 正本: 本ファイル、`core/include/animecomp/grad_flare.h`、`tests/p1_grad_flare_gate.py`、`.pi/verify-manifest.json`。
 
-## 1. P1-7 `TargetGrad` (`com.46slv.animecomp.targetgrad`)
+## 1. P1-7 `TargetGrad` (`com.46slv.ac.targetgrad`)
 
-- ラベル: `AC TargetGrad`、グループ: `AnimeComp`、コンテキスト: Filter + General
-- 出力パス: `build/AnimeCompTargetGrad.ofx.bundle/Contents/Win64/AnimeCompTargetGrad.ofx` + `fuse/AnimeComp_TargetGrad.fuse`
+- ラベル: `AC TargetGrad`、グループ: `AC`、コンテキスト: Filter + General
+- 出力パス: `build/ACTargetGrad.ofx.bundle/Contents/Win64/ACTargetGrad.ofx` + `fuse/AC_TargetGrad.fuse`
 - アルゴリズム:
   1. `opacity <= 0.0f` なら identity（サニタイズした `fg`）。
   2. 対象マスク: `a > 0` かつ (`target_all == true` または straight RGB が `target_color` と `max(|r-tr|,|g-tg|,|b-tb|) <= color_tolerance`) なら `m = a`、それ以外は 0。
@@ -18,10 +18,10 @@
 - パラメータ（13 個）:
   `gradMode` (Choice: Linear=0, Radial=1), `startX` (Double 0..1, default 0.0), `startY` (Double 0..1, default 0.0), `endX` (Double 0..1, default 1.0), `endY` (Double 0..1, default 1.0), `startColor` (RGB, default `(1,0.8,0.2)`), `endColor` (RGB, default `(0.1,0.2,0.8)`), `gamma` (Double 0.1..5.0, default 1.0), `targetAll` (Bool, default true), `targetColor` (RGB, default `(1,1,1)`), `colorTolerance` (Double 0..1, default 0.08), `opacity` (Double 0..1, default 1.0), `blendMode` (Choice: Normal=0, Screen=1, Add=2, Multiply=3)。
 
-## 2. P1-8 `FsFlare` (`com.46slv.animecomp.fsflare`)
+## 2. P1-8 `FsFlare` (`com.46slv.ac.fsflare`)
 
-- ラベル: `AC FsFlare`、グループ: `AnimeComp`、コンテキスト: Filter + General
-- 出力パス: `build/AnimeCompFsFlare.ofx.bundle/Contents/Win64/AnimeCompFsFlare.ofx`
+- ラベル: `AC FsFlare`、グループ: `AC`、コンテキスト: Filter + General
+- 出力パス: `build/ACFsFlare.ofx.bundle/Contents/Win64/ACFsFlare.ofx`
 - アルゴリズム（白黒マスク・輝度閾値からのアニメ透過光グロー）:
   1. `(radius <= 0.0f || intensity <= 0.0f) && !flare_only` なら identity（サニタイズした `fg`）。`flare_only` 時は全画素 0。
   2. 輝度マスク抽出: straight RGB の `luma = luma_rec709(r,g,b)` から `hl = clamp01((luma - th) / max(1e-4f, 1.0f - th)) * fg.a`。

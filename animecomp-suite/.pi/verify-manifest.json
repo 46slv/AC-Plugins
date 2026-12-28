@@ -1,6 +1,6 @@
 {
   "schema": "ac-verify-manifest/v1",
-  "manifestId": "animecomp-ac-aaa-v1",
+  "manifestId": "ac-suite-aaa-v1",
   "assertionScanPaths": ["tests/phase0_core_tests.cpp", "tests/p2_olm_gate.py"],
   "checks": [
     {
@@ -126,7 +126,7 @@
     {
       "id": "ac-aaa-bundle-exists",
       "required": true,
-      "command": ["pwsh", "-NoProfile", "-Command", "if (-not (Test-Path 'build/AnimeCompAntiAntiAlias.ofx.bundle/Contents/Win64/AnimeCompAntiAntiAlias.ofx')) { Write-Output 'AC AAA BUNDLE MISSING'; exit 1 }; Write-Output 'AC AAA ARTIFACTS OK'"],
+      "command": ["pwsh", "-NoProfile", "-Command", "if (-not (Test-Path 'build/ACAntiAntiAlias.ofx.bundle/Contents/Win64/ACAntiAntiAlias.ofx')) { Write-Output 'AC AAA BUNDLE MISSING'; exit 1 }; Write-Output 'AC AAA ARTIFACTS OK'"],
       "cwd": ".",
       "timeoutMs": 60000,
       "expected": { "exitCode": 0, "stdoutIncludes": ["AC AAA ARTIFACTS OK"] }

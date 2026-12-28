@@ -1,4 +1,4 @@
-# Distance Gradation OFX — Contract v1
+# AC DistanceGradation OFX — Contract v1
 
 対象: DaVinci Resolve Studio 21.2.1.7 (Windows x64) / OpenFX 1.4。
 目的: OLM Digital「OLM Distance Gradation」(AE 用、Apache-2.0) 相当の
@@ -16,7 +16,7 @@
 | `src/distance_gradation_ofx.cpp` | OFX 1.4 プラグイン実装 |
 | `CMakeLists.txt` | ビルド設定（下記） |
 | `README.md` | 既存を必要に応じ更新 |
-| `build/DistanceGradation.ofx.bundle/Contents/Win64/DistanceGradation.ofx` | ビルド成果物 |
+| `build/ACDistanceGradation.ofx.bundle/Contents/Win64/ACDistanceGradation.ofx` | ビルド成果物 |
 | `build/Release/contract_tests.exe` | 契約テスト実行ファイル |
 
 変更禁止: `src/distance_gradation_core.h`, `tests/contract_tests.cpp`, `.pi/verify-manifest.json`, `docs/contract.md`。
@@ -127,9 +127,9 @@ straight 色 `sr = (src_a > 0) ? clamp(src_r / src_a, 0, 1) : 0`（G, B 同様�
 
 ## 3. OFX プラグイン仕様
 
-- プラグイン ID: `com.46slv.distancegradation`
-- ラベル: `Distance Gradation`
-- グループ: `46slv`
+- プラグイン ID: `com.46slv.ac.distancegradation`
+- ラベル: `AC DistanceGradation`
+- グループ: `AC`
 - コンテキスト: `kOfxImageEffectContextFilter` と `kOfxImageEffectContextGeneral`
 - クリップ: 入力 `Source`（`kOfxImageEffectSimpleSourceClipName`）、出力 `Output`（`kOfxImageEffectOutputClipName`）。
   コンポーネントは `kOfxImageComponentRGBA`。
@@ -176,14 +176,14 @@ Choice の値は上記の順（0 始まり）。`gradColor` / `bgColor` は OFX 
   （`OpenFX-1.4/include` と `Support/include`、`Support/Library/ofxs*.cpp` をコンパイル。
   `CMakeLists.txt` は標準的な OFX テンプレート構成）。
 - ターゲット:
-  - `DistanceGradation`（MODULE、`src/distance_gradation_ofx.cpp` + `src/distance_gradation_core.cpp` + OFX SDK の `ofxs*.cpp` をリンク、出力 `build/DistanceGradation.ofx.bundle/Contents/Win64/DistanceGradation.ofx`）
+  - `ACDistanceGradation`（MODULE、`src/distance_gradation_ofx.cpp` + `src/distance_gradation_core.cpp` + OFX SDK の `ofxs*.cpp` をリンク、出力 `build/ACDistanceGradation.ofx.bundle/Contents/Win64/ACDistanceGradation.ofx`）
   - `contract_tests`（実行ファイル、`src/distance_gradation_core.cpp` と `tests/contract_tests.cpp` をリンク、
     出力 `build/Release/contract_tests.exe`）
   - `ofx_host_test`（実行ファイル、`tests/ofx_host_test.cpp` のみ。OFX SDK の include ディレクトリは必要だが
     `ofxs*.cpp` はリンクしない。出力 `build/Release/ofx_host_test.exe`）
 - `contract_tests.exe` は全テスト成功時に `ALL CONTRACT TESTS PASSED (N/N)` を出力して exit 0、
   失敗時は詳細を出力して exit 1。
-- `ofx_host_test.exe` は `build\DistanceGradation.ofx.bundle\Contents\Win64\DistanceGradation.ofx` を
+- `ofx_host_test.exe` は `build\ACDistanceGradation.ofx.bundle\Contents\Win64\ACDistanceGradation.ofx` を
   動的ロードして検証し、全テスト成功時に `ALL OFX HOST TESTS PASSED (N/N)` を出力して exit 0、失敗時は exit 1。
 
 ## 5. 検証と完了条件

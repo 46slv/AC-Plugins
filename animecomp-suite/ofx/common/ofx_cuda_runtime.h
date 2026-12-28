@@ -1,5 +1,5 @@
 #pragma once
-// Reusable dynamic CUDA runtime for AnimeComp OFX plugins.
+// Reusable dynamic CUDA runtime for AC Suite OFX plugins.
 //
 // Loads nvcuda.dll (CUDA Driver API) and Resolve's nvrtc64_120_0.dll
 // (NVRTC) at runtime: zero build-time CUDA Toolkit dependency. The host

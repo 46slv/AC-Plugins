@@ -1,10 +1,10 @@
--- AnimeComp Grain Fuse (DCTL)
--- Category: AnimeComp. deterministic film grain
+-- AC RGBShifter Fuse (DCTL)
+-- Category: AC. R/G/B channel shift
 
-FuRegisterClass("AnimeComp_Grain", CT_Tool, {
-    REGS_Name = "AC Grain",
-    REGS_Category = "AnimeComp",
-    REGS_ToolTip = "AC Grain (deterministic film grain)",
+FuRegisterClass("AC_RGBShifter", CT_Tool, {
+    REGS_Name = "AC RGBShifter",
+    REGS_Category = "AC",
+    REGS_ToolTip = "AC RGBShifter (R/G/B channel shift)",
     REG_Icon = "",
     REG_NoTile = true,
     REG_NoToolMenu = false,
@@ -17,25 +17,18 @@ function Create()
         LINKID_DataType = "Image",
         LINK_Max = 1,
     })
-    self:AddInput("Amount", "Amount", {
-        LINK_Main = 1, INP_ID = "Amount", INPN_Default = 0.15,
+    self:AddInput("ShiftX", "Shift X", {
+        LINK_Main = 1, INP_ID = "ShiftX", INPN_Default = 3.0,
         INPID_InputControl = "SliderControl",
-        INP_MinScale = 0.0, INP_MaxScale = 1.0,
-        INP_Integer = false, INP_Scaled = true,
+        INP_MinScale = -100.0, INP_MaxScale = 100.0,
+        INP_Integer = false, INP_Scaled = false,
         ICS_ControlPage = "Controls",
     })
-    self:AddInput("Seed", "Seed", {
-        LINK_Main = 1, INP_ID = "Seed", INPN_Default = 1,
+    self:AddInput("ShiftY", "Shift Y", {
+        LINK_Main = 1, INP_ID = "ShiftY", INPN_Default = 0.0,
         INPID_InputControl = "SliderControl",
-        INP_MinScale = 0, INP_MaxScale = 99999,
-        INP_Integer = true, INP_Scaled = false,
-        ICS_ControlPage = "Controls",
-    })
-    self:AddInput("Frame", "Frame", {
-        LINK_Main = 1, INP_ID = "Frame", INPN_Default = 0,
-        INPID_InputControl = "SliderControl",
-        INP_MinScale = 0, INP_MaxScale = 99999,
-        INP_Integer = true, INP_Scaled = false,
+        INP_MinScale = -100.0, INP_MaxScale = 100.0,
+        INP_Integer = false, INP_Scaled = false,
         ICS_ControlPage = "Controls",
     })
     self:AddOutput("Output", "Output", {
@@ -74,14 +67,13 @@ void sanitize_out(inout float4 o)
 }
 
 
-__KERNEL__ void grain(__IMAGE__ fg, sampler_t sampler, float amount, float seed, float frame, out __IMAGE__ dst)
+__KERNEL__ void rgb_shifter(__IMAGE__ fg, sampler_t sampler, float shiftX, float shiftY, out __IMAGE__ dst)
 {
-    float4 px = read_imagef(fg, sampler, coords);
-    float a = clamp(px.w, 0.0, 1.0);
-    if (a <= 0.0) { write_imagef(dst, coords, (float4)(0.0,0.0,0.0,0.0)); return; }
-    float n = hash12(coords + float2(seed * 12.9898, frame * 78.233), seed * 0.317 + frame * 0.719) * 2.0 - 1.0;
-    float d = clamp(amount, 0.0, 1.0) * n;
-    float4 outpx = (float4)(clamp(px.x + d, 0.0, 1.0), clamp(px.y + d, 0.0, 1.0), clamp(px.z + d, 0.0, 1.0), a);
+    float2 s = float2(shiftX, shiftY);
+    float4 c = read_imagef(fg, sampler, coords);
+    float r = read_imagef(fg, sampler, coords + s).x;
+    float b = read_imagef(fg, sampler, coords - s).z;
+    float4 outpx = (float4)(r, c.y, b, c.w);
     sanitize_out(outpx);
     write_imagef(dst, coords, outpx);
 }
@@ -96,14 +88,13 @@ function Process(req)
         if v == nil then return def end
         return v
     end
-    local amount = num("Amount", 0.15)
-    local seed = num("Seed", 1)
-    local frame = num("Frame", 0)
+    local shiftX = num("ShiftX", 3.0)
+    local shiftY = num("ShiftY", 0.0)
     local ok, node = pcall(function()
-        return DVIPComputeNode({Name = "AnimeCompGrainDCTL", Kernel = DCTLKernel})
+        return DVIPComputeNode({Name = "ACRGBShifterDCTL", Kernel = DCTLKernel})
     end)
     if ok and node then
-        local outimg = node:Process(req, img, amount, seed, frame)
+        local outimg = node:Process(req, img, shiftX, shiftY)
         if outimg then
             self.Output:Set(req, outimg)
             return

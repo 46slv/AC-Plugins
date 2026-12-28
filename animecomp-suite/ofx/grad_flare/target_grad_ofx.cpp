@@ -1,4 +1,4 @@
-// AnimeComp TargetGrad - OFX 1.4 plugin (P1-7). See docs/contracts/p1-grad-flare.md.
+// AC TargetGrad - OFX 1.4 plugin (P1-7). See docs/contracts/p1-grad-flare.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -19,9 +19,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.targetgrad";
+const char* kPluginId = "com.46slv.ac.targetgrad";
 const char* kPluginLabel = "AC TargetGrad";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kCudaKey = "targetgrad_v1";
 
 // Single kernel mirroring render_target_grad after the OFX premul read

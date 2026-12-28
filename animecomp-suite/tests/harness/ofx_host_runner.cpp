@@ -1,4 +1,4 @@
-// Generic offline OFX host runner for AnimeComp Suite (Phase 0).
+// Generic offline OFX host runner for AC Suite (Phase 0).
 // Loads build\DistanceGradation.ofx.bundle\Contents\Win64\DistanceGradation.ofx,
 // checks plugin metadata/parameters, renders test images and verifies pixels.
 // Build: target ofx_host_test -> build/Release/ofx_host_test.exe
@@ -518,7 +518,7 @@ static OfxHost gHost = {nullptr, hFetchSuite};
 
 
 
-// Generic offline OFX host runner (AnimeComp Phase 0)
+// Generic offline OFX host runner (AC Phase 0)
 #include <chrono>
 static std::string jsonEscape(const std::string& s){std::string o;for(char c:s){if(c=='"'||c=='\\'){o+='\\';o+=c;}else if(c=='\n')o+="\\n";else if(c=='\r')o+="\\r";else if(c=='\t')o+="\\t";else o+=c;}return o;}
 static int failJson(const std::string& m){std::fprintf(stderr,"%s\n",m.c_str());std::printf("{\"ok\": false, \"error\": \"%s\"}\n",jsonEscape(m).c_str());return 1;}

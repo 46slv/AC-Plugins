@@ -1,13 +1,13 @@
 # P1-11 Outline & CellEmboss — Contract v1
 
-対象: DaVinci Resolve Studio 21.x (Windows x64) / OpenFX 1.4 (`AnimeCompOutline.ofx.bundle`, `AnimeCompCellEmboss.ofx.bundle`) + Fusion DCTL (`fuse/AnimeComp_Outline.fuse`).
+対象: DaVinci Resolve Studio 21.x (Windows x64) / OpenFX 1.4 (`ACOutline.ofx.bundle`, `ACCellEmboss.ofx.bundle`) + Fusion DCTL (`fuse/AC_Outline.fuse`).
 参照元: `bryful/F-s-PluginsProjects`（MIT、`Outline` / `CellEmboss`）。
 正本: 本ファイル、`core/include/animecomp/outline_emboss.h`、`tests/p1_outline_emboss_gate.py`、`.pi/verify-manifest.json`。
 
-## 1. P1-11a `Outline` (`com.46slv.animecomp.outline`)
+## 1. P1-11a `Outline` (`com.46slv.ac.outline`)
 
-- ラベル: `AC Outline`、グループ: `AnimeComp`、コンテキスト: Filter + General
-- 出力パス: `build/AnimeCompOutline.ofx.bundle/Contents/Win64/AnimeCompOutline.ofx` + `fuse/AnimeComp_Outline.fuse`（**必ず `CT_Tool` を使用、`CT_OptoTool` 禁止**）
+- ラベル: `AC Outline`、グループ: `AC`、コンテキスト: Filter + General
+- 出力パス: `build/ACOutline.ofx.bundle/Contents/Win64/ACOutline.ofx` + `fuse/AC_Outline.fuse`（**必ず `CT_Tool` を使用、`CT_OptoTool` 禁止**）
 - アルゴリズム:
   1. `thickness <= 0 || opacity <= 0` かつ `outline_only == false` なら identity（サニタイズした `fg`）。`outline_only == true` なら全画素 0。
   2. アルファ `a = clamp01(fg.a)` に対し、半径 `r = clamp(thickness, 1, 64)` の円形または分離 Max 膨張 `dilated_a` と Min 収縮 `eroded_a`（replicated border により全面不透明画像では `dilated_a == eroded_a == 1.0` で誤発火しない）を計算:
@@ -24,10 +24,10 @@
 - パラメータ（6 個）:
   `thickness` (Int 0..64, default 2), `position` (Choice: Outer=0, Inner=1, Center=2, default 0), `softness` (Double 0..32, default 0.0), `outlineColor` (RGB, default `(0,0,0)`), `opacity` (Double 0..1, default 1.0), `outlineOnly` (Bool, default false)。
 
-## 2. P1-11b `CellEmboss` (`com.46slv.animecomp.cellemboss`)
+## 2. P1-11b `CellEmboss` (`com.46slv.ac.cellemboss`)
 
-- ラベル: `AC CellEmboss`、グループ: `AnimeComp`、コンテキスト: Filter + General
-- 出力パス: `build/AnimeCompCellEmboss.ofx.bundle/Contents/Win64/AnimeCompCellEmboss.ofx`
+- ラベル: `AC CellEmboss`、グループ: `AC`、コンテキスト: Filter + General
+- 出力パス: `build/ACCellEmboss.ofx.bundle/Contents/Win64/ACCellEmboss.ofx`
 - アルゴリズム（セル向け立体ハイライト／シャドウエッジ）:
   1. `distance <= 0.0f || strength <= 0.0f` なら identity（サニタイズした `fg`）。
   2. 光源方向 `rad = angle_deg * pi / 180.0`、`dx = cos(rad) * distance`、`dy = sin(rad) * distance`。

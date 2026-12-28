@@ -1,4 +1,4 @@
-// AnimeComp InnerFlareRot - OFX 1.4 plugin (P0-4). See docs/contracts/inner-flare.md.
+// AC InnerFlareRot - OFX 1.4 plugin (P0-4). See docs/contracts/inner-flare.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -20,9 +20,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.innerflarerot";
+const char* kPluginId = "com.46slv.ac.innerflarerot";
 const char* kPluginLabel = "AC InnerFlareRot";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kCudaKey = "innerflarerot_v1";
 
 // Kernels mirror render_inner_flare_rot after the OFX premul read:

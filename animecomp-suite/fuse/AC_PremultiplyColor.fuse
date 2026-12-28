@@ -1,10 +1,10 @@
--- AnimeComp AlphaFill Fuse (DCTL, P2-14 LineAlphaTools)
--- Category: AnimeComp. fill transparent area with fill color
+-- AC PremultiplyColor Fuse (DCTL, P2-14 LineAlphaTools)
+-- Category: AC. premultiply / remove matte color
 
-FuRegisterClass("AnimeComp_AlphaFill", CT_Tool, {
-    REGS_Name = "AC AlphaFill",
-    REGS_Category = "AnimeComp",
-    REGS_ToolTip = "AC AlphaFill (fill transparent area with fill color)",
+FuRegisterClass("AC_PremultiplyColor", CT_Tool, {
+    REGS_Name = "AC PremultiplyColor",
+    REGS_Category = "AC",
+    REGS_ToolTip = "AC PremultiplyColor (premultiply / remove matte color)",
     REG_Icon = "",
     REG_NoTile = true,
     REG_NoToolMenu = false,
@@ -54,7 +54,7 @@ function Create()
 end
 
 local DCTLKernel = [==[
-// AnimeComp LineAlphaTools mode 3 (AlphaFill): premultiplied-safe, alpha==0 => RGB==0.
+// AC LineAlphaTools mode 4 (PremultiplyColor): premultiplied-safe, alpha==0 => RGB==0.
 __KERNEL__ void line_alpha_tools(__IMAGE__ fg, sampler_t sampler,
     float threshold, float gamma, int iterations,
     float fr, float fg2, float fb, int useFillColor,
@@ -66,8 +66,12 @@ __KERNEL__ void line_alpha_tools(__IMAGE__ fg, sampler_t sampler,
     float3 fill = max((float3)(fr, fg2, fb), 0.0);
     float4 outpx = (float4)(0.0, 0.0, 0.0, 0.0);
 
-    if (a < threshold) outpx = (float4)(fill, 1.0);
-    else outpx = f;
+    if (a <= 0.0) { outpx = (float4)(0.0,0.0,0.0,0.0); }
+    else if (useFillColor == 0) { outpx = f; }
+    else {
+        float3 dc = clamp((s - fill * (1.0 - a)) / max(a, 0.0001), 0.0, 1.0);
+        outpx = (float4)(dc * a, a);
+    }
 
     if (!isfinite(outpx.x)) outpx.x = 0.0;
     if (!isfinite(outpx.y)) outpx.y = 0.0;
@@ -98,7 +102,7 @@ function Process(req)
     local iterations = math.floor(num("Iterations", 1))
     local useFill = math.floor(num("UseFillColor", 0))
     local ok, node = pcall(function()
-        return DVIPComputeNode({Name = "AnimeCompAlphaFillDCTL", Kernel = DCTLKernel})
+        return DVIPComputeNode({Name = "ACPremultiplyColorDCTL", Kernel = DCTLKernel})
     end)
     if ok and node then
         local outimg = node:Process(req, img, threshold, gamma, iterations, fr, fg2, fb, useFill)

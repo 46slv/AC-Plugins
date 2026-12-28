@@ -71,7 +71,7 @@ def check_fixtures() -> None:
 
 def check_ofx_runner_and_plugin() -> None:
     runner = ROOT / "build" / "Release" / "ofx_host_runner.exe"
-    plugin = ROOT / "build" / "AnimeCompPassthrough.ofx.bundle" / "Contents" / "Win64" / "AnimeCompPassthrough.ofx"
+    plugin = ROOT / "build" / "ACPassthrough.ofx.bundle" / "Contents" / "Win64" / "ACPassthrough.ofx"
     assert runner.is_file(), f"Missing runner: {runner}"
     assert plugin.is_file(), f"Missing plugin: {plugin}"
 
@@ -104,8 +104,8 @@ def check_ofx_runner_and_plugin() -> None:
         assert res1.returncode == 0, f"runner float op=1 failed: {res1.stderr}\n{res1.stdout}"
         meta1 = json.loads(res1.stdout)
         assert meta1.get("ok") is True, f"meta1 ok!=True: {meta1}"
-        assert meta1.get("pluginId") == "com.46slv.animecomp.passthrough", f"bad pluginId: {meta1}"
-        assert meta1.get("group") == "AnimeComp", f"bad group: {meta1}"
+        assert meta1.get("pluginId") == "com.46slv.ac.passthrough", f"bad pluginId: {meta1}"
+        assert meta1.get("group") == "AC", f"bad group: {meta1}"
         assert float(meta1.get("bench1080pMs", 0)) > 0.0, f"missing bench1080pMs: {meta1}"
         assert int(meta1.get("nanInfCount", -1)) == 0, f"nanInfCount!=0: {meta1}"
         assert int(meta1.get("fringeViolationCount", -1)) == 0, f"fringe!=0: {meta1}"
@@ -143,10 +143,10 @@ def check_ofx_runner_and_plugin() -> None:
 
 
 def check_fuse_and_resolve_smoke() -> None:
-    fuse_path = ROOT / "fuse" / "AnimeComp_Passthrough.fuse"
+    fuse_path = ROOT / "fuse" / "AC_Passthrough.fuse"
     assert fuse_path.is_file(), f"Missing fuse: {fuse_path}"
     txt = fuse_path.read_text(encoding="utf-8")
-    for token in ["FuRegisterClass", "AnimeComp", "Process", "DCTL"]:
+    for token in ["FuRegisterClass", "AC_", "Process", "DCTL"]:
         assert token in txt, f"Fuse missing required token '{token}'"
 
     smoke_py = ROOT / "tests" / "harness" / "resolve_smoke.py"

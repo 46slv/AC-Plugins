@@ -11,10 +11,10 @@
 #include <mutex>
 #include <vector>
 
-#define kPluginName "Distance Gradation"
-#define kPluginGrouping "46slv"
+#define kPluginName "AC DistanceGradation"
+#define kPluginGrouping "AC"
 #define kPluginDescription "Distance gradation"
-#define kPluginIdentifier "com.46slv.distancegradation"
+#define kPluginIdentifier "com.46slv.ac.distancegradation"
 #define kPluginVersionMajor 1
 #define kPluginVersionMinor 0
 

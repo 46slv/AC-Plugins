@@ -11,9 +11,9 @@ plugins and Fusion Fuses.
 
 | Directory | Component | Plugin IDs / notes | License |
 | --- | --- | --- | --- |
-| `animecomp-suite/` | AnimeComp Suite | 23 OFX plugins including AC AntiAntiAlias (`com.46slv.animecomp.antiantialias`) plus 24 Fusion Fuse files; OFX group `AnimeComp` | Apache-2.0; MIT for bryful-derived parts (see `NOTICE`) |
-| `distance-gradation/` | Distance Gradation | `com.46slv.distancegradation` | Apache-2.0 |
-| `celrestore/` | CelRestore (upstream reference) | `com.46slv.celrestore.antiantialias`; integrated into the suite as AC AntiAntiAlias (`com.46slv.animecomp.antiantialias`) | Apache-2.0 |
+| `animecomp-suite/` | AC Suite | 23 OFX plugins including AC AntiAntiAlias (`com.46slv.ac.antiantialias`) plus 24 Fusion Fuse files; OFX group `AC` | Apache-2.0; MIT for bryful-derived parts (see `NOTICE`) |
+| `distance-gradation/` | AC DistanceGradation | `com.46slv.ac.distancegradation` | Apache-2.0 |
+| `celrestore/` | CelRestore (upstream reference) | `com.46slv.celrestore.antiantialias`; integrated into the AC Suite as AC AntiAntiAlias (`com.46slv.ac.antiantialias`); standalone bundle retired from deployment | Apache-2.0 |
 | `ac-colorkey-smoother/` | AC ColorKey & AC Smoother | `com.46slv.ac.colorkey`, `com.46slv.ac.smoother`; group `AC` | Apache-2.0 |
 
 ## Build
@@ -59,8 +59,8 @@ attributions are collected in `NOTICE`; the MIT license for bryful-derived parts
 
 This is a fresh snapshot of the component repositories at the source commits recorded in
 `PROVENANCE.md`. No git history was imported; internal development paths, task
-identifiers, and internal process labels were removed, while plugin IDs, bundle names,
-and labels are unchanged.
+identifiers, and internal process labels were removed. Plugin IDs, bundle names,
+labels, and OFX groups now use the AC naming convention.
 
 ## Not included
 

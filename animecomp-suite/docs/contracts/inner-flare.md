@@ -1,6 +1,6 @@
 # P0-4: InnerFlare & InnerFlareRot — Contract v1
 
-対象: DaVinci Resolve Studio 21.x (Windows x64) / OpenFX 1.4 (`AnimeCompInnerFlare.ofx.bundle` & `AnimeCompInnerFlareRot.ofx.bundle`).
+対象: DaVinci Resolve Studio 21.x (Windows x64) / OpenFX 1.4 (`ACInnerFlare.ofx.bundle` & `ACInnerFlareRot.ofx.bundle`).
 参照元: `bryful/F-s-PluginsProjects`（MIT、`InnerFlare` / `InnerFlareRot`）。
 正本: 本ファイル、`core/include/animecomp/inner_flare.h`、`tests/p0_inner_flare_gate.py`、`.pi/verify-manifest.json`。
 実装者はこれら正本ファイルを変更しないこと。
@@ -41,10 +41,10 @@
 
 ## 2. OpenFX 1.4 プラグイン仕様
 
-### 2.1 `AnimeCompInnerFlare`
-- プラグイン ID: `com.46slv.animecomp.innerflare`
-- ラベル: `AC InnerFlare`、グループ: `AnimeComp`、コンテキスト: Filter + General
-- 出力パス: `build/AnimeCompInnerFlare.ofx.bundle/Contents/Win64/AnimeCompInnerFlare.ofx`
+### 2.1 `ACInnerFlare`
+- プラグイン ID: `com.46slv.ac.innerflare`
+- ラベル: `AC InnerFlare`、グループ: `AC`、コンテキスト: Filter + General
+- 出力パス: `build/ACInnerFlare.ofx.bundle/Contents/Win64/ACInnerFlare.ofx`
 - パラメータ（7 個）:
   1. `radius` (Double, 0..300, default 16.0)
   2. `intensity` (Double, 0..5.0, default 1.0)
@@ -54,10 +54,10 @@
   6. `blendMode` (Choice, default 0: `Screen`, `Add`, `Normal`)
   7. `flareOnly` (Boolean, default false)
 
-### 2.2 `AnimeCompInnerFlareRot`
-- プラグイン ID: `com.46slv.animecomp.innerflarerot`
-- ラベル: `AC InnerFlareRot`、グループ: `AnimeComp`、コンテキスト: Filter + General
-- 出力パス: `build/AnimeCompInnerFlareRot.ofx.bundle/Contents/Win64/AnimeCompInnerFlareRot.ofx`
+### 2.2 `ACInnerFlareRot`
+- プラグイン ID: `com.46slv.ac.innerflarerot`
+- ラベル: `AC InnerFlareRot`、グループ: `AC`、コンテキスト: Filter + General
+- 出力パス: `build/ACInnerFlareRot.ofx.bundle/Contents/Win64/ACInnerFlareRot.ofx`
 - パラメータ（9 個）: 上記 7 個に加え
   8. `angle` (Double, -360..360, default 45.0)
   9. `length` (Double, 0..300, default 12.0)

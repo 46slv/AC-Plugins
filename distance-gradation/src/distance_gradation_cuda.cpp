@@ -1,4 +1,4 @@
-// Distance Gradation CUDA backend (dynamic nvcuda.dll + NVRTC, zero build-time
+// AC DistanceGradation CUDA backend (dynamic nvcuda.dll + NVRTC, zero build-time
 // CUDA Toolkit dependency). Resolve owns the CUDA context/stream; this file
 // only borrows the caller's current context and stream. All caches are
 // heap-allocated singletons that are intentionally never destroyed, so no

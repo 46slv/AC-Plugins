@@ -1,4 +1,4 @@
-# AnimeComp Suite
+# AC Suite
 
 DaVinci Resolve / Fusion anime compositing plugin suite (OpenFX 1.4 + Fusion Fuse/DCTL).
 
@@ -6,10 +6,10 @@ DaVinci Resolve / Fusion anime compositing plugin suite (OpenFX 1.4 + Fusion Fus
 
 - `core/` — host-independent C++17 float RGBA core (`animecomp_core`): gaussian/box/directional blur,
   premultiplied-safe blending (`blend_over_premul`), premul sanitization.
-- `ofx/template_passthrough/` — `AnimeCompPassthrough.ofx`
-  (`com.46slv.animecomp.passthrough`, group `AnimeComp`, Filter+General, Float/UByte/UShort, `opacity` param).
+- `ofx/template_passthrough/` — `ACPassthrough.ofx`
+  (`com.46slv.ac.passthrough`, group `AC`, Filter+General, Float/UByte/UShort, `opacity` param).
 - `ofx/common/` — shared OFX helpers (depth conversion `/255`, `/65535`, premul/straight).
-- `fuse/AnimeComp_Passthrough.fuse` — Fusion DCTL Fuse template.
+- `fuse/AC_Passthrough.fuse` — Fusion DCTL Fuse template.
 - `tests/harness/ofx_host_runner.exe` — offline OFX host CLI (`.rgba32f`, `--param`, `--bit-depth`,
   `--premul`, `--bg`, `--bench-1080p`, JSON report).
 - `tests/harness/verify_suite.py` — hygiene/golden gates + `--phase0-smoke`.
@@ -27,7 +27,7 @@ python tests/harness/verify_suite.py --phase0-smoke
 python tests/phase0_gate_check.py
 ```
 
-Outputs: `build/AnimeCompPassthrough.ofx.bundle/Contents/Win64/AnimeCompPassthrough.ofx`,
+Outputs: `build/ACPassthrough.ofx.bundle/Contents/Win64/ACPassthrough.ofx`,
 `build/Release/phase0_core_tests.exe`, `build/Release/ofx_host_runner.exe`.
 OpenFX SDK is taken from Resolve's bundled SDK under
 `C:/ProgramData/Blackmagic Design/DaVinci Resolve/Support/Developer/OpenFX`.

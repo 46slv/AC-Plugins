@@ -1,4 +1,4 @@
-// AnimeComp InnerFlare - OFX 1.4 plugin (P0-4). See docs/contracts/inner-flare.md.
+// AC InnerFlare - OFX 1.4 plugin (P0-4). See docs/contracts/inner-flare.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -20,9 +20,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.innerflare";
+const char* kPluginId = "com.46slv.ac.innerflare";
 const char* kPluginLabel = "AC InnerFlare";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kCudaKey = "innerflare_v1";
 
 // Kernels mirror render_inner_flare after the OFX premul read: seed from

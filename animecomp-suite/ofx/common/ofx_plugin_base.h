@@ -1,5 +1,5 @@
 #pragma once
-// Shared helpers for AnimeComp OpenFX plugins: depth conversion, premul handling.
+// Shared helpers for AC Suite OpenFX plugins: depth conversion, premul handling.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>

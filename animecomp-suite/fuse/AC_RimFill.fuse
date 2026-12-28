@@ -1,9 +1,9 @@
--- AnimeComp RimFill Fuse (DCTL, P0-3)
--- Category: AnimeComp. Directional backlight rim on foreground edges.
+-- AC RimFill Fuse (DCTL, P0-3)
+-- Category: AC. Directional backlight rim on foreground edges.
 
-FuRegisterClass("AnimeComp_RimFill", CT_Tool, {
+FuRegisterClass("AC_RimFill", CT_Tool, {
     REGS_Name = "AC RimFill",
-    REGS_Category = "AnimeComp",
+    REGS_Category = "AC",
     REGS_ToolTip = "AC RimFill (directional backlight rim)",
     REG_Icon = "",
     REG_NoTile = true,
@@ -175,7 +175,7 @@ function Process(req)
     local rimOnly = math.floor(num("RimOnly", 0))
     local treatWhite = math.floor(num("TreatWhiteTransparent", 0))
     local ok, node = pcall(function()
-        return DVIPComputeNode({Name = "AnimeCompRimFillDCTL", Kernel = DCTLKernel})
+        return DVIPComputeNode({Name = "ACRimFillDCTL", Kernel = DCTLKernel})
     end)
     if ok and node then
         local outimg = node:Process(req, img, angle, distance, softness, rr, rg, rb, opacity, blendMode, rimOnly, treatWhite)

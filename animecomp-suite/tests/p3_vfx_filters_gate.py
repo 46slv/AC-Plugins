@@ -57,8 +57,8 @@ def check_hygiene(arr: np.ndarray, label: str) -> None:
 
 def main() -> None:
     runner = ROOT / "build" / "Release" / "ofx_host_runner.exe"
-    p_vfx = ROOT / "build" / "AnimeCompVFX.ofx.bundle" / "Contents" / "Win64" / "AnimeCompVFX.ofx"
-    p_flt = ROOT / "build" / "AnimeCompFilters.ofx.bundle" / "Contents" / "Win64" / "AnimeCompFilters.ofx"
+    p_vfx = ROOT / "build" / "ACVFX.ofx.bundle" / "Contents" / "Win64" / "ACVFX.ofx"
+    p_flt = ROOT / "build" / "ACFilters.ofx.bundle" / "Contents" / "Win64" / "ACFilters.ofx"
     assert runner.is_file() and p_vfx.is_file() and p_flt.is_file()
 
     # 128x128 synthetic cel with gradient interior + transparent border
@@ -81,7 +81,7 @@ def main() -> None:
                             ["vfxMode=0", "density=1.5", "intensity=1.0", "seed=77"])
         _, out_v3 = run_ofx(runner, p_vfx, in_p, tdp / "v3.rgba32f",
                             ["vfxMode=0", "density=1.5", "intensity=1.0", "seed=88"])
-        assert meta_v1["pluginId"] == "com.46slv.animecomp.vfx"
+        assert meta_v1["pluginId"] == "com.46slv.ac.vfx"
         check_hygiene(out_v1, "Sputtering")
         assert float(np.max(np.abs(out_v1 - out_v2))) == 0.0, "VFX not deterministic for same seed!"
         assert float(np.mean(np.abs(out_v1 - out_v3))) > 1e-4, "VFX did not change for different seed!"
@@ -99,7 +99,7 @@ def main() -> None:
         # Posterization (mode=8)
         meta_p, out_p = run_ofx(runner, p_flt, in_p, tdp / "post.rgba32f",
                                 ["filterMode=8", "levels=4"], ["--bench-1080p"])
-        assert meta_p["pluginId"] == "com.46slv.animecomp.filters"
+        assert meta_p["pluginId"] == "com.46slv.ac.filters"
         check_hygiene(out_p, "Posterization")
         # ColorSpaceInvert (mode=11): invert twice == identity!
         _, out_inv1 = run_ofx(runner, p_flt, in_p, tdp / "inv1.rgba32f", ["filterMode=11"])
@@ -122,12 +122,12 @@ def main() -> None:
         bench_flt = float(meta_p.get("bench1080pMs", 0.0))
         assert bench_flt > 0.0
 
-    for fn in ["AnimeComp_Posterization.fuse", "AnimeComp_Mosaic.fuse", "AnimeComp_Threshold.fuse"]:
+    for fn in ["AC_Posterization.fuse", "AC_Mosaic.fuse", "AC_Threshold.fuse"]:
         fp = ROOT / "fuse" / fn
         assert fp.is_file(), f"Missing Fuse: {fp}"
         txt = fp.read_text(encoding="utf-8")
         assert "CT_OptoTool" not in txt, f"{fn} must NOT use CT_OptoTool!"
-        for tok in ["FuRegisterClass", "CT_Tool", "AnimeComp", "DCTL", "Process"]:
+        for tok in ["FuRegisterClass", "CT_Tool", "AC_", "DCTL", "Process"]:
             assert tok in txt, f"{fn} missing '{tok}'"
 
     print(f"[OK] P3-18 VFX (PSNR={psnr_vfx:.2f}dB, {bench_vfx:.2f}ms) & P3-19 Filters (PSNR={psnr_flt:.2f}dB, {bench_flt:.2f}ms) + 3 CT_Tool Fuses verified")

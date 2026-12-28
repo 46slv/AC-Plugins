@@ -65,7 +65,7 @@ def check_hygiene(arr: np.ndarray, label: str) -> None:
 
 def main() -> None:
     runner = ROOT / "build" / "Release" / "ofx_host_runner.exe"
-    plugin = ROOT / "build" / "AnimeCompRimFill.ofx.bundle" / "Contents" / "Win64" / "AnimeCompRimFill.ofx"
+    plugin = ROOT / "build" / "ACRimFill.ofx.bundle" / "Contents" / "Win64" / "ACRimFill.ofx"
     png_dir = ROOT / "tests" / "fixtures" / "png"
     assert runner.is_file(), f"Missing {runner}"
     assert plugin.is_file(), f"Missing {plugin}"
@@ -82,8 +82,8 @@ def main() -> None:
 
         # 1. Identity when distance=0
         meta_id, out_id = run_rf(runner, plugin, cel_p, tdp / "id.rgba32f", ["distance=0.0"])
-        assert meta_id["pluginId"] == "com.46slv.animecomp.rimfill", f"bad pluginId: {meta_id}"
-        assert meta_id["group"] == "AnimeComp", f"bad group: {meta_id}"
+        assert meta_id["pluginId"] == "com.46slv.ac.rimfill", f"bad pluginId: {meta_id}"
+        assert meta_id["group"] == "AC", f"bad group: {meta_id}"
         check_hygiene(out_id, "identity")
         assert float(np.max(np.abs(out_id - cel))) < 1e-5, "distance=0 must be exact identity"
 
@@ -133,11 +133,11 @@ def main() -> None:
         assert bench_ms > 0.0, "Missing 1080p bench"
 
     # 5. Fuse check
-    fuse_p = ROOT / "fuse" / "AnimeComp_RimFill.fuse"
+    fuse_p = ROOT / "fuse" / "AC_RimFill.fuse"
     assert fuse_p.is_file(), f"Missing {fuse_p}"
     txt = fuse_p.read_text(encoding="utf-8")
-    for tok in ["FuRegisterClass", "AnimeComp", "DCTL", "Process"]:
-        assert tok in txt, f"AnimeComp_RimFill.fuse missing '{tok}'"
+    for tok in ["FuRegisterClass", "AC_", "DCTL", "Process"]:
+        assert tok in txt, f"AC_RimFill.fuse missing '{tok}'"
 
     print(f"[OK] P0-3 RimFill verified: 4 angles directional OK, opaque FP=0, Byte PSNR={p_byte:.2f}dB, 1080p={bench_ms:.2f}ms")
     print("ALL P0-3 RIMFILL GATE CHECKS PASSED")

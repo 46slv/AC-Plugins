@@ -1,9 +1,9 @@
--- AnimeComp Light Wrap Fuse (DCTL, P0-2)
--- Category: AnimeComp. Wraps bright Background light inside foreground edges.
+-- AC Light Wrap Fuse (DCTL, P0-2)
+-- Category: AC. Wraps bright Background light inside foreground edges.
 
-FuRegisterClass("AnimeComp_LightWrap", CT_Tool, {
+FuRegisterClass("AC_LightWrap", CT_Tool, {
     REGS_Name = "AC Light Wrap",
-    REGS_Category = "AnimeComp",
+    REGS_Category = "AC",
     REGS_ToolTip = "AC Light Wrap (BG highlight wrap inside FG)",
     REG_Icon = "",
     REG_NoTile = true,
@@ -176,7 +176,7 @@ function Process(req)
     local blendMode = math.floor(num("BlendMode", 0))
     local wrapOnly = math.floor(num("WrapOnly", 0))
     local ok, node = pcall(function()
-        return DVIPComputeNode({Name = "AnimeCompLightWrapDCTL", Kernel = DCTLKernel})
+        return DVIPComputeNode({Name = "ACLightWrapDCTL", Kernel = DCTLKernel})
     end)
     if ok and node then
         local outimg = node:Process(req, img, bg, wrapWidth, intensity, lumaThreshold, bgBlur, tr, tg, tb, blendMode, wrapOnly)

@@ -1,6 +1,6 @@
 # P0-2: Light Wrap — Contract v1
 
-対象: DaVinci Resolve Studio 21.x (Windows x64) / OpenFX 1.4 (`AnimeCompLightWrap.ofx.bundle`) + Fusion DCTL (`fuse/AnimeComp_LightWrap.fuse`).
+対象: DaVinci Resolve Studio 21.x (Windows x64) / OpenFX 1.4 (`ACLightWrap.ofx.bundle`) + Fusion DCTL (`fuse/AC_LightWrap.fuse`).
 正本: 本ファイル、`core/include/animecomp/light_wrap.h`、`tests/p0_light_wrap_gate.py`、`.pi/verify-manifest.json`。
 実装者はこれら正本ファイルを変更しないこと。
 
@@ -34,16 +34,16 @@
 
 ## 2. OpenFX 1.4 プラグイン仕様
 
-- プラグイン ID: `com.46slv.animecomp.lightwrap`
+- プラグイン ID: `com.46slv.ac.lightwrap`
 - ラベル: `AC Light Wrap`
-- グループ: `AnimeComp`
+- グループ: `AC`
 - コンテキスト: `kOfxImageEffectContextGeneral`（および `kOfxImageEffectContextFilter`）
 - クリップ:
   - 入力 1: `Source` (`kOfxImageEffectSimpleSourceClipName`, RGBA, 必須)
   - 入力 2: `BG` (RGBA, optional = true)
   - 出力: `Output` (`kOfxImageEffectOutputClipName`, RGBA)
 - ビット深度: Float / UShort / UByte 対応、`SupportsTiles = 0`、`SupportsMultiResolution = 1`。
-- 出力パス: `build/AnimeCompLightWrap.ofx.bundle/Contents/Win64/AnimeCompLightWrap.ofx`
+- 出力パス: `build/ACLightWrap.ofx.bundle/Contents/Win64/ACLightWrap.ofx`
 
 ### パラメータ（7 個）
 
@@ -59,6 +59,6 @@
 
 ## 3. Fusion DCTL Fuse 仕様
 
-- ファイル: `fuse/AnimeComp_LightWrap.fuse`
-- カテゴリ: `AnimeComp`
+- ファイル: `fuse/AC_LightWrap.fuse`
+- カテゴリ: `AC`
 - 2入力 (`Input` = FG, `Background` = BG)、同等の 7 パラメータ、DCTL カーネル内蔵。

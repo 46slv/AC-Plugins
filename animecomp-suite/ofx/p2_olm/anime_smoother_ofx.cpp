@@ -1,4 +1,4 @@
-// AnimeComp AnimeSmoother - OFX 1.4 plugin. See docs/contracts/p2-olm-core.md.
+// AC AnimeSmoother - OFX 1.4 plugin. See docs/contracts/p2-olm-core.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -19,9 +19,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.animesmoother";
+const char* kPluginId = "com.46slv.ac.animesmoother";
 const char* kPluginLabel = "AC AnimeSmoother";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kCudaKey = "animesmoother";
 
 // CUDA kernels mirror render_anime_smoother (core/src/p2_olm.cpp) exactly:

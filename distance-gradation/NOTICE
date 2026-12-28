@@ -1,9 +1,9 @@
-Distance Gradation
-Copyright 2026 DistanceGradation contributors
+AC DistanceGradation
+Copyright 2026 AC DistanceGradation contributors
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
-This product implements the "Distance Gradation" pipeline as an original
+This product implements the "AC DistanceGradation" pipeline as an original
 C++17 / OpenFX implementation, based on the documented behavior of the
 following Apache-2.0 licensed works:
 

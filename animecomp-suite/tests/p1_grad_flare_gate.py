@@ -57,8 +57,8 @@ def check_hygiene(arr: np.ndarray, label: str) -> None:
 
 def main() -> None:
     runner = ROOT / "build" / "Release" / "ofx_host_runner.exe"
-    p_tg = ROOT / "build" / "AnimeCompTargetGrad.ofx.bundle" / "Contents" / "Win64" / "AnimeCompTargetGrad.ofx"
-    p_ff = ROOT / "build" / "AnimeCompFsFlare.ofx.bundle" / "Contents" / "Win64" / "AnimeCompFsFlare.ofx"
+    p_tg = ROOT / "build" / "ACTargetGrad.ofx.bundle" / "Contents" / "Win64" / "ACTargetGrad.ofx"
+    p_ff = ROOT / "build" / "ACFsFlare.ofx.bundle" / "Contents" / "Win64" / "ACFsFlare.ofx"
     assert runner.is_file() and p_tg.is_file() and p_ff.is_file()
 
     # 128x128 synthetic cel: left box white (1,1,1), right box green (0.1,0.8,0.2), transparent border
@@ -73,8 +73,8 @@ def main() -> None:
 
         # --- P1-7 TargetGrad Linear & Radial ---
         meta_id, out_id = run_ofx(runner, p_tg, in_p, tdp / "tg_id.rgba32f", ["opacity=0.0"])
-        assert meta_id["pluginId"] == "com.46slv.animecomp.targetgrad"
-        assert meta_id["group"] == "AnimeComp"
+        assert meta_id["pluginId"] == "com.46slv.ac.targetgrad"
+        assert meta_id["group"] == "AC"
         check_hygiene(out_id, "tg_id")
         assert float(np.max(np.abs(out_id - cel))) < 1e-5, "TargetGrad opacity=0 must be identity"
 
@@ -107,8 +107,8 @@ def main() -> None:
 
         # --- P1-8 FsFlare ---
         meta_fid, out_fid = run_ofx(runner, p_ff, in_p, tdp / "ff_id.rgba32f", ["radius=0.0"])
-        assert meta_fid["pluginId"] == "com.46slv.animecomp.fsflare"
-        assert meta_fid["group"] == "AnimeComp"
+        assert meta_fid["pluginId"] == "com.46slv.ac.fsflare"
+        assert meta_fid["group"] == "AC"
         check_hygiene(out_fid, "ff_id")
         assert float(np.max(np.abs(out_fid - cel))) < 1e-5, "FsFlare radius=0 must be identity"
 
@@ -132,11 +132,11 @@ def main() -> None:
         bench_ff = float(meta_fc.get("bench1080pMs", 0.0))
         assert bench_ff > 0.0
 
-    fuse_p = ROOT / "fuse" / "AnimeComp_TargetGrad.fuse"
+    fuse_p = ROOT / "fuse" / "AC_TargetGrad.fuse"
     assert fuse_p.is_file(), f"Missing {fuse_p}"
     txt = fuse_p.read_text(encoding="utf-8")
-    for tok in ["FuRegisterClass", "AnimeComp", "DCTL", "Process"]:
-        assert tok in txt, f"AnimeComp_TargetGrad.fuse missing '{tok}'"
+    for tok in ["FuRegisterClass", "AC_", "DCTL", "Process"]:
+        assert tok in txt, f"AC_TargetGrad.fuse missing '{tok}'"
 
     print(f"[OK] P1-7 TargetGrad (PSNR={psnr_tg:.2f}dB, 1080p={bench_tg:.2f}ms) & P1-8 FsFlare (PSNR={psnr_ff:.2f}dB, 1080p={bench_ff:.2f}ms) verified")
     print("ALL P1-7/8 GRAD & FLARE GATE CHECKS PASSED")

@@ -1,12 +1,12 @@
 # P1-9 CelBlur (OLM Blur equiv) & P1-10 MaxBlur (MinMax) — Contract v1
 
-対象: DaVinci Resolve Studio 21.x (Windows x64) / OpenFX 1.4 (`AnimeCompCelBlur.ofx.bundle`, `AnimeCompMaxBlur.ofx.bundle`).
+対象: DaVinci Resolve Studio 21.x (Windows x64) / OpenFX 1.4 (`ACCelBlur.ofx.bundle`, `ACMaxBlur.ofx.bundle`).
 正本: 本ファイル、`core/include/animecomp/blur_morph.h`、`tests/p1_blur_morph_gate.py`、`.pi/verify-manifest.json`。
 
-## 1. P1-9 `CelBlur` (`com.46slv.animecomp.celblur`)
+## 1. P1-9 `CelBlur` (`com.46slv.ac.celblur`)
 
-- ラベル: `AC CelBlur`、グループ: `AnimeComp`、コンテキスト: Filter + General
-- 出力パス: `build/AnimeCompCelBlur.ofx.bundle/Contents/Win64/AnimeCompCelBlur.ofx`
+- ラベル: `AC CelBlur`、グループ: `AC`、コンテキスト: Filter + General
+- 出力パス: `build/ACCelBlur.ofx.bundle/Contents/Win64/ACCelBlur.ofx`
 - アルゴリズム（OLM Blur 相当：セルの透明境界・色境界を守るアニメ向けブラー）:
   1. `radius <= 0.0f` なら identity（サニタイズした `fg`）。
   2. `iterations` 回（1..4）反復:
@@ -20,10 +20,10 @@
 - パラメータ（4 個）:
   `radius` (Double 0..100, default 4.0), `protectAlphaBoundary` (Bool, default true), `edgePreserve` (Double 0..1, default 0.0), `iterations` (Int 1..4, default 1)。
 
-## 2. P1-10 `MaxBlur` (`com.46slv.animecomp.maxblur`)
+## 2. P1-10 `MaxBlur` (`com.46slv.ac.maxblur`)
 
-- ラベル: `AC MaxBlur`、グループ: `AnimeComp`、コンテキスト: Filter + General
-- 出力パス: `build/AnimeCompMaxBlur.ofx.bundle/Contents/Win64/AnimeCompMaxBlur.ofx`
+- ラベル: `AC MaxBlur`、グループ: `AC`、コンテキスト: Filter + General
+- 出力パス: `build/ACMaxBlur.ofx.bundle/Contents/Win64/ACMaxBlur.ofx`
 - アルゴリズム（NF-Plugins `MaxBlur` / `MinMax` 準拠）:
   1. `radius <= 0` かつ (`mode != 2` または `softness <= 0`) なら identity（サニタイズした `fg`）。
   2. 分離可能な 1D スライディングウィンドウ Max / Min（monotone deque で `O(W*H)`、replicated border）を横→縦に適用:

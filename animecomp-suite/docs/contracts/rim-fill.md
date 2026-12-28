@@ -1,6 +1,6 @@
 # P0-3: RimFill — Contract v1
 
-対象: DaVinci Resolve Studio 21.x (Windows x64) / OpenFX 1.4 (`AnimeCompRimFill.ofx.bundle`) + Fusion DCTL (`fuse/AnimeComp_RimFill.fuse`).
+対象: DaVinci Resolve Studio 21.x (Windows x64) / OpenFX 1.4 (`ACRimFill.ofx.bundle`) + Fusion DCTL (`fuse/AC_RimFill.fuse`).
 正本: 本ファイル、`core/include/animecomp/rim_fill.h`、`tests/p0_rim_fill_gate.py`、`.pi/verify-manifest.json`。
 実装者はこれら正本ファイルを変更しないこと。
 
@@ -28,12 +28,12 @@
 
 ## 2. OpenFX 1.4 プラグイン仕様
 
-- プラグイン ID: `com.46slv.animecomp.rimfill`
+- プラグイン ID: `com.46slv.ac.rimfill`
 - ラベル: `AC RimFill`
-- グループ: `AnimeComp`
+- グループ: `AC`
 - コンテキスト: Filter + General
 - クリップ: `Source` (RGBA), `Output` (RGBA)
-- 出力パス: `build/AnimeCompRimFill.ofx.bundle/Contents/Win64/AnimeCompRimFill.ofx`
+- 出力パス: `build/ACRimFill.ofx.bundle/Contents/Win64/ACRimFill.ofx`
 
 ### パラメータ（8 個）
 
@@ -50,5 +50,5 @@
 
 ## 3. Fusion DCTL Fuse 仕様
 
-- ファイル: `fuse/AnimeComp_RimFill.fuse`
-- カテゴリ: `AnimeComp`、同等パラメータ、DCTL カーネル内蔵。
+- ファイル: `fuse/AC_RimFill.fuse`
+- カテゴリ: `AC`、同等パラメータ、DCTL カーネル内蔵。

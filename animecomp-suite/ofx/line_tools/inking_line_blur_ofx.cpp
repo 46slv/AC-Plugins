@@ -1,4 +1,4 @@
-// AnimeComp InkingLineBlur - OFX 1.4 plugin (P1-5). See docs/contracts/p1-line-tools.md.
+// AC InkingLineBlur - OFX 1.4 plugin (P1-5). See docs/contracts/p1-line-tools.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -20,9 +20,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.inkinglineblur";
+const char* kPluginId = "com.46slv.ac.inkinglineblur";
 const char* kPluginLabel = "AC InkingLineBlur";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kCudaKey = "inkinglineblur_v1";
 
 // Kernels mirror render_inking_line_blur after the OFX premul read.

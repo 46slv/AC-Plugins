@@ -1,9 +1,9 @@
--- AnimeComp Passthrough Fuse (DCTL template, Phase 0)
--- Category: AnimeComp. Multiplies premultiplied RGBA by Opacity.
+-- AC Passthrough Fuse (DCTL template, Phase 0)
+-- Category: AC. Multiplies premultiplied RGBA by Opacity.
 
-FuRegisterClass("AnimeComp_Passthrough", CT_Tool, {
+FuRegisterClass("AC_Passthrough", CT_Tool, {
     REGS_Name = "AC Passthrough",
-    REGS_Category = "AnimeComp",
+    REGS_Category = "AC",
     REGS_ToolTip = "AC Passthrough (Opacity template)",
     REG_Icon = "",
     REG_NoTile = true,
@@ -56,7 +56,7 @@ function Process(req)
     local opacity = self.Opacity:GetValue(req)
     if opacity == nil then opacity = 1.0 end
     local ok, node = pcall(function()
-        return DVIPComputeNode({Name = "AnimeCompPassthroughDCTL", Kernel = DCTLKernel})
+        return DVIPComputeNode({Name = "ACPassthroughDCTL", Kernel = DCTLKernel})
     end)
     if ok and node then
         local outimg = node:Process(req, img, opacity)

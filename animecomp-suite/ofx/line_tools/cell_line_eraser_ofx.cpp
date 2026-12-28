@@ -1,4 +1,4 @@
-// AnimeComp CellLineEraser - OFX 1.4 plugin (P1-6). See docs/contracts/p1-line-tools.md.
+// AC CellLineEraser - OFX 1.4 plugin (P1-6). See docs/contracts/p1-line-tools.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -19,9 +19,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.celllineeraser";
+const char* kPluginId = "com.46slv.ac.celllineeraser";
 const char* kPluginLabel = "AC CellLineEraser";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kCudaKey = "celllineeraser_v1";
 
 // Kernels mirror render_cell_line_eraser: persistent straight state

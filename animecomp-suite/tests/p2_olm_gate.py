@@ -14,9 +14,9 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[1]
 MAGIC = 0x32334752
 
-AAA_PLUGIN_ID = "com.46slv.animecomp.antiantialias"
+AAA_PLUGIN_ID = "com.46slv.ac.antiantialias"
 AAA_LABEL = "AC AntiAntiAlias"
-AAA_GROUP = "AnimeComp"
+AAA_GROUP = "AC"
 AAA_PARAM_COUNT = 108
 # Baseline: CelRestore 185-302 ms at 1080p AA cel image (must not regress).
 BENCH_1080P_BASELINE_MS = 185.0
@@ -529,7 +529,7 @@ def check_aaa_boundaries(runner: Path, plugin: Path) -> None:
 
 def check_aaa_source_contract() -> None:
     src = (ROOT / "ofx" / "p2_olm" / "anti_anti_alias_ofx.cpp").read_text(encoding="utf-8", errors="replace")
-    for tok in ["com.46slv.animecomp.antiantialias", "AC AntiAntiAlias", "AnimeComp",
+    for tok in ["com.46slv.ac.antiantialias", "AC AntiAntiAlias", "AC",
                 "strength", "edgeThreshold", "getValueAtTime", "color100",
                 "setSupportsMultiResolution(false)", "setRenderThreadSafety",
                 "eRenderInstanceSafe", "setSupportsCudaRender(false)"]:
@@ -620,9 +620,9 @@ def check_aaa_perf(runner: Path, plugin: Path) -> None:
 
 def main() -> None:
     runner = ROOT / "build" / "Release" / "ofx_host_runner.exe"
-    p_sm = ROOT / "build" / "AnimeCompAnimeSmoother.ofx.bundle" / "Contents" / "Win64" / "AnimeCompAnimeSmoother.ofx"
-    p_aaa = ROOT / "build" / "AnimeCompAntiAntiAlias.ofx.bundle" / "Contents" / "Win64" / "AnimeCompAntiAntiAlias.ofx"
-    p_uv = ROOT / "build" / "AnimeCompUVMap.ofx.bundle" / "Contents" / "Win64" / "AnimeCompUVMap.ofx"
+    p_sm = ROOT / "build" / "ACAnimeSmoother.ofx.bundle" / "Contents" / "Win64" / "ACAnimeSmoother.ofx"
+    p_aaa = ROOT / "build" / "ACAntiAntiAlias.ofx.bundle" / "Contents" / "Win64" / "ACAntiAntiAlias.ofx"
+    p_uv = ROOT / "build" / "ACUVMap.ofx.bundle" / "Contents" / "Win64" / "ACUVMap.ofx"
     assert runner.is_file() and p_sm.is_file() and p_aaa.is_file() and p_uv.is_file()
 
     # Staircase diagonal cel for AnimeSmoother (128x128)
@@ -656,8 +656,8 @@ def main() -> None:
 
         # --- P2-12 AnimeSmoother ---
         meta_sid, out_sid = run_ofx(runner, p_sm, stair_p, tdp / "sm_id.rgba32f", ["strength=0.0"])
-        assert meta_sid["pluginId"] == "com.46slv.animecomp.animesmoother"
-        assert meta_sid["group"] == "AnimeComp"
+        assert meta_sid["pluginId"] == "com.46slv.ac.animesmoother"
+        assert meta_sid["group"] == "AC"
         assert float(np.max(np.abs(out_sid - stair))) < 1e-5, "AnimeSmoother strength=0 must be identity"
 
         meta_sm, out_sm = run_ofx(runner, p_sm, stair_p, tdp / "sm_run.rgba32f",
@@ -690,7 +690,7 @@ def main() -> None:
         meta_uv, out_uv = run_ofx(runner, p_uv, tex_p, tdp / "uv_id.rgba32f",
                                   ["uOffset=0.0", "vOffset=0.0", "uScale=1.0", "vScale=1.0", "flipV=0", "wrapMode=0"],
                                   ["--bg", str(uv_p), "--bench-1080p"])
-        assert meta_uv["pluginId"] == "com.46slv.animecomp.uvmap"
+        assert meta_uv["pluginId"] == "com.46slv.ac.uvmap"
         check_hygiene(out_uv, "uv_id")
         p_uv_id = psnr_db(tex, out_uv)
         assert p_uv_id >= 50.0, f"UVMap identity PSNR too low: {p_uv_id:.2f}"

@@ -6,18 +6,18 @@ Designed from first principles for Japanese anime cel compositing in DaVinci Res
 - Cel boundaries are **not limited to 2 colors** — 3+ colors meeting at seams/junctions (any number of colors) must work cleanly.
 - **Proper cel-accurate color keying** is foundational.
 - Works natively with **DaVinci Resolve's Invert Mask / Power Window / Fusion Effect Mask** workflows.
-- Naming uses the **2-character `AC` prefix** (`AC ColorKey`, `AC Smoother`, grouping `AC`); no `AnimeComp` prefix.
+- Naming uses the **2-character `AC` prefix** (`AC ColorKey`, `AC Smoother`, grouping `AC`); no legacy prefix.
 - Target performance: **4K (3840x2160) 24 fps (<= 41.67 ms/frame)** via AVX2+OpenMP CPU core and zero-toolkit dynamic CUDA GPU backend (`nvcuda.dll` + Resolve bundled `nvrtc64_120_0.dll`).
 
 ### Role Division vs Existing Assets (No Overlap, No Breaking Changes)
 - **`CelRestore` / `AC AntiAntiAlias`** (`celrestore/`): Removes AA and restores hard cel palette edges *before* keying.
-- **`AnimeComp AnimeSmoother`** & **`AnimeComp ColorTools`** (`animecomp-suite/`): Legacy CPU-only suite plugins left untouched for full backward compatibility.
+- **`AC AnimeSmoother`** & **`AC ColorTools`** (`animecomp-suite/`): CPU-only suite plugins.
 - **`AC ColorKey`** (this repo, NEW): Dedicated cel multi-color keyer (1..8 simultaneous slots, strict/perceptual metrics, Fill/Seam/Edge modes, transparent-safe invert, morph refine, Keyed RGBA / Matte Only / Overlay outputs, optional garbage Mask clip).
 - **`AC Smoother`** (this repo, NEW): Mask-guided N-color cel boundary smoother (Staircase AA + Barrier-Stopped Boundary Soften, zero bleed across `Mask = 0` ink lines, corner preservation, optional Mask clip + Invert Mask + Dark Line protection).
 
 ### Repository Decision
 Created as a standalone component (`ac-colorkey-smoother/`) rather than adding to `animecomp-suite/`:
-1. Zero risk of regressing `AnimeComp-Suite`'s 22 deployed legacy bundles or 13 existing gates.
+1. Zero risk of regressing the suite's 22 deployed bundles or existing gates.
 2. Enables AVX2 + OpenMP (`/DELAYLOAD:vcomp140.dll`, `OMP_WAIT_POLICY=PASSIVE`) and dynamic CUDA/NVRTC GPU acceleration from day 1.
 3. Dedicated `.pi/verify-manifest.json` gate for clean independent verification.
 

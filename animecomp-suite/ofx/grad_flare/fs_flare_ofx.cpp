@@ -1,4 +1,4 @@
-// AnimeComp FsFlare - OFX 1.4 plugin (P1-8). See docs/contracts/p1-grad-flare.md.
+// AC FsFlare - OFX 1.4 plugin (P1-8). See docs/contracts/p1-grad-flare.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -20,9 +20,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.fsflare";
+const char* kPluginId = "com.46slv.ac.fsflare";
 const char* kPluginLabel = "AC FsFlare";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kCudaKey = "fsflare_v1";
 
 // Kernels mirror render_fs_flare after the OFX premul read: highlight mask

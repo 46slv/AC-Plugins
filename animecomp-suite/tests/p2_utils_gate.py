@@ -57,8 +57,8 @@ def check_hygiene(arr: np.ndarray, label: str) -> None:
 
 def main() -> None:
     runner = ROOT / "build" / "Release" / "ofx_host_runner.exe"
-    p_ct = ROOT / "build" / "AnimeCompColorTools.ofx.bundle" / "Contents" / "Win64" / "AnimeCompColorTools.ofx"
-    p_la = ROOT / "build" / "AnimeCompLineAlphaTools.ofx.bundle" / "Contents" / "Win64" / "AnimeCompLineAlphaTools.ofx"
+    p_ct = ROOT / "build" / "ACColorTools.ofx.bundle" / "Contents" / "Win64" / "ACColorTools.ofx"
+    p_la = ROOT / "build" / "ACLineAlphaTools.ofx.bundle" / "Contents" / "Win64" / "ACLineAlphaTools.ofx"
     assert runner.is_file() and p_ct.is_file() and p_la.is_file()
 
     # 128x128 cel: left=blue(0.2,0.4,0.8), right=green(0.2,0.8,0.3), center 3px black line at x=64
@@ -82,7 +82,7 @@ def main() -> None:
         # SelectColor: isolate blue left half
         meta_sc, out_sc = run_ofx(runner, p_ct, cel_p, tdp / "sc.rgba32f",
                                   ["toolMode=0", "targetColor=0.2,0.4,0.8", "tolerance=0.08"], ["--bench-1080p"])
-        assert meta_sc["pluginId"] == "com.46slv.animecomp.colortools"
+        assert meta_sc["pluginId"] == "com.46slv.ac.colortools"
         check_hygiene(out_sc, "SelectColor")
         assert float(out_sc[64, 40, 3]) > 0.95 and float(out_sc[64, 90, 3]) < 0.01, "SelectColor isolation failed"
 
@@ -111,7 +111,7 @@ def main() -> None:
         # WhiteKeying_LineMatte (mode=1): white paper becomes alpha==0, black line becomes opaque alpha==1!
         meta_wk, out_wk = run_ofx(runner, p_la, scan_p, tdp / "wk.rgba32f",
                                   ["toolMode=1", "threshold=0.5", "gamma=1.0"], ["--bench-1080p"])
-        assert meta_wk["pluginId"] == "com.46slv.animecomp.linealphatools"
+        assert meta_wk["pluginId"] == "com.46slv.ac.linealphatools"
         check_hygiene(out_wk, "WhiteKeying")
         assert float(out_wk[10, 10, 3]) < 0.02, f"WhiteKeying did not key out white bg: alpha={out_wk[10,10,3]}"
         assert float(out_wk[64, 64, 3]) > 0.95, f"WhiteKeying did not preserve black line: alpha={out_wk[64,64,3]}"
@@ -132,17 +132,17 @@ def main() -> None:
 
     # Verify all 10 P2-13/14 Fusion DCTL Fuses exist and use CT_Tool (NEVER CT_OptoTool)
     fuses = [
-        "AnimeComp_SelectColor.fuse", "AnimeComp_ColorSwitch.fuse", "AnimeComp_EdgeLine.fuse",
-        "AnimeComp_MainLineRepaint.fuse", "AnimeComp_SelectiveColorBlur.fuse",
-        "AnimeComp_LineExtraction.fuse", "AnimeComp_WhiteKeying.fuse", "AnimeComp_Thin.fuse",
-        "AnimeComp_AlphaFill.fuse", "AnimeComp_PremultiplyColor.fuse",
+        "AC_SelectColor.fuse", "AC_ColorSwitch.fuse", "AC_EdgeLine.fuse",
+        "AC_MainLineRepaint.fuse", "AC_SelectiveColorBlur.fuse",
+        "AC_LineExtraction.fuse", "AC_WhiteKeying.fuse", "AC_Thin.fuse",
+        "AC_AlphaFill.fuse", "AC_PremultiplyColor.fuse",
     ]
     for fn in fuses:
         fp = ROOT / "fuse" / fn
         assert fp.is_file(), f"Missing Fuse: {fp}"
         txt = fp.read_text(encoding="utf-8")
         assert "CT_OptoTool" not in txt, f"{fn} must NOT use CT_OptoTool!"
-        for tok in ["FuRegisterClass", "CT_Tool", "AnimeComp", "DCTL", "Process"]:
+        for tok in ["FuRegisterClass", "CT_Tool", "AC_", "DCTL", "Process"]:
             assert tok in txt, f"{fn} missing '{tok}'"
 
     print(f"[OK] P2-13 ColorTools (PSNR={psnr_ct:.2f}dB, 1080p={bench_ct:.2f}ms) & P2-14 LineAlphaTools (PSNR={psnr_la:.2f}dB, 1080p={bench_la:.2f}ms) + 10 CT_Tool Fuses verified")

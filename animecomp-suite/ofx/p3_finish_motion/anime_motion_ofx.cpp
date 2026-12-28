@@ -1,4 +1,4 @@
-// AnimeComp AnimeMotion - OFX 1.4 plugin. See docs/contracts/p3-finish-motion.md.
+// AC AnimeMotion - OFX 1.4 plugin. See docs/contracts/p3-finish-motion.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -20,9 +20,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.animemotion";
+const char* kPluginId = "com.46slv.ac.animemotion";
 const char* kPluginLabel = "AC AnimeMotion";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kCudaKey = "animemotion_v1";
 
 // Host copy of the core hash (bit-identical; second mix shift is >>15).

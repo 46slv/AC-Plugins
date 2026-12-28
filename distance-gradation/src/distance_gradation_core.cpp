@@ -1,4 +1,4 @@
-// Distance Gradation core (pure C++17; no OFX/Windows headers).
+// AC DistanceGradation core (pure C++17; no OFX/Windows headers).
 // Optimized Meijster EDT: clamped uint16 vertical pass, exact integer
 // lower-envelope pass, separable O(n) blurs, thread_local scratch reuse,
 // OpenMP parallelism (MSVC OpenMP 2.0 compatible) and AVX2 where useful.

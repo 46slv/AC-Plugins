@@ -65,8 +65,8 @@ def check_hygiene(arr: np.ndarray, label: str) -> None:
 
 def main() -> None:
     runner = ROOT / "build" / "Release" / "ofx_host_runner.exe"
-    p_if = ROOT / "build" / "AnimeCompInnerFlare.ofx.bundle" / "Contents" / "Win64" / "AnimeCompInnerFlare.ofx"
-    p_rot = ROOT / "build" / "AnimeCompInnerFlareRot.ofx.bundle" / "Contents" / "Win64" / "AnimeCompInnerFlareRot.ofx"
+    p_if = ROOT / "build" / "ACInnerFlare.ofx.bundle" / "Contents" / "Win64" / "ACInnerFlare.ofx"
+    p_rot = ROOT / "build" / "ACInnerFlareRot.ofx.bundle" / "Contents" / "Win64" / "ACInnerFlareRot.ofx"
     png_dir = ROOT / "tests" / "fixtures" / "png"
     assert runner.is_file(), f"Missing {runner}"
     assert p_if.is_file(), f"Missing {p_if}"
@@ -84,8 +84,8 @@ def main() -> None:
 
         # --- InnerFlare ---
         meta_id, out_id = run_ofx(runner, p_if, cel_p, tdp / "if_id.rgba32f", ["radius=0.0"])
-        assert meta_id["pluginId"] == "com.46slv.animecomp.innerflare", f"bad pluginId: {meta_id}"
-        assert meta_id["group"] == "AnimeComp"
+        assert meta_id["pluginId"] == "com.46slv.ac.innerflare", f"bad pluginId: {meta_id}"
+        assert meta_id["group"] == "AC"
         check_hygiene(out_id, "if_identity")
         assert float(np.max(np.abs(out_id - cel))) < 1e-5, "InnerFlare radius=0 must be identity"
 
@@ -108,8 +108,8 @@ def main() -> None:
 
         # --- InnerFlareRot ---
         meta_rid, out_rid = run_ofx(runner, p_rot, cel_p, tdp / "rot_id.rgba32f", ["radius=0.0", "length=0.0"])
-        assert meta_rid["pluginId"] == "com.46slv.animecomp.innerflarerot", f"bad pluginId: {meta_rid}"
-        assert meta_rid["group"] == "AnimeComp"
+        assert meta_rid["pluginId"] == "com.46slv.ac.innerflarerot", f"bad pluginId: {meta_rid}"
+        assert meta_rid["group"] == "AC"
         check_hygiene(out_rid, "rot_identity")
         assert float(np.max(np.abs(out_rid - cel))) < 1e-5, "InnerFlareRot radius=0,length=0 must be identity"
 

@@ -1,13 +1,13 @@
 # P1-5 InkingLineBlur & P1-6 CellLineEraser — Contract v1
 
-対象: DaVinci Resolve Studio 21.x (Windows x64) / OpenFX 1.4 (`AnimeCompInkingLineBlur.ofx.bundle` & `AnimeCompCellLineEraser.ofx.bundle`).
+対象: DaVinci Resolve Studio 21.x (Windows x64) / OpenFX 1.4 (`ACInkingLineBlur.ofx.bundle` & `ACCellLineEraser.ofx.bundle`).
 参照元: `bryful/F-s-PluginsProjects`（MIT、`InkingLineBlur` / `CellLineEraser`）。
 正本: 本ファイル、`core/include/animecomp/line_tools.h`、`tests/p1_line_tools_gate.py`、`.pi/verify-manifest.json`。
 
-## 1. P1-5 `InkingLineBlur` (`com.46slv.animecomp.inkinglineblur`)
+## 1. P1-5 `InkingLineBlur` (`com.46slv.ac.inkinglineblur`)
 
-- ラベル: `AC InkingLineBlur`、グループ: `AnimeComp`、コンテキスト: Filter + General
-- 出力パス: `build/AnimeCompInkingLineBlur.ofx.bundle/Contents/Win64/AnimeCompInkingLineBlur.ofx`
+- ラベル: `AC InkingLineBlur`、グループ: `AC`、コンテキスト: Filter + General
+- 出力パス: `build/ACInkingLineBlur.ofx.bundle/Contents/Win64/ACInkingLineBlur.ofx`
 - アルゴリズム:
   1. `blur_radius <= 0.0f && min_max == 0` かつ `blend_with_original == true` なら identity（サニタイズした `fg`）。
   2. 各画素（`a > 0`）の straight RGB と `inking_color` の最大チャンネル差 `max(|r-ir|, |g-ig|, |b-ib|) <= color_tolerance` を主線マスク `line_mask = a` として抽出（それ以外は 0）。
@@ -21,10 +21,10 @@
 - パラメータ（8 個）:
   `inkingColor` (RGB, default `(0,0,0)`), `colorTolerance` (Double, 0..1, default `0.08`), `minMax` (Int, -10..10, default `0`), `blurRadius` (Double, 0..100, default `4.0`), `hyperbolic` (Double, -10..10, default `0.0`), `useCustomColor` (Bool, default `false`), `customColor` (RGB, default `(0.2,0.2,0.2)`), `blendWithOriginal` (Bool, default `true`)。
 
-## 2. P1-6 `CellLineEraser` (`com.46slv.animecomp.celllineeraser`)
+## 2. P1-6 `CellLineEraser` (`com.46slv.ac.celllineeraser`)
 
-- ラベル: `AC CellLineEraser`、グループ: `AnimeComp`、コンテキスト: Filter + General
-- 出力パス: `build/AnimeCompCellLineEraser.ofx.bundle/Contents/Win64/AnimeCompCellLineEraser.ofx`
+- ラベル: `AC CellLineEraser`、グループ: `AC`、コンテキスト: Filter + General
+- 出力パス: `build/ACCellLineEraser.ofx.bundle/Contents/Win64/ACCellLineEraser.ofx`
 - アルゴリズム（NF-Plugins `CellLineEraserSub.cpp` 準拠）:
   1. `a > 0` かつ straight RGB が `target_color` と `max(|r-tr|, |g-tg|, |b-tb|) <= color_tolerance` の画素を「除去対象マーカー」とする。
   2. `max_iterations` 回（1..64）まで反復し、各マーカー画素について 8 近傍の「非マーカーかつ `a > 0`（`make_white_transparent` 時は白除外）」画素のうち輝度 `0.30*r + 0.59*g + 0.11*b` が最小（最も暗い）隣接画素の straight 色で塗りつぶし、マーカー解除する。1 反復で変化画素 0 になったら早期終了。

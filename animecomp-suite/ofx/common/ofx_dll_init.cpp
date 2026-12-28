@@ -1,4 +1,4 @@
-// Per-DLL entry point for every AnimeComp .ofx plugin.
+// Per-DLL entry point for every AC Suite .ofx plugin.
 //
 // MSVC OpenMP workers must never spin after the plugin DLL is unloaded:
 // hosts (Resolve, ofx_host_runner, suite_bench) FreeLibrary the plugin, and

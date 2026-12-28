@@ -1,4 +1,4 @@
-"""AnimeComp verification suite: PNG <-> rgba32f, hygiene gates, golden compare, --phase0-smoke."""
+"""AC Suite verification suite: PNG <-> rgba32f, hygiene gates, golden compare, --phase0-smoke."""
 import argparse
 import json
 import math
@@ -67,7 +67,7 @@ def save_diff_png(a, b, path):
 
 def phase0_smoke():
     runner = ROOT / "build" / "Release" / "ofx_host_runner.exe"
-    plugin = ROOT / "build" / "AnimeCompPassthrough.ofx.bundle" / "Contents" / "Win64" / "AnimeCompPassthrough.ofx"
+    plugin = ROOT / "build" / "ACPassthrough.ofx.bundle" / "Contents" / "Win64" / "ACPassthrough.ofx"
     png_dir = ROOT / "tests" / "fixtures" / "png"
     assert runner.is_file(), f"missing runner {runner}"
     assert plugin.is_file(), f"missing plugin {plugin}"

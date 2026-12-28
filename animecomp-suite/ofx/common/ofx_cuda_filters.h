@@ -1,5 +1,5 @@
 #pragma once
-// Shared GPU blur/filter library for AnimeComp OFX plugins, built on the
+// Shared GPU blur/filter library for AC Suite OFX plugins, built on the
 // dynamic runtime in ofx_cuda_runtime.h. All buffers are device pointers
 // (packed w*h floats, or w*h float4 for the RGBA variants); the caller
 // owns the context/stream and must hold scratch.mutex (a recursive_mutex)

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(AnimeCompSuite LANGUAGES CXX)
+project(ACSuite LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -80,38 +80,38 @@ function(add_animecomp_ofx TARGET_NAME SOURCE_FILE)
 endfunction()
 
 # Phase 0 & P0
-add_animecomp_ofx(AnimeCompPassthrough    ofx/template_passthrough/passthrough_ofx.cpp)
-add_animecomp_ofx(AnimeCompLightWrap      ofx/light_wrap/light_wrap_ofx.cpp)
-add_animecomp_ofx(AnimeCompRimFill        ofx/rim_fill/rim_fill_ofx.cpp)
-add_animecomp_ofx(AnimeCompInnerFlare     ofx/inner_flare/inner_flare_ofx.cpp)
-add_animecomp_ofx(AnimeCompInnerFlareRot  ofx/inner_flare/inner_flare_rot_ofx.cpp)
+add_animecomp_ofx(ACPassthrough    ofx/template_passthrough/passthrough_ofx.cpp)
+add_animecomp_ofx(ACLightWrap      ofx/light_wrap/light_wrap_ofx.cpp)
+add_animecomp_ofx(ACRimFill        ofx/rim_fill/rim_fill_ofx.cpp)
+add_animecomp_ofx(ACInnerFlare     ofx/inner_flare/inner_flare_ofx.cpp)
+add_animecomp_ofx(ACInnerFlareRot  ofx/inner_flare/inner_flare_rot_ofx.cpp)
 
 # P1
-add_animecomp_ofx(AnimeCompInkingLineBlur ofx/line_tools/inking_line_blur_ofx.cpp)
-add_animecomp_ofx(AnimeCompCellLineEraser ofx/line_tools/cell_line_eraser_ofx.cpp)
-add_animecomp_ofx(AnimeCompTargetGrad     ofx/grad_flare/target_grad_ofx.cpp)
-add_animecomp_ofx(AnimeCompFsFlare        ofx/grad_flare/fs_flare_ofx.cpp)
-add_animecomp_ofx(AnimeCompCelBlur        ofx/blur_morph/cel_blur_ofx.cpp)
-add_animecomp_ofx(AnimeCompMaxBlur        ofx/blur_morph/max_blur_ofx.cpp)
-add_animecomp_ofx(AnimeCompOutline        ofx/outline_emboss/outline_ofx.cpp)
-add_animecomp_ofx(AnimeCompCellEmboss     ofx/outline_emboss/cell_emboss_ofx.cpp)
+add_animecomp_ofx(ACInkingLineBlur ofx/line_tools/inking_line_blur_ofx.cpp)
+add_animecomp_ofx(ACCellLineEraser ofx/line_tools/cell_line_eraser_ofx.cpp)
+add_animecomp_ofx(ACTargetGrad     ofx/grad_flare/target_grad_ofx.cpp)
+add_animecomp_ofx(ACFsFlare        ofx/grad_flare/fs_flare_ofx.cpp)
+add_animecomp_ofx(ACCelBlur        ofx/blur_morph/cel_blur_ofx.cpp)
+add_animecomp_ofx(ACMaxBlur        ofx/blur_morph/max_blur_ofx.cpp)
+add_animecomp_ofx(ACOutline        ofx/outline_emboss/outline_ofx.cpp)
+add_animecomp_ofx(ACCellEmboss     ofx/outline_emboss/cell_emboss_ofx.cpp)
 
 # P2
-add_animecomp_ofx(AnimeCompAnimeSmoother  ofx/p2_olm/anime_smoother_ofx.cpp)
-add_animecomp_ofx(AnimeCompAntiAntiAlias  ofx/p2_olm/anti_anti_alias_ofx.cpp)
-target_link_libraries(AnimeCompAntiAntiAlias PRIVATE celrestore_core)
-add_animecomp_ofx(AnimeCompUVMap          ofx/p2_olm/uv_map_ofx.cpp)
-add_animecomp_ofx(AnimeCompColorTools     ofx/p2_utils/color_tools_ofx.cpp)
-add_animecomp_ofx(AnimeCompLineAlphaTools ofx/p2_utils/line_alpha_tools_ofx.cpp)
+add_animecomp_ofx(ACAnimeSmoother  ofx/p2_olm/anime_smoother_ofx.cpp)
+add_animecomp_ofx(ACAntiAntiAlias  ofx/p2_olm/anti_anti_alias_ofx.cpp)
+target_link_libraries(ACAntiAntiAlias PRIVATE celrestore_core)
+add_animecomp_ofx(ACUVMap          ofx/p2_olm/uv_map_ofx.cpp)
+add_animecomp_ofx(ACColorTools     ofx/p2_utils/color_tools_ofx.cpp)
+add_animecomp_ofx(ACLineAlphaTools ofx/p2_utils/line_alpha_tools_ofx.cpp)
 
 # P3 FinishFX / ActionLines / AnimeMotion
-add_animecomp_ofx(AnimeCompFinishFX    ofx/p3_finish_motion/finish_fx_ofx.cpp)
-add_animecomp_ofx(AnimeCompActionLines ofx/p3_finish_motion/action_lines_ofx.cpp)
-add_animecomp_ofx(AnimeCompAnimeMotion ofx/p3_finish_motion/anime_motion_ofx.cpp)
+add_animecomp_ofx(ACFinishFX    ofx/p3_finish_motion/finish_fx_ofx.cpp)
+add_animecomp_ofx(ACActionLines ofx/p3_finish_motion/action_lines_ofx.cpp)
+add_animecomp_ofx(ACAnimeMotion ofx/p3_finish_motion/anime_motion_ofx.cpp)
 
 # P3-18 VFX / P3-19 Utility Filters
-add_animecomp_ofx(AnimeCompVFX     ofx/p3_vfx_filters/vfx_ofx.cpp)
-add_animecomp_ofx(AnimeCompFilters ofx/p3_vfx_filters/filters_ofx.cpp)
+add_animecomp_ofx(ACVFX     ofx/p3_vfx_filters/vfx_ofx.cpp)
+add_animecomp_ofx(ACFilters ofx/p3_vfx_filters/filters_ofx.cpp)
 
 # Tests & Harness
 add_executable(phase0_core_tests tests/phase0_core_tests.cpp)

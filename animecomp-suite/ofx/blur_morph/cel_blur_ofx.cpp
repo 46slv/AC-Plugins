@@ -1,4 +1,4 @@
-// AnimeComp CelBlur - OFX 1.4 plugin (P1-9). See docs/contracts/p1-blur-morph.md.
+// AC CelBlur - OFX 1.4 plugin (P1-9). See docs/contracts/p1-blur-morph.md.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -20,9 +20,9 @@ using namespace animecomp::ofx;
 
 namespace {
 
-const char* kPluginId = "com.46slv.animecomp.celblur";
+const char* kPluginId = "com.46slv.ac.celblur";
 const char* kPluginLabel = "AC CelBlur";
-const char* kPluginGroup = "AnimeComp";
+const char* kPluginGroup = "AC";
 const char* kCudaKey = "celblur_v1";
 
 // Kernels mirror render_cel_blur after the OFX premul read: sanitized

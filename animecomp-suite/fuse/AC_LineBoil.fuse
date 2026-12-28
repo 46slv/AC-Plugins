@@ -1,9 +1,9 @@
--- AnimeComp LineBoil Fuse (DCTL)
--- Category: AnimeComp. hold-quantized line boil (A1)
+-- AC LineBoil Fuse (DCTL)
+-- Category: AC. hold-quantized line boil (A1)
 
-FuRegisterClass("AnimeComp_LineBoil", CT_Tool, {
+FuRegisterClass("AC_LineBoil", CT_Tool, {
     REGS_Name = "AC LineBoil",
-    REGS_Category = "AnimeComp",
+    REGS_Category = "AC",
     REGS_ToolTip = "AC LineBoil (hold-quantized line boil (A1))",
     REG_Icon = "",
     REG_NoTile = true,
@@ -133,7 +133,7 @@ function Process(req)
     local seed = num("Seed", 1)
     local protect = math.floor(num("LineMaskProtect", 0))
     local ok, node = pcall(function()
-        return DVIPComputeNode({Name = "AnimeCompLineBoilDCTL", Kernel = DCTLKernel})
+        return DVIPComputeNode({Name = "ACLineBoilDCTL", Kernel = DCTLKernel})
     end)
     if ok and node then
         local outimg = node:Process(req, img, amplitude, frequency, holdFrames, frame, seed, protect)
