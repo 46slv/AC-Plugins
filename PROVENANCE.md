@@ -5,7 +5,7 @@ Source commits (component directory in this repository -> source repository -> c
 
 | Component directory | Source repository | Source commit |
 | --- | --- | --- |
-| `animecomp-suite/` | AnimeComp-Suite | `0434220` |
+| `animecomp-suite/` | AnimeComp-Suite | `8b4fc44` |
 | `distance-gradation/` | DistanceGradation-ofx | `f81da02` |
 | `celrestore/` | CelRestore-ofx | `b88bebf` |
 | `ac-colorkey-smoother/` | AC-ColorKey-Smoother-ofx | `88c2bb8` |
