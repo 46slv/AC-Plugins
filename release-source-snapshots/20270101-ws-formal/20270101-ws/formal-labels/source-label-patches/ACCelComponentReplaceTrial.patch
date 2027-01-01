@@ -1,0 +1,11 @@
+--- a/AC-OFX-Rename-Candidate-20261231/src-trials/component/component/src/cel_component_delta_ofx.cpp
++++ b/AC-OFX-Rename-Candidate-20261231/src-trials/component/component/src/cel_component_delta_ofx.cpp
+@@ -40,7 +40,7 @@
+ class Factory:public OFX::PluginFactoryHelper<Factory>{
+  public:Factory():OFX::PluginFactoryHelper<Factory>("com.46slv.ac.celcomponentreplace.trial",0,1){}
+  void describe(OFX::ImageEffectDescriptor& d)override{
+-  d.setLabel("AC Cel Component Replace (Preview)");d.setPluginGrouping("AC - Matte and Channels");
++  d.setLabel("AC Cel Component Replace");d.setPluginGrouping("AC - Matte and Channels");
+   d.setPluginDescription("Replace known color contributions from the same cel; Source alpha, other color contributions and ink are retained. Before/After inputs need matched, trusted component coverage. Ambiguous coverage is held unchanged. Flat RGBA color selection does not identify mixed ink.");
+   d.addSupportedContext(OFX::eContextGeneral);d.addSupportedBitDepth(OFX::eBitDepthFloat);d.setSupportsTiles(true);d.setSupportsMultiResolution(true);d.setRenderThreadSafety(OFX::eRenderFullySafe);
+   d.setSupportsMultipleClipDepths(false);d.setSupportsMultipleClipPARs(false);

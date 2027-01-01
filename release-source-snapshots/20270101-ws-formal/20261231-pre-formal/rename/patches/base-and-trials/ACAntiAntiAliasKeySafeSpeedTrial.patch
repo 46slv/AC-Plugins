@@ -1,0 +1,44 @@
+--- ofx/p2_olm/anti_anti_alias_ofx.cpp
++++ ofx/p2_olm/anti_anti_alias_ofx.cpp
+@@ -27,12 +27,12 @@
+ 
+ #if defined(AC_AAA_KEY_SAFE_TRIAL)
+ const char* kPluginId = "com.46slv.ac.antiantialias.keysafespeedtrial";
+-const char* kPluginLabel = "AC AntiAntiAlias Key-safe (Speed Trial)";
++const char* kPluginLabel = "AC Remove AA Key-Safe (Preview)";
+ #else
+ const char* kPluginId = "com.46slv.ac.antiantialias";
+ const char* kPluginLabel = "AC AntiAntiAlias";
+ #endif
+-const char* kPluginGroup = "AC";
++const char* kPluginGroup = "AC - Cel Preparation";
+ const char* kPluginDescription =
+ #if defined(AC_AAA_KEY_SAFE_TRIAL)
+     "Key-safe color-only trial: hard-assign reliable internal cel seams before color keying. Leaves uncertain pixels untouched.";
+@@ -541,7 +541,7 @@
+         ap->setDefault(true);
+ 
+         OFX::DoubleParamDescriptor* at = desc.defineDoubleParam("alphaThreshold");
+-        at->setLabel("Alpha Threshold");
++        at->setLabel("Alpha Hardening Threshold");
+         at->setScriptName("alphaThreshold");
+         at->setRange(0.0, 1.0);
+         at->setDisplayRange(0.0, 1.0);
+@@ -557,7 +557,7 @@
+ #endif
+ 
+         OFX::DoubleParamDescriptor* act = desc.defineDoubleParam("autoColorTolerance");
+-        act->setLabel("Auto Color Tolerance");
++        act->setLabel("Auto Palette Tolerance");
+         act->setScriptName("autoColorTolerance");
+         act->setRange(0.0, 0.1);
+         act->setDisplayRange(0.0, 0.1);
+@@ -565,7 +565,7 @@
+ 
+         OFX::BooleanParamDescriptor* tlp = desc.defineBooleanParam("thinLineProtection");
+ #if defined(AC_AAA_KEY_SAFE_TRIAL)
+-        tlp->setLabel("Legacy Thin Line Protection (Harden Alpha Only)");
++        tlp->setLabel("Protect Thin Lines (Alpha Hardening Only)");
+ #else
+         tlp->setLabel("Thin Line Protection");
+ #endif

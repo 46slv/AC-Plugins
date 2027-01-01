@@ -1,0 +1,11 @@
+--- a/AC-OFX-Rename-Candidate-20261231/src-trials/fast/src/fast_signed_ofx.cpp
++++ b/AC-OFX-Rename-Candidate-20261231/src-trials/fast/src/fast_signed_ofx.cpp
+@@ -130,7 +130,7 @@
+  }
+ };
+ void basic(OFX::ImageEffectDescriptor& d,bool palette){
+- d.setLabel(palette?"AC Cel Boundary Blend (Preview)":"AC Cel RGB Replace Trial");d.setPluginGrouping("AC - Cel Shading");
++ d.setLabel(palette?"AC Cel Boundary Blend":"AC Cel RGB Replace Trial");d.setPluginGrouping("AC - Cel Shading");
+  d.setPluginDescription("Fast local contact color gradient using explicitly picked swatches, with bounded connected-domain paths and original alpha. No inferred intermediate colors, no narrow-tone or overall tone controls. Native CUDA trial for RTX30/40; CPU reference.");
+  d.addSupportedContext(OFX::eContextGeneral);if(palette)d.addSupportedContext(OFX::eContextFilter);
+  d.addSupportedBitDepth(OFX::eBitDepthFloat);d.setSupportsTiles(!palette);d.setSupportsMultiResolution(true);d.setRenderThreadSafety(OFX::eRenderFullySafe);

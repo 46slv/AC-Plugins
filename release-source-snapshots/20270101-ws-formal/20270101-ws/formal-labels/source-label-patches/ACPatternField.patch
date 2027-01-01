@@ -1,0 +1,11 @@
+--- a/src/noise_ofx.cpp
++++ b/src/noise_ofx.cpp
+@@ -36,7 +36,7 @@
+ void C(OfxParamSetHandle s,const char*n,const char*l,int v,std::initializer_list<const char*>o,const char*desc){auto h=define(s,n,l,kOfxParamTypeChoice);pr->propSetInt(h,kOfxParamPropDefault,0,v);int i=0;for(auto x:o)pr->propSetString(h,kOfxParamPropChoiceOption,i++,x);hint(h,desc);}
+ void RGB(OfxParamSetHandle s,const char*n,const char*l,double a){auto h=define(s,n,l,kOfxParamTypeRGB);for(int i=0;i<3;i++){pr->propSetDouble(h,kOfxParamPropDefault,i,a);pr->propSetDouble(h,kOfxParamPropDisplayMin,i,0);pr->propSetDouble(h,kOfxParamPropDisplayMax,i,2);}}
+ OfxStatus describe(OfxImageEffectHandle e,bool warp){
+- auto h=props(e);label(h,warp?"AC Turbulent Displace (Experimental)":"AC Pattern Field (Preview)");
++ auto h=props(e);label(h,warp?"AC Turbulent Displace (Experimental)":"AC Pattern Field");
+  pr->propSetString(h,kOfxImageEffectPluginPropGrouping,0,warp?"AC - Distortion and Blur":"AC - Motion and FX");
+  pr->propSetString(h,kOfxImageEffectPropSupportedContexts,0,kOfxImageEffectContextFilter);
+  if(!warp)pr->propSetString(h,kOfxImageEffectPropSupportedContexts,1,kOfxImageEffectContextGenerator);

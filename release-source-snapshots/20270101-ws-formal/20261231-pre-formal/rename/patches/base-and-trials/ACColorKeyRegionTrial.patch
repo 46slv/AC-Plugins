@@ -1,0 +1,63 @@
+--- src/ac_colorkey_ofx.cpp
++++ src/ac_colorkey_ofx.cpp
+@@ -14,8 +14,8 @@
+ #include <string>
+ #include <vector>
+ 
+-#define kPluginName "AC ColorKey Region Trial"
+-#define kPluginGrouping "AC Trials"
++#define kPluginName "AC Color Key Region (Preview)"
++#define kPluginGrouping "AC - Matte & Channels"
+ #define kPluginDescription "AC ColorKey: cel-accurate multi-color keyer (1-8 colors, Fill/Seam/Edge, matte refine) for DaVinci Resolve."
+ #define kPluginIdentifier "com.46slv.ac.colorkey.regiontrial"
+ #define kPluginVersionMajor 1
+@@ -480,7 +480,7 @@
+     gMatch->setLabels("Matching", "Matching", "Matching");
+     gMatch->setOpen(true);
+     OFX::GroupParamDescriptor* gRefine = desc.defineGroupParam("grpMatteRefine");
+-    gRefine->setLabels("Matte Refine", "Matte Refine", "Matte Refine");
++    gRefine->setLabels("Matte Refinement", "Matte Refinement", "Matte Refinement");
+     OFX::GroupParamDescriptor* gOut = desc.defineGroupParam("grpOutput");
+     gOut->setLabels("Output", "Output", "Output");
+     OFX::GroupParamDescriptor* gMask = desc.defineGroupParam("grpMask");
+@@ -511,11 +511,11 @@
+     page->addChild(*mm);
+ 
+     OFX::DoubleParamDescriptor* tol = desc.defineDoubleParam("tolerance");
+-    tol->setLabel("Tolerance"); tol->setDefault(0.02); tol->setRange(0.0, 1.0); tol->setDisplayRange(0.0, 0.5);
++    tol->setLabel("Key Color Tolerance"); tol->setDefault(0.02); tol->setRange(0.0, 1.0); tol->setDisplayRange(0.0, 0.5);
+     tol->setParent(*gMatch); page->addChild(*tol);
+ 
+     OFX::DoubleParamDescriptor* soft = desc.defineDoubleParam("softness");
+-    soft->setLabel("Softness"); soft->setDefault(0.0); soft->setRange(0.0, 1.0); soft->setDisplayRange(0.0, 0.5);
++    soft->setLabel("Key Color Falloff"); soft->setDefault(0.0); soft->setRange(0.0, 1.0); soft->setDisplayRange(0.0, 0.5);
+     soft->setParent(*gMatch); page->addChild(*soft);
+ 
+     OFX::ChoiceParamDescriptor* sel = desc.defineChoiceParam("selectionMode");
+@@ -535,14 +535,14 @@
+     iai->setParent(*gRefine); page->addChild(*iai);
+ 
+     OFX::IntParamDescriptor* iso = desc.defineIntParam("isolationMaxArea");
+-    iso->setLabel("Speck Cleanup (px area)"); iso->setDefault(4); iso->setRange(0,64); iso->setDisplayRange(0,16);
++    iso->setLabel("Speck Area Limit (pixels)"); iso->setDefault(4); iso->setRange(0,64); iso->setDisplayRange(0,16);
+     iso->setHint("0 = Off. Removes tiny detached near-color specks, up to this many pixels of area. Connected strokes and larger fills stay.");
+     iso->setParent(*gRefine); page->addChild(*iso);
+     OFX::GroupParamDescriptor* gc = desc.defineGroupParam("grpSpeckDetails");
+-    gc->setLabel("Speck Cleanup Details");
++    gc->setLabel("Speck Cleanup");
+     gc->setParent(*gRefine); gc->setOpen(false); page->addChild(*gc);
+     OFX::DoubleParamDescriptor* ct = desc.defineDoubleParam("isolationCoreTolerance");
+-    ct->setLabel("Exact Color Tolerance"); ct->setDefault(0.001); ct->setRange(0.0,1.0); ct->setDisplayRange(0.0,0.02);
++    ct->setLabel("Exact Match Tolerance"); ct->setDefault(0.001); ct->setRange(0.0,1.0); ct->setDisplayRange(0.0,0.02);
+     ct->setHint("A selected component containing a match within this distance is kept when Preserve Exact Small Fills is on. Uses the chosen match metric.");
+     ct->setParent(*gc); page->addChild(*ct);
+     OFX::BooleanParamDescriptor* ks = desc.defineBooleanParam("preserveExactSmall");
+@@ -553,7 +553,7 @@
+     expd->setParent(*gRefine); page->addChild(*expd);
+ 
+     OFX::DoubleParamDescriptor* es = desc.defineDoubleParam("edgeSoften");
+-    es->setLabel("Edge Soften"); es->setDefault(0.0); es->setRange(0.0, 16.0);
++    es->setLabel("Matte Edge Soften (px)"); es->setDefault(0.0); es->setRange(0.0, 16.0);
+     es->setParent(*gRefine); page->addChild(*es);
+ 
+     OFX::BooleanParamDescriptor* inv = desc.defineBooleanParam("invertMatte");

@@ -1,0 +1,81 @@
+-- AC Threshold Fuse (DCTL, P3-19)
+-- Category: AC. Luminance threshold binarization, alpha preserved.
+-- Uses CT_Tool (required in DaVinci Resolve Fusion).
+
+FuRegisterClass("AC_Threshold", CT_Tool, {
+    REGS_Name = "AC Threshold",
+    REGS_Category = "AC",
+    REGS_ToolTip = "AC Threshold (luminance binarization)",
+    REG_Icon = "",
+    REG_NoTile = true,
+    REG_NoToolMenu = false,
+})
+
+function Create()
+    self:AddInput("Input", "Input", {
+        LINK_Main = edef("Input"),
+        INP_ID = "Input",
+        LINKID_DataType = "Image",
+        LINK_Max = 1,
+    })
+    self:AddInput("Threshold", "Threshold", {
+        LINK_Main = 1, INP_ID = "Threshold", INPN_Default = 0.5,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 1.0, INP_Integer = false, INP_Scaled = true,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddOutput("Output", "Output", {
+        LINK_Main = 1,
+        INP_ID = "Output",
+        LINKID_DataType = "Image",
+    })
+end
+
+local DCTLKernel = [==[
+// Threshold DCTL kernel (AC): Rec.709 luma vs threshold.
+__KERNEL__ void threshold(__IMAGE__ fg, sampler_t sampler, float threshold, out __IMAGE__ dst)
+{
+    float4 f = read_imagef(fg, sampler, coords);
+    float a = clamp(f.w, 0.0, 1.0);
+    float4 outpx;
+    if (a <= 0.0) {
+        outpx = (float4)(0.0, 0.0, 0.0, 0.0);
+        write_imagef(dst, coords, outpx);
+        return;
+    }
+    float3 s = clamp(f.xyz / a, 0.0, 1.0);
+    float luma = 0.2126 * s.x + 0.7152 * s.y + 0.0722 * s.z;
+    float v = (luma >= clamp(threshold, 0.0, 1.0)) ? 1.0 : 0.0;
+    outpx = (float4)(v * a, v * a, v * a, a);
+    if (!isfinite(outpx.x)) outpx.x = 0.0;
+    if (!isfinite(outpx.y)) outpx.y = 0.0;
+    if (!isfinite(outpx.z)) outpx.z = 0.0;
+    if (!isfinite(outpx.w)) outpx.w = 0.0;
+    outpx.w = clamp(outpx.w, 0.0, 1.0);
+    if (outpx.w <= 0.0) { outpx.xyz = 0.0; outpx.w = 0.0; }
+    write_imagef(dst, coords, outpx);
+}
+]==]
+
+function Process(req)
+    local img = self.Input:GetValue(req)
+    if not img then return end
+    local function num(id, def)
+        local v = self[id]:GetValue(req)
+        if v == nil then return def end
+        return v
+    end
+    local threshold = num("Threshold", 0.5)
+    local ok, node = pcall(function()
+        return DVIPComputeNode({Name = "ACThresholdDCTL", Kernel = DCTLKernel})
+    end)
+    if ok and node then
+        local outimg = node:Process(req, img, threshold)
+        if outimg then
+            self.Output:Set(req, outimg)
+            return
+        end
+    end
+    -- CPU fallback: pass foreground through unchanged (premultiplied-safe).
+    self.Output:Set(req, img)
+end

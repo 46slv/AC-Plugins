@@ -1,0 +1,105 @@
+-- AC RGBShifter Fuse (DCTL)
+-- Category: AC. R/G/B channel shift
+
+FuRegisterClass("AC_RGBShifter", CT_Tool, {
+    REGS_Name = "AC RGBShifter",
+    REGS_Category = "AC",
+    REGS_ToolTip = "AC RGBShifter (R/G/B channel shift)",
+    REG_Icon = "",
+    REG_NoTile = true,
+    REG_NoToolMenu = false,
+})
+
+function Create()
+    self:AddInput("Input", "Input", {
+        LINK_Main = edef("Input"),
+        INP_ID = "Input",
+        LINKID_DataType = "Image",
+        LINK_Max = 1,
+    })
+    self:AddInput("ShiftX", "Shift X", {
+        LINK_Main = 1, INP_ID = "ShiftX", INPN_Default = 3.0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = -100.0, INP_MaxScale = 100.0,
+        INP_Integer = false, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("ShiftY", "Shift Y", {
+        LINK_Main = 1, INP_ID = "ShiftY", INPN_Default = 0.0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = -100.0, INP_MaxScale = 100.0,
+        INP_Integer = false, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddOutput("Output", "Output", {
+        LINK_Main = 1,
+        INP_ID = "Output",
+        LINKID_DataType = "Image",
+    })
+end
+
+local DCTLKernel = [==[
+
+float hash12(float2 p, float s)
+{
+    float3 p3 = fract(float3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33 + s);
+    return fract((p3.x + p3.y) * p3.z);
+}
+float vnoise(float2 p, float seed, float q)
+{
+    float2 i = floor(p); float2 f = p - i;
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash12(i, seed * 0.173 + q * 0.913) * 2.0 - 1.0;
+    float b = hash12(i + float2(1.0, 0.0), seed * 0.173 + q * 0.913) * 2.0 - 1.0;
+    float c = hash12(i + float2(0.0, 1.0), seed * 0.173 + q * 0.913) * 2.0 - 1.0;
+    float d = hash12(i + float2(1.0, 1.0), seed * 0.173 + q * 0.913) * 2.0 - 1.0;
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+void sanitize_out(inout float4 o)
+{
+    if (!isfinite(o.x)) o.x = 0.0;
+    if (!isfinite(o.y)) o.y = 0.0;
+    if (!isfinite(o.z)) o.z = 0.0;
+    if (!isfinite(o.w)) o.w = 0.0;
+    o.w = clamp(o.w, 0.0, 1.0);
+    if (o.w <= 0.0) o = (float4)(0.0, 0.0, 0.0, 0.0);
+}
+
+
+__KERNEL__ void rgb_shifter(__IMAGE__ fg, sampler_t sampler, float shiftX, float shiftY, out __IMAGE__ dst)
+{
+    float2 s = float2(shiftX, shiftY);
+    float4 c = read_imagef(fg, sampler, coords);
+    float r = read_imagef(fg, sampler, coords + s).x;
+    float b = read_imagef(fg, sampler, coords - s).z;
+    float4 outpx = (float4)(r, c.y, b, c.w);
+    sanitize_out(outpx);
+    write_imagef(dst, coords, outpx);
+}
+
+]==]
+
+function Process(req)
+    local img = self.Input:GetValue(req)
+    if not img then return end
+    local function num(id, def)
+        local v = self[id]:GetValue(req)
+        if v == nil then return def end
+        return v
+    end
+    local shiftX = num("ShiftX", 3.0)
+    local shiftY = num("ShiftY", 0.0)
+    local ok, node = pcall(function()
+        return DVIPComputeNode({Name = "ACRGBShifterDCTL", Kernel = DCTLKernel})
+    end)
+    if ok and node then
+        local outimg = node:Process(req, img, shiftX, shiftY)
+        if outimg then
+            self.Output:Set(req, outimg)
+            return
+        end
+    end
+    -- CPU fallback: pass foreground through unchanged (premultiplied-safe).
+    self.Output:Set(req, img)
+end

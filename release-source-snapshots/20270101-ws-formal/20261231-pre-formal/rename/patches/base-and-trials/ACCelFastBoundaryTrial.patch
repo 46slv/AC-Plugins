@@ -1,0 +1,33 @@
+--- src/fast_signed_ofx.cpp
++++ src/fast_signed_ofx.cpp
+@@ -130,7 +130,7 @@
+  }
+ };
+ void basic(OFX::ImageEffectDescriptor& d,bool palette){
+- d.setLabel(palette?"AC Cel Fast Boundary Trial":"AC Cel RGB Replace Trial");d.setPluginGrouping("AC Trials");
++ d.setLabel(palette?"AC Cel Boundary Blend (Preview)":"AC Cel RGB Replace Trial");d.setPluginGrouping("AC - Cel Shading");
+  d.setPluginDescription("Fast local contact color gradient using explicitly picked swatches, with bounded connected-domain paths and original alpha. No inferred intermediate colors, no narrow-tone or overall tone controls. Native CUDA trial for RTX30/40; CPU reference.");
+  d.addSupportedContext(OFX::eContextGeneral);if(palette)d.addSupportedContext(OFX::eContextFilter);
+  d.addSupportedBitDepth(OFX::eBitDepthFloat);d.setSupportsTiles(!palette);d.setSupportsMultiResolution(true);d.setRenderThreadSafety(OFX::eRenderFullySafe);
+@@ -154,16 +154,16 @@
+  void describeInContext(OFX::ImageEffectDescriptor&d,OFX::ContextEnum c)override{
+   clip(d,Source,false);clip(d,Output,false);
+   if(c==OFX::eContextGeneral){clip(d,InputA,true,true);clip(d,InputB,true,true);}
+-  dbl(d,"width","Transition Width (px)",24,0,128,64);dbl(d,"amount","Amount",1,0,1,1);
+-  auto* ga=d.defineGroupParam("paletteA");ga->setLabel("Color Group A");auto* gb=d.defineGroupParam("paletteB");gb->setLabel("Color Group B");auto* detail=d.defineGroupParam("detail");detail->setLabel("Selection and Line Protection");detail->setOpen(false);
++  dbl(d,"width","Transition Width (px)",24,0,128,64);dbl(d,"amount","Blend Strength",1,0,1,1);
++  auto* ga=d.defineGroupParam("paletteA");ga->setLabel("Color Group A");auto* gb=d.defineGroupParam("paletteB");gb->setLabel("Color Group B");auto* detail=d.defineGroupParam("detail");detail->setLabel("Selection & Line Protection");detail->setOpen(false);
+   auto* count=d.defineChoiceParam("countA");count->setLabel("Colors in Group A");count->appendOption("Off");for(const char* n:{"2","3","4","5","6"})count->appendOption(n);count->setDefault(1);count->setParent(*ga);
+   boolean(d,"enableB","Enable 2-color Group B",false)->setParent(*gb);
+   rgb(d,"A1","Color A1",232,219,200)->setParent(*ga);rgb(d,"A2","Color A2",172,170,163)->setParent(*ga);
+   rgb(d,"A3","Color A3",85,85,69)->setParent(*ga);rgb(d,"A4","Color A4",213,190,165)->setParent(*ga);rgb(d,"A5","Color A5",210,176,139)->setParent(*ga);rgb(d,"A6","Color A6",245,235,220)->setParent(*ga);
+   rgb(d,"B1","Color B1",137,108,100)->setParent(*gb);rgb(d,"B2","Color B2",87,74,70)->setParent(*gb);
+-  dbl(d,"tolerance","Color Match Tolerance",.015,.00001,.25,.08)->setParent(*detail);
+-  boolean(d,"protectLines","Protect Dark Ink",true)->setParent(*detail);
+-  dbl(d,"lineThreshold","Dark Ink Threshold",.08,0,1,.25)->setParent(*detail);
++  dbl(d,"tolerance","Group Match Tolerance",.015,.00001,.25,.08)->setParent(*detail);
++  boolean(d,"protectLines","Protect Dark Lines",true)->setParent(*detail);
++  dbl(d,"lineThreshold","Dark Line Threshold",.08,0,1,.25)->setParent(*detail);
+   auto* mm=d.defineChoiceParam("maskMode");mm->setLabel("Selection Alpha");mm->appendOption("Extracted Cel Layer");mm->appendOption("Independent Matte");mm->setDefault(0);mm->setParent(*detail);
+  }
+  OFX::ImageEffect* createInstance(OfxImageEffectHandle h,OFX::ContextEnum)override{return new PaletteEffect(h);}

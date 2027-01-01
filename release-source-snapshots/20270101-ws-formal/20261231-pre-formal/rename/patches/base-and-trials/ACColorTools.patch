@@ -1,0 +1,33 @@
+--- ofx/p2_utils/color_tools_ofx.cpp
++++ ofx/p2_utils/color_tools_ofx.cpp
+@@ -21,8 +21,8 @@
+ namespace {
+ 
+ const char* kPluginId = "com.46slv.ac.colortools";
+-const char* kPluginLabel = "AC ColorTools";
+-const char* kPluginGroup = "AC";
++const char* kPluginLabel = "AC Color Tools";
++const char* kPluginGroup = "AC - Utilities";
+ const char* kCudaKey = "colortools_v1";
+ 
+ // Kernels mirror render_color_tools after the OFX premul read: inline
+@@ -497,7 +497,7 @@
+         };
+         {
+             OFX::ChoiceParamDescriptor* tm = defineChoiceMode("toolMode", "Tool Mode");
+-            tm->appendOption("SelectColor"); tm->appendOption("ColorSwitch"); tm->appendOption("EdgeLine"); tm->appendOption("MainLineRepaint"); tm->appendOption("SelectiveColorBlur");
++            tm->appendOption("Select Color"); tm->appendOption("Replace Color"); tm->appendOption("Edge Line"); tm->appendOption("Repaint Main Line"); tm->appendOption("Selective Color Blur");
+             tm->setDefault(0); tm->setEnabled(true);
+         }
+         auto defineRGB = [&](const char* n, const char* lbl, double r, double g, double b) {
+@@ -509,8 +509,8 @@
+         auto defineDouble = [&](const char* n, const char* lbl, double def, double lo, double hi) {
+             OFX::DoubleParamDescriptor* p = desc.defineDoubleParam(n); p->setLabel(lbl); p->setScriptName(n); p->setDefault(def); p->setRange(lo, hi); p->setDisplayRange(lo, hi); p->setDoubleType(OFX::eDoubleTypeScale); p->setEnabled(true);
+         };
+-        defineDouble("tolerance", "Tolerance", 0.08, 0.0, 1.0);
+-        defineDouble("blurRadius", "Blur Radius", 4.0, 0.0, 64.0);
++        defineDouble("tolerance", "Color Tolerance", 0.08, 0.0, 1.0);
++        defineDouble("blurRadius", "Blur Radius (px)", 4.0, 0.0, 64.0);
+         OFX::BooleanParamDescriptor* inv = desc.defineBooleanParam("invert"); inv->setLabel("Invert"); inv->setScriptName("invert"); inv->setDefault(false); inv->setEnabled(true);
+ 
+     }

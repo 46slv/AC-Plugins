@@ -1,0 +1,45 @@
+--- src/ac_colorkey_ofx.cpp
++++ src/ac_colorkey_ofx.cpp
+@@ -13,8 +13,8 @@
+ #include <string>
+ #include <vector>
+ 
+-#define kPluginName "AC ColorKey"
+-#define kPluginGrouping "AC"
++#define kPluginName "AC Color Key"
++#define kPluginGrouping "AC - Matte & Channels"
+ #define kPluginDescription "AC ColorKey: cel-accurate multi-color keyer (1-8 colors, Fill/Seam/Edge, matte refine) for DaVinci Resolve."
+ #define kPluginIdentifier "com.46slv.ac.colorkey"
+ #define kPluginVersionMajor 1
+@@ -443,7 +443,7 @@
+     gMatch->setLabels("Matching", "Matching", "Matching");
+     gMatch->setOpen(true);
+     OFX::GroupParamDescriptor* gRefine = desc.defineGroupParam("grpMatteRefine");
+-    gRefine->setLabels("Matte Refine", "Matte Refine", "Matte Refine");
++    gRefine->setLabels("Matte Refinement", "Matte Refinement", "Matte Refinement");
+     OFX::GroupParamDescriptor* gOut = desc.defineGroupParam("grpOutput");
+     gOut->setLabels("Output", "Output", "Output");
+     OFX::GroupParamDescriptor* gMask = desc.defineGroupParam("grpMask");
+@@ -474,11 +474,11 @@
+     page->addChild(*mm);
+ 
+     OFX::DoubleParamDescriptor* tol = desc.defineDoubleParam("tolerance");
+-    tol->setLabel("Tolerance"); tol->setDefault(0.02); tol->setRange(0.0, 1.0); tol->setDisplayRange(0.0, 0.5);
++    tol->setLabel("Key Color Tolerance"); tol->setDefault(0.02); tol->setRange(0.0, 1.0); tol->setDisplayRange(0.0, 0.5);
+     tol->setParent(*gMatch); page->addChild(*tol);
+ 
+     OFX::DoubleParamDescriptor* soft = desc.defineDoubleParam("softness");
+-    soft->setLabel("Softness"); soft->setDefault(0.0); soft->setRange(0.0, 1.0); soft->setDisplayRange(0.0, 0.5);
++    soft->setLabel("Key Color Falloff"); soft->setDefault(0.0); soft->setRange(0.0, 1.0); soft->setDisplayRange(0.0, 0.5);
+     soft->setParent(*gMatch); page->addChild(*soft);
+ 
+     OFX::ChoiceParamDescriptor* sel = desc.defineChoiceParam("selectionMode");
+@@ -502,7 +502,7 @@
+     expd->setParent(*gRefine); page->addChild(*expd);
+ 
+     OFX::DoubleParamDescriptor* es = desc.defineDoubleParam("edgeSoften");
+-    es->setLabel("Edge Soften"); es->setDefault(0.0); es->setRange(0.0, 16.0);
++    es->setLabel("Matte Edge Soften (px)"); es->setDefault(0.0); es->setRange(0.0, 16.0);
+     es->setParent(*gRefine); page->addChild(*es);
+ 
+     OFX::BooleanParamDescriptor* inv = desc.defineBooleanParam("invertMatte");

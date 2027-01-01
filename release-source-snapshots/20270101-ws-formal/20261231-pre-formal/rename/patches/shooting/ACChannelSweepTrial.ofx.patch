@@ -1,0 +1,29 @@
+--- channel_sweep_ofx.cpp
++++ channel_sweep_ofx.cpp
+@@ -36,8 +36,8 @@
+ void C(OfxParamSetHandle s,const char*n,const char*l,int v,std::initializer_list<const char*>o,const char*desc){auto h=define(s,n,l,kOfxParamTypeChoice);pr->propSetInt(h,kOfxParamPropDefault,0,v);int i=0;for(auto x:o)pr->propSetString(h,kOfxParamPropChoiceOption,i++,x);hint(h,desc);}
+ void RGB(OfxParamSetHandle s,const char*n,const char*l,double a){auto h=define(s,n,l,kOfxParamTypeRGB);for(int i=0;i<3;i++){pr->propSetDouble(h,kOfxParamPropDefault,i,a);pr->propSetDouble(h,kOfxParamPropDisplayMin,i,0);pr->propSetDouble(h,kOfxParamPropDisplayMax,i,2);}}
+ OfxStatus describe(OfxImageEffectHandle e,bool sweep){
+- auto h=props(e);label(h,sweep?"AC Light Sweep (Trial)":"AC Channel Router (Trial)");
+- pr->propSetString(h,kOfxImageEffectPluginPropGrouping,0,"AC Shooting FX Trial");
++ auto h=props(e);label(h,sweep?"AC Light Sweep (Preview)":"AC Channel Router (Preview)");
++ pr->propSetString(h,kOfxImageEffectPluginPropGrouping,0,sweep?"AC - Lighting":"AC - Matte & Channels");
+  pr->propSetString(h,kOfxImageEffectPropSupportedContexts,0,kOfxImageEffectContextFilter);
+  pr->propSetString(h,kOfxImageEffectPropSupportedContexts,1,kOfxImageEffectContextGeneral);
+ 
+@@ -66,13 +66,13 @@
+     D(s,"position","Sweep Position",.5,-2,3,"0 to 1 moves from outside one source edge to outside the other");
+     D(s,"angle","Direction (deg)",25,-360,360,"Normal direction of the light band in canonical image coordinates");
+     D(s,"width","Band Width (px)",180,1,4096,"Full width in canonical full-res pixels");
+-    D(s,"feather","Softness",.85,0,1,"Soft falloff over fraction of half width");
++    D(s,"feather","Edge Falloff Ratio",.85,0,1,"Soft falloff over fraction of half width");
+     D(s,"intensity","Light Intensity",.6,0,4,"Additive light or color boost; no RGB clipping");
+     D(s,"edgeIntensity","Edge Accent",.25,0,4,"Additional moving inward alpha-edge highlight");
+     D(s,"edgeWidth","Edge Width (px)",3,0,64,"Canonical inward alpha sampling distance");
+     auto h=define(s,"color","Light Color",kOfxParamTypeRGB);for(int i=0;i<3;i++){double v=i==0?1:i==1?.91:.72;pr->propSetDouble(h,kOfxParamPropDefault,i,v);pr->propSetDouble(h,kOfxParamPropMin,i,0);pr->propSetDouble(h,kOfxParamPropMax,i,4);pr->propSetDouble(h,kOfxParamPropDisplayMin,i,0);pr->propSetDouble(h,kOfxParamPropDisplayMax,i,2);}
+     C(s,"blend","Light Blend",0,{"Add Light","Boost Source"},"PMA-aware addition or multiplicative boost of existing color");
+-    D(s,"speed","Travel / sec",0,-10,10,"Normalized traverse cycles per second, 0 = manual/keyframed");
++    D(s,"speed","Sweep Cycles (/sec)",0,-10,10,"Normalized traverse cycles per second, 0 = manual/keyframed");
+     B(s,"loop","Repeat Traverse",0,"Wrap position at each complete traverse; endpoints outside visible source");
+  }else{
+     C(s,"preset","Preset",0,{"Custom","Alpha to Opaque Gray","Luma to Alpha","Swap Red Blue"},"Non-custom preset overrides channel choices and uses Color interpretation");

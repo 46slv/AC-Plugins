@@ -1,0 +1,22 @@
+--- ofx/line_tools/cell_line_eraser_ofx.cpp
++++ ofx/line_tools/cell_line_eraser_ofx.cpp
+@@ -20,8 +20,8 @@
+ namespace {
+ 
+ const char* kPluginId = "com.46slv.ac.celllineeraser";
+-const char* kPluginLabel = "AC CellLineEraser";
+-const char* kPluginGroup = "AC";
++const char* kPluginLabel = "AC Cel Line Eraser";
++const char* kPluginGroup = "AC - Cel Preparation";
+ const char* kCudaKey = "celllineeraser_v1";
+ 
+ // Kernels mirror render_cell_line_eraser: persistent straight state
+@@ -487,7 +487,7 @@
+         };
+ 
+         defineRGB("targetColor", "Target Color", 1.0, 0.0, 0.0);
+-        defineDouble("colorTolerance", "Color Tolerance", 0.08, 0.0, 1.0);
++        defineDouble("colorTolerance", "Target Color Tolerance", 0.08, 0.0, 1.0);
+         OFX::IntParamDescriptor* mi = desc.defineIntParam("maxIterations");
+         mi->setLabel("Max Iterations"); mi->setScriptName("maxIterations"); mi->setDefault(16);
+         mi->setRange(1, 64); mi->setDisplayRange(1, 64); mi->setEnabled(true);

@@ -1,0 +1,42 @@
+--- noise_ofx.cpp
++++ noise_ofx.cpp
+@@ -36,8 +36,8 @@
+ void C(OfxParamSetHandle s,const char*n,const char*l,int v,std::initializer_list<const char*>o,const char*desc){auto h=define(s,n,l,kOfxParamTypeChoice);pr->propSetInt(h,kOfxParamPropDefault,0,v);int i=0;for(auto x:o)pr->propSetString(h,kOfxParamPropChoiceOption,i++,x);hint(h,desc);}
+ void RGB(OfxParamSetHandle s,const char*n,const char*l,double a){auto h=define(s,n,l,kOfxParamTypeRGB);for(int i=0;i<3;i++){pr->propSetDouble(h,kOfxParamPropDefault,i,a);pr->propSetDouble(h,kOfxParamPropDisplayMin,i,0);pr->propSetDouble(h,kOfxParamPropDisplayMax,i,2);}}
+ OfxStatus describe(OfxImageEffectHandle e,bool warp){
+- auto h=props(e);label(h,warp?"AC Turbulent Displace (CUDA Trial)":"AC Fractal Noise (CUDA Trial)");
+- pr->propSetString(h,kOfxImageEffectPluginPropGrouping,0,"AC GPU Trial");
++ auto h=props(e);label(h,warp?"AC Turbulent Displace (Experimental)":"AC Fractal Noise (Experimental)");
++ pr->propSetString(h,kOfxImageEffectPluginPropGrouping,0,warp?"AC - Distortion & Blur":"AC - Motion & FX");
+  pr->propSetString(h,kOfxImageEffectPropSupportedContexts,0,kOfxImageEffectContextFilter);
+  if(!warp)pr->propSetString(h,kOfxImageEffectPropSupportedContexts,1,kOfxImageEffectContextGenerator);
+  pr->propSetString(h,kOfxImageEffectPropSupportedPixelDepths,0,kOfxBitDepthFloat);
+@@ -62,8 +62,8 @@
+  bool generator=str(in,kOfxImageEffectPropContext)==kOfxImageEffectContextGenerator;
+  if(!generator)defclip(e,"Source");defclip(e,"Output");
+  auto s=params(e);
+- if(warp){D(s,"amount","Amount (full-res px)",18,0,300,"Physical canonical-pixel displacement");C(s,"direction","Direction",0,{"XY","X","Y","Radial"},"Two independent noise axes; radial uses one signed field");}
+- D(s,"size","Size (full-res px)",96,2,2048,"Canonical spatial field scale");
++ if(warp){D(s,"amount","Displacement (full-res px)",18,0,300,"Physical canonical-pixel displacement");C(s,"direction","Direction",0,{"XY","X","Y","Radial"},"Two independent noise axes; radial uses one signed field");}
++ D(s,"size","Noise Scale (full-res px)",96,2,2048,"Canonical spatial field scale");
+  I(s,"octaves","Detail",4,1,6,"Number of coherent noise octaves");
+  D(s,"gain","Roughness",.5,0,1,"Amplitude ratio between octaves");
+  C(s,"pattern","Pattern",0,{"Smooth","Turbulence","Ridged"},"Independent coherent value-noise patterns");
+@@ -73,14 +73,14 @@
+  D(s,"offsetY","Offset Y (px)",0,-100000,100000,"Canonical offset");
+  I(s,"seed","Seed",1,0,99999,"Deterministic field seed");
+  D(s,"phase","Evolution",0,-100000,100000,"Manual phase, animated or constant");
+- D(s,"speed","Evolution Speed / sec",.25,-10,10,"Automatic phase rate when Loop Seconds is zero");
+- D(s,"loop","Loop Seconds (0 = off)",0,0,600,"Positive value sets exact period and overrides Speed; Evolution is additional phase");
++ D(s,"speed","Evolution Rate (/sec)",.25,-10,10,"Automatic phase rate when Loop Seconds is zero");
++ D(s,"loop","Loop Period (sec, 0 = Off)",0,0,600,"Positive value sets exact period and overrides Speed; Evolution is additional phase");
+  if(warp){D(s,"pin","Edge Pin Width (px)",0,0,1000,"Fade vector to zero at outermost pixel centers");C(s,"edge","Edges",1,{"Transparent","Clamp","Mirror","Wrap"},"Source outside sampling");}
+  else{
+     D(s,"contrast","Contrast",1,0,4,"Noise map contrast around 0.5; only the procedural scalar is clipped");
+     D(s,"brightness","Brightness",0,-1,1,"Noise map offset");
+     RGB(s,"dark","Dark Color",0);RGB(s,"light","Light Color",1);
+-    if(!generator){C(s,"mode","Composite",0,{"Noise Mix","Add","Multiply"},"Noise Mix blends source and generated color. Add/Multiply preserve alpha");B(s,"preserve","Keep Source Alpha",0,"Noise Mix uses source coverage rather than opaque generated layer");}
++    if(!generator){C(s,"mode","Composite",0,{"Noise Mix","Add","Multiply"},"Noise Mix blends source and generated color. Add/Multiply preserve alpha");B(s,"preserve","Keep Alpha in Noise Mix",0,"Noise Mix uses source coverage rather than opaque generated layer");}
+  }
+  D(s,"mix","Mix",1,0,1,"0 bypasses source filter; true generator uses Mix as opacity");
+  return kOfxStatOK;

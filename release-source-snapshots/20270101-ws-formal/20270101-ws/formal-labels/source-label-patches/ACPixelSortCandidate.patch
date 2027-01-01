@@ -1,0 +1,11 @@
+--- a/src/pixel_sort_ofx.cpp
++++ b/src/pixel_sort_ofx.cpp
+@@ -64,7 +64,7 @@
+ }
+ void describe(OfxImageEffectHandle h){
+  auto p=props(h);
+- str(p,kOfxPropLabel,"AC Pixel Sort (Candidate)");
++ str(p,kOfxPropLabel,"AC Pixel Sort");
+  str(p,kOfxImageEffectPluginPropGrouping,"AC");
+  optStr(p,kOfxPropPluginDescription,"Stable pixel sorting in local spans along a direction. Alpha stays fixed.");
+  str(p,kOfxImageEffectPropSupportedContexts,kOfxImageEffectContextFilter,0);

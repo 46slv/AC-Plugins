@@ -1,0 +1,11 @@
+--- a/AC-OFX-Rename-Candidate-20261231/src-trials/speed/ofx/p2_olm/anti_anti_alias_ofx.cpp
++++ b/AC-OFX-Rename-Candidate-20261231/src-trials/speed/ofx/p2_olm/anti_anti_alias_ofx.cpp
+@@ -27,7 +27,7 @@
+ 
+ #if defined(AC_AAA_KEY_SAFE_TRIAL)
+ const char* kPluginId = "com.46slv.ac.antiantialias.keysafespeedtrial";
+-const char* kPluginLabel = "AC Remove AA Key-Safe (Preview)";
++const char* kPluginLabel = "AC Remove AA Key-Safe";
+ #else
+ const char* kPluginId = "com.46slv.ac.antiantialias";
+ const char* kPluginLabel = "AC AntiAntiAlias";

@@ -1,0 +1,30 @@
+--- ofx/p3_finish_motion/action_lines_ofx.cpp
++++ ofx/p3_finish_motion/action_lines_ofx.cpp
+@@ -21,8 +21,8 @@
+ namespace {
+ 
+ const char* kPluginId = "com.46slv.ac.actionlines";
+-const char* kPluginLabel = "AC ActionLines";
+-const char* kPluginGroup = "AC";
++const char* kPluginLabel = "AC Action Lines";
++const char* kPluginGroup = "AC - Motion & FX";
+ const char* kCudaKey = "actionlines_v1";
+ 
+ // Single kernel mirroring render_action_lines: line/row parameters are
+@@ -460,14 +460,14 @@
+         };
+         {
+             OFX::ChoiceParamDescriptor* m = desc.defineChoiceParam("lineMode"); m->setLabel("Line Mode"); m->setScriptName("lineMode");
+-            m->appendOption("BurstLines"); m->appendOption("RadialLines"); m->appendOption("SpeedLines"); m->appendOption("TouchLines");
++            m->appendOption("Burst Lines"); m->appendOption("Radial Lines"); m->appendOption("Speed Lines"); m->appendOption("Touch Lines");
+             m->setDefault(0); m->setEnabled(true);
+         }
+         defineDouble("centerX", "Center X", 0.5, 0.0, 1.0);
+         defineDouble("centerY", "Center Y", 0.5, 0.0, 1.0);
+         defineDouble("angleDeg", "Angle (deg)", 0.0, -360.0, 360.0);
+         defineDouble("density", "Density", 1.0, 0.1, 5.0);
+-        defineDouble("innerRadius", "Inner Radius", 0.25, 0.0, 1.0);
++        defineDouble("innerRadius", "Inner Clear Radius (ratio)", 0.25, 0.0, 1.0);
+         {
+             OFX::RGBParamDescriptor* c = desc.defineRGBParam("lineColor"); c->setLabel("Line Color"); c->setScriptName("lineColor"); c->setDefault(1.0, 1.0, 1.0); c->setEnabled(true);
+         }

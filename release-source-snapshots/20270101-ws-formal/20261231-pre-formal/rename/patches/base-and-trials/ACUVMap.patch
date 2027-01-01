@@ -1,0 +1,13 @@
+--- ofx/p2_olm/uv_map_ofx.cpp
++++ ofx/p2_olm/uv_map_ofx.cpp
+@@ -20,8 +20,8 @@
+ namespace {
+ 
+ const char* kPluginId = "com.46slv.ac.uvmap";
+-const char* kPluginLabel = "AC UVMap";
+-const char* kPluginGroup = "AC";
++const char* kPluginLabel = "AC UV Map";
++const char* kPluginGroup = "AC - Distortion & Blur";
+ const char* kBGClipName = "BG";
+ const char* kCudaKey = "uvmap_v1";
+ 

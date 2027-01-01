@@ -1,0 +1,35 @@
+--- ofx/p3_finish_motion/anime_motion_ofx.cpp
++++ ofx/p3_finish_motion/anime_motion_ofx.cpp
+@@ -21,8 +21,8 @@
+ namespace {
+ 
+ const char* kPluginId = "com.46slv.ac.animemotion";
+-const char* kPluginLabel = "AC AnimeMotion";
+-const char* kPluginGroup = "AC";
++const char* kPluginLabel = "AC Anime Motion";
++const char* kPluginGroup = "AC - Motion & FX";
+ const char* kCudaKey = "animemotion_v1";
+ 
+ // Host copy of the core hash (bit-identical; second mix shift is >>15).
+@@ -457,16 +457,16 @@
+         };
+         {
+             OFX::ChoiceParamDescriptor* m = desc.defineChoiceParam("motionMode"); m->setLabel("Motion Mode"); m->setScriptName("motionMode");
+-            m->appendOption("LineBoil"); m->appendOption("HeatHaze"); m->appendOption("Shockwave"); m->appendOption("Jitter");
++            m->appendOption("Line Boil"); m->appendOption("Heat Haze"); m->appendOption("Shockwave"); m->appendOption("Jitter");
+             m->setDefault(0); m->setEnabled(true);
+         }
+-        defineDouble("amplitude", "Amplitude", 2.0, 0.0, 50.0);
+-        defineDouble("frequency", "Frequency", 12.0, 0.5, 100.0);
++        defineDouble("amplitude", "Displace Amount (px)", 2.0, 0.0, 50.0);
++        defineDouble("frequency", "Noise Cell Size (px)", 12.0, 0.5, 100.0);
+         defineInt("holdFrames", "Hold Frames", 3, 1, 24);
+-        defineInt("frame", "Frame", 0, 0, 99999);
++        defineInt("frame", "Frame Index", 0, 0, 99999);
+         defineInt("seed", "Seed", 1, 0, 99999);
+         {
+-            OFX::BooleanParamDescriptor* b = desc.defineBooleanParam("lineMaskProtect"); b->setLabel("Line Mask Protect"); b->setScriptName("lineMaskProtect"); b->setDefault(false); b->setEnabled(true);
++            OFX::BooleanParamDescriptor* b = desc.defineBooleanParam("lineMaskProtect"); b->setLabel("Weight Boil to Dark Lines"); b->setScriptName("lineMaskProtect"); b->setDefault(false); b->setEnabled(true);
+         }
+         defineDouble("centerX", "Center X", 0.5, 0.0, 1.0);
+         defineDouble("centerY", "Center Y", 0.5, 0.0, 1.0);

@@ -1,0 +1,24 @@
+--- edge_tile_ofx.cpp
++++ edge_tile_ofx.cpp
+@@ -36,8 +36,8 @@
+ void C(OfxParamSetHandle s,const char*n,const char*l,int v,std::initializer_list<const char*>o,const char*desc){auto h=define(s,n,l,kOfxParamTypeChoice);pr->propSetInt(h,kOfxParamPropDefault,0,v);int i=0;for(auto x:o)pr->propSetString(h,kOfxParamPropChoiceOption,i++,x);hint(h,desc);}
+ void RGB(OfxParamSetHandle s,const char*n,const char*l,double a){auto h=define(s,n,l,kOfxParamTypeRGB);for(int i=0;i<3;i++){pr->propSetDouble(h,kOfxParamPropDefault,i,a);pr->propSetDouble(h,kOfxParamPropDisplayMin,i,0);pr->propSetDouble(h,kOfxParamPropDisplayMax,i,2);}}
+ OfxStatus describe(OfxImageEffectHandle e,bool tile){
+- auto h=props(e);label(h,tile?"AC Tile Bounds (Trial)":"AC Roughen Edges (Speed Trial)");
+- pr->propSetString(h,kOfxImageEffectPluginPropGrouping,0,"AC Shooting FX Trial");
++ auto h=props(e);label(h,tile?"AC Tile Bounds (Trial)":"AC Roughen Edges (Preview)");
++ pr->propSetString(h,kOfxImageEffectPluginPropGrouping,0,"AC - Distortion & Blur");
+  pr->propSetString(h,kOfxImageEffectPropSupportedContexts,0,kOfxImageEffectContextFilter);
+ 
+  pr->propSetString(h,kOfxImageEffectPropSupportedPixelDepths,0,kOfxBitDepthFloat);
+@@ -80,8 +80,8 @@
+     I(s,"detail","Detail",2,1,3,"Noise octaves");
+     I(s,"seed","Seed",1,0,99999,"Deterministic pattern seed");
+     D(s,"phase","Evolution",0,-100000,100000,"Manual phase");
+-    D(s,"speed","Evolution per sec",.15,-10,10,"Automatic evolution");
+-    D(s,"loop","Loop Seconds (0 = off)",0,0,600,"Exact periodic noise phase");
++    D(s,"speed","Evolution Rate (/sec)",.15,-10,10,"Automatic evolution");
++    D(s,"loop","Loop Period (sec, 0 = Off)",0,0,600,"Exact periodic noise phase");
+     C(s,"frameEdge","Frame Edge",0,{"Protect frame edge","Erode frame edge"},"Outside-frame alpha policy");
+  }
+  D(s,"mix","Mix",1,0,1,"0 bypasses and retains original RoD");return kOfxStatOK;

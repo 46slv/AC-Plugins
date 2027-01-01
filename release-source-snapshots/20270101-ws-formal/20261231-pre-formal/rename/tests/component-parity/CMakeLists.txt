@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(component_qa LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded")
+add_executable(component_parity qa_next.cpp)
+target_include_directories(component_parity PRIVATE ../src-trials/component/sdk/include)
+target_compile_options(component_parity PRIVATE /utf-8 /fp:precise /O2)
