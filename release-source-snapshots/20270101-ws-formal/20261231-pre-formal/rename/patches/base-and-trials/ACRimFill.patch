@@ -1,0 +1,22 @@
+--- ofx/rim_fill/rim_fill_ofx.cpp
++++ ofx/rim_fill/rim_fill_ofx.cpp
+@@ -21,8 +21,8 @@
+ namespace {
+ 
+ const char* kPluginId = "com.46slv.ac.rimfill";
+-const char* kPluginLabel = "AC RimFill";
+-const char* kPluginGroup = "AC";
++const char* kPluginLabel = "AC Rim Light";
++const char* kPluginGroup = "AC - Lighting";
+ const char* kCudaKey = "rimfill_v1";
+ 
+ // Kernels mirror render_rim_fill after the OFX premul read: effective
+@@ -574,7 +574,7 @@
+         };
+         defineDouble("angle", "Angle (deg)", 45.0, -360.0, 360.0);
+         defineDouble("distance", "Distance (px)", 6.0, 0.0, 200.0);
+-        defineDouble("softness", "Softness", 1.5, 0.0, 100.0);
++        defineDouble("softness", "Edge Softness (px)", 1.5, 0.0, 100.0);
+         defineDouble("opacity", "Opacity", 1.0, 0.0, 1.0);
+ 
+         OFX::RGBParamDescriptor* rim = desc.defineRGBParam("rimColor");

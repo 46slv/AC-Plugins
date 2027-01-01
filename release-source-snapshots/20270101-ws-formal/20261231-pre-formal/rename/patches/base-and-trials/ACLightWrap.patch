@@ -1,0 +1,20 @@
+--- ofx/light_wrap/light_wrap_ofx.cpp
++++ ofx/light_wrap/light_wrap_ofx.cpp
+@@ -22,7 +22,7 @@
+ 
+ const char* kPluginId = "com.46slv.ac.lightwrap";
+ const char* kPluginLabel = "AC Light Wrap";
+-const char* kPluginGroup = "AC";
++const char* kPluginGroup = "AC - Lighting";
+ const char* kBGClipName = "BG";
+ const char* kCudaKey = "lightwrap_v1";
+ 
+@@ -576,7 +576,7 @@
+         defineDouble("wrapWidth", "Wrap Width (px)", 12.0, 0.0, 200.0);
+         defineDouble("intensity", "Intensity", 0.75, 0.0, 5.0);
+         defineDouble("lumaThreshold", "Luma Threshold", 0.2, 0.0, 1.0);
+-        defineDouble("bgBlur", "BG Blur (px)", 6.0, 0.0, 100.0);
++        defineDouble("bgBlur", "Background Blur (px)", 6.0, 0.0, 100.0);
+ 
+         OFX::RGBParamDescriptor* tint = desc.defineRGBParam("tintColor");
+         tint->setLabel("Tint Color");

@@ -1,0 +1,31 @@
+--- ofx/grad_flare/target_grad_ofx.cpp
++++ ofx/grad_flare/target_grad_ofx.cpp
+@@ -20,8 +20,8 @@
+ namespace {
+ 
+ const char* kPluginId = "com.46slv.ac.targetgrad";
+-const char* kPluginLabel = "AC TargetGrad";
+-const char* kPluginGroup = "AC";
++const char* kPluginLabel = "AC Target Gradient";
++const char* kPluginGroup = "AC - Cel Shading";
+ const char* kCudaKey = "targetgrad_v1";
+ 
+ // Single kernel mirroring render_target_grad after the OFX premul read
+@@ -470,7 +470,7 @@
+         };
+ 
+         OFX::ChoiceParamDescriptor* gm = desc.defineChoiceParam("gradMode");
+-        gm->setLabel("Grad Mode"); gm->setScriptName("gradMode");
++        gm->setLabel("Gradient Mode"); gm->setScriptName("gradMode");
+         gm->appendOption("Linear"); gm->appendOption("Radial"); gm->setDefault(0); gm->setEnabled(true);
+ 
+         defineDouble("startX", "Start X", 0.0, 0.0, 1.0);
+@@ -482,7 +482,7 @@
+         defineDouble("gamma", "Gamma", 1.0, 0.1, 5.0);
+         defineBool("targetAll", "Target All", true);
+         defineRGB("targetColor", "Target Color", 1.0, 1.0, 1.0);
+-        defineDouble("colorTolerance", "Color Tolerance", 0.08, 0.0, 1.0);
++        defineDouble("colorTolerance", "Target Color Tolerance", 0.08, 0.0, 1.0);
+         defineDouble("opacity", "Opacity", 1.0, 0.0, 1.0);
+ 
+         OFX::ChoiceParamDescriptor* blend = desc.defineChoiceParam("blendMode");

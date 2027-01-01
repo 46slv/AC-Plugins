@@ -1,0 +1,30 @@
+--- ofx/line_tools/inking_line_blur_ofx.cpp
++++ ofx/line_tools/inking_line_blur_ofx.cpp
+@@ -21,8 +21,8 @@
+ namespace {
+ 
+ const char* kPluginId = "com.46slv.ac.inkinglineblur";
+-const char* kPluginLabel = "AC InkingLineBlur";
+-const char* kPluginGroup = "AC";
++const char* kPluginLabel = "AC Ink Line Blur";
++const char* kPluginGroup = "AC - Cel Preparation";
+ const char* kCudaKey = "inkinglineblur_v1";
+ 
+ // Kernels mirror render_inking_line_blur after the OFX premul read.
+@@ -498,12 +498,12 @@
+         };
+ 
+         defineRGB("inkingColor", "Inking Color", 0.0, 0.0, 0.0);
+-        defineDouble("colorTolerance", "Color Tolerance", 0.08, 0.0, 1.0);
++        defineDouble("colorTolerance", "Target Color Tolerance", 0.08, 0.0, 1.0);
+         OFX::IntParamDescriptor* mm = desc.defineIntParam("minMax");
+-        mm->setLabel("Min/Max"); mm->setScriptName("minMax"); mm->setDefault(0);
++        mm->setLabel("Matte Expand / Contract (px)"); mm->setScriptName("minMax"); mm->setDefault(0);
+         mm->setRange(-10, 10); mm->setDisplayRange(-10, 10); mm->setEnabled(true);
+-        defineDouble("blurRadius", "Blur Radius", 4.0, 0.0, 100.0);
+-        defineDouble("hyperbolic", "Hyperbolic", 0.0, -10.0, 10.0);
++        defineDouble("blurRadius", "Blur Radius (px)", 4.0, 0.0, 100.0);
++        defineDouble("hyperbolic", "Matte Curve (Hyperbolic)", 0.0, -10.0, 10.0);
+         defineBool("useCustomColor", "Use Custom Color", false);
+         defineRGB("customColor", "Custom Color", 0.2, 0.2, 0.2);
+         defineBool("blendWithOriginal", "Blend With Original", true);

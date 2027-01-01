@@ -1,0 +1,26 @@
+--- ofx/blur_morph/max_blur_ofx.cpp
++++ ofx/blur_morph/max_blur_ofx.cpp
+@@ -21,8 +21,8 @@
+ namespace {
+ 
+ const char* kPluginId = "com.46slv.ac.maxblur";
+-const char* kPluginLabel = "AC MaxBlur";
+-const char* kPluginGroup = "AC";
++const char* kPluginLabel = "AC Max Blur";
++const char* kPluginGroup = "AC - Matte & Channels";
+ const char* kCudaKey = "maxblur_v1";
+ 
+ // Kernels mirror render_max_blur after the OFX premul read: sanitized
+@@ -526,10 +526,10 @@
+         mode->appendOption("Max"); mode->appendOption("Min"); mode->appendOption("MaxBlur");
+         mode->setDefault(2); mode->setEnabled(true);
+         OFX::IntParamDescriptor* rad = desc.defineIntParam("radius");
+-        rad->setLabel("Radius"); rad->setScriptName("radius"); rad->setDefault(4);
++        rad->setLabel("Morphology Radius (px)"); rad->setScriptName("radius"); rad->setDefault(4);
+         rad->setRange(0, 100); rad->setDisplayRange(0, 100); rad->setEnabled(true);
+         OFX::DoubleParamDescriptor* soft = desc.defineDoubleParam("softness");
+-        soft->setLabel("Softness"); soft->setScriptName("softness"); soft->setDefault(2.0);
++        soft->setLabel("Post-Blur Radius (px)"); soft->setScriptName("softness"); soft->setDefault(2.0);
+         soft->setRange(0.0, 100.0); soft->setDisplayRange(0.0, 100.0);
+         soft->setDoubleType(OFX::eDoubleTypeScale); soft->setEnabled(true);
+         OFX::ChoiceParamDescriptor* ch = desc.defineChoiceParam("channels");

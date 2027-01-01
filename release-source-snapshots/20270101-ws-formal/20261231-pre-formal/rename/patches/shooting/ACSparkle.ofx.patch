@@ -1,0 +1,31 @@
+--- sparkle_ofx.cpp
++++ sparkle_ofx.cpp
+@@ -30,7 +30,7 @@
+ void B(OfxParamSetHandle s,const char*n,const char*l,int v,const char*hint,const char*g=nullptr){auto h=define(s,n,l,kOfxParamTypeBoolean,g,hint);pr->propSetInt(h,kOfxParamPropDefault,0,v);}
+ void C(OfxParamSetHandle s,const char*n,const char*l,int v,std::initializer_list<const char*>opts,const char*hint,const char*g=nullptr){auto h=define(s,n,l,kOfxParamTypeChoice,g,hint);pr->propSetInt(h,kOfxParamPropDefault,0,v);int i=0;for(auto x:opts)pr->propSetString(h,kOfxParamPropChoiceOption,i++,x);}
+ OfxStatus describe(OfxImageEffectHandle e){
+- auto h=props(e);label(h,"AC Sparkle (Trial)");pr->propSetString(h,kOfxImageEffectPluginPropGrouping,0,"AC Shooting FX Trial");
++ auto h=props(e);label(h,"AC Sparkle (Experimental)");pr->propSetString(h,kOfxImageEffectPluginPropGrouping,0,"AC - Lighting");
+  pr->propSetString(h,kOfxImageEffectPropSupportedContexts,0,kOfxImageEffectContextFilter);pr->propSetString(h,kOfxImageEffectPropSupportedContexts,1,kOfxImageEffectContextGeneral);
+  pr->propSetString(h,kOfxImageEffectPropSupportedPixelDepths,0,kOfxBitDepthFloat);
+  pr->propSetInt(h,kOfxImageEffectPropSupportsTiles,0,0);pr->propSetInt(h,kOfxImageEffectPropSupportsMultiResolution,0,1);pr->propSetInt(h,kOfxImageEffectPropSupportsMultipleClipDepths,0,0);pr->propSetInt(h,kOfxImageEffectPropSupportsMultipleClipPARs,0,0);pr->propSetInt(h,kOfxImageEffectPropTemporalClipAccess,0,0);
+@@ -43,16 +43,16 @@
+  auto v=str(in,kOfxImageEffectPropContext);if(v!=kOfxImageEffectContextGeneral&&v!=kOfxImageEffectContextFilter)return kOfxStatErrUnsupported;
+  defclip(e,"Source");defclip(e,"Output");auto s=params(e);
+  D(s,"threshold","Highlight Threshold",.68,0,8,"Brighter associated pixels form a sparkle; transparent pixels do not emit.",nullptr,2);
+- D(s,"length","Ray Length (px)",42,1,256,"Distance from each highlight, in full-resolution pixel units.",nullptr,120);
++ D(s,"length","Ray Length (full-res px)",42,1,256,"Distance from each highlight, in full-resolution pixel units.",nullptr,120);
+  D(s,"rotation","Rotation (deg)",25,-360,360,"Angle of the primary pair of rays.");
+- D(s,"cross","Cross Length (%)",72,0,100,"The perpendicular pair is shorter by this ratio. Zero makes one direction.");
++ D(s,"cross","Cross Ray Length (%)",72,0,100,"The perpendicular pair is shorter by this ratio. Zero makes one direction.");
+  D(s,"width","Ray Width (px)",2.1,.4,24,"Width of each tapered beam.",nullptr,10);
+  D(s,"strength","Intensity",.82,0,8,"Emission brightness. Preserves input HDR without RGB clipping.",nullptr,3);
+  D(s,"halo","Soft Glow",.18,0,2,"Small radial glow around the ray origins; 0 disables.");
+  define(s,"twinkle","Twinkle",kOfxParamTypeGroup);
+  D(s,"sizeWiggle","Size Variation (%)",14,0,60,"Per-highlight smooth length variation; 0 locks size.","twinkle");
+  D(s,"strengthWiggle","Intensity Variation (%)",18,0,80,"Per-highlight smooth brightness variation; 0 locks intensity.","twinkle");
+- D(s,"twinkleHz","Twinkle Speed (Hz)",.85,0,8,"Cycles per second. 0 means completely static.","twinkle",3);
++ D(s,"twinkleHz","Twinkle Rate (Hz)",.85,0,8,"Cycles per second. 0 means completely static.","twinkle",3);
+  I(s,"seed","Variation Seed",17,0,2147483647,"Reproducible spatial phase field.","twinkle");
+  define(s,"advanced","Advanced",kOfxParamTypeGroup);
+  C(s,"quality","Sparkle Limit",1,{"Fast (256)","Balanced (1024)","High (4096)"},"Limit active highlight regions. Strongest are kept deterministically.","advanced");

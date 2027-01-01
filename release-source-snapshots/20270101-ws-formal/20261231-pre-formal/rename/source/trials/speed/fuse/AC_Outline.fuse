@@ -1,0 +1,186 @@
+-- AC Outline Fuse (DCTL, P1-11)
+-- Category: AC. Alpha dilation/erosion outline (Outer/Inner/Center).
+-- Uses CT_Tool (the OptoTool variant is nil in DaVinci Resolve Fusion).
+
+FuRegisterClass("AC_Outline", CT_Tool, {
+    REGS_Name = "AC Outline",
+    REGS_Category = "AC",
+    REGS_ToolTip = "AC Outline (Outer/Inner/Center alpha outline)",
+    REG_Icon = "",
+    REG_NoTile = true,
+    REG_NoToolMenu = false,
+})
+
+function Create()
+    self:AddInput("Input", "Input", {
+        LINK_Main = edef("Input"),
+        INP_ID = "Input",
+        LINKID_DataType = "Image",
+        LINK_Max = 1,
+    })
+    self:AddInput("Thickness", "Thickness (px)", {
+        LINK_Main = 1, INP_ID = "Thickness", INPN_Default = 2,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 64.0, INP_Integer = true, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("Position", "Position", {
+        LINK_Main = 1, INP_ID = "Position", INPN_Default = 0,
+        INPID_InputControl = "ComboControl",
+        INP_Integer = true,
+        INP_ComboBox = true,
+        INP_ComboBoxValues = {"Outer", "Inner", "Center"},
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("Softness", "Softness", {
+        LINK_Main = 1, INP_ID = "Softness", INPN_Default = 0.0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 32.0, INP_Integer = false, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("OutlineColor", "Outline Color", {
+        LINK_Main = 1, INP_ID = "OutlineColor", INPN_Default = {0.0, 0.0, 0.0},
+        INPID_InputControl = "ColorControl",
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("Opacity", "Opacity", {
+        LINK_Main = 1, INP_ID = "Opacity", INPN_Default = 1.0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 1.0, INP_Integer = false, INP_Scaled = true,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("OutlineOnly", "Outline Only", {
+        LINK_Main = 1, INP_ID = "OutlineOnly", INPN_Default = 0,
+        INPID_InputControl = "CheckboxControl",
+        INP_Integer = true,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddOutput("Output", "Output", {
+        LINK_Main = 1,
+        INP_ID = "Output",
+        LINKID_DataType = "Image",
+    })
+end
+
+local DCTLKernel = [==[
+// Alpha at an offset; replicated border is provided by the sampler clamping
+// out-of-range reads, so fully opaque images give dilated == eroded == 1.0
+// and produce no false-positive outline.
+float alpha_at(__IMAGE__ fg, sampler_t sampler, float2 c)
+{
+    float4 p = read_imagef(fg, sampler, c);
+    return clamp(p.w, 0.0, 1.0);
+}
+
+void dilated_eroded_at(__IMAGE__ fg, sampler_t sampler, float2 c, float r,
+                       out float dilated, out float eroded)
+{
+    dilated = alpha_at(fg, sampler, c);
+    eroded = dilated;
+    float2 offs[8];
+    offs[0] = (float2)( r, 0.0); offs[1] = (float2)(-r, 0.0);
+    offs[2] = (float2)(0.0,  r); offs[3] = (float2)(0.0, -r);
+    offs[4] = (float2)( r,  r); offs[5] = (float2)( r, -r);
+    offs[6] = (float2)(-r,  r); offs[7] = (float2)(-r, -r);
+    for (int i = 0; i < 8; i++) {
+        float v = alpha_at(fg, sampler, c + offs[i]);
+        dilated = max(dilated, v);
+        eroded = min(eroded, v);
+    }
+}
+
+float edge_at(__IMAGE__ fg, sampler_t sampler, float2 c, float r, int position)
+{
+    float a = alpha_at(fg, sampler, c);
+    float dilated, eroded;
+    dilated_eroded_at(fg, sampler, c, r, dilated, eroded);
+    if (position == 0) return clamp(dilated - a, 0.0, 1.0);       // Outer
+    else if (position == 1) return clamp(a - eroded, 0.0, 1.0);   // Inner
+    return clamp(dilated - eroded, 0.0, 1.0);                     // Center
+}
+
+__KERNEL__ void outline(__IMAGE__ fg, sampler_t sampler,
+    int thickness, int position, float softness,
+    float colR, float colG, float colB, float opacity, int outlineOnly,
+    out __IMAGE__ dst)
+{
+    float4 f = read_imagef(fg, sampler, coords);
+    float4 outpx;
+    if (thickness <= 0 || opacity <= 0.0) {
+        if (outlineOnly != 0) { outpx = (float4)(0.0, 0.0, 0.0, 0.0); }
+        else { outpx = f; if (outpx.w <= 0.0) outpx = (float4)(0.0,0.0,0.0,0.0); }
+        write_imagef(dst, coords, outpx);
+        return;
+    }
+    float r = clamp((float)thickness, 1.0, 64.0);
+    float a = clamp(f.w, 0.0, 1.0);
+    float edge = edge_at(fg, sampler, coords, r, position);
+    if (softness > 0.0) {
+        // Approximate the separable Gaussian softness with weighted taps,
+        // then mask Inner results strictly by alpha (no outward leak).
+        float s = max(0.5, softness * 0.5);
+        float acc = edge; float ws = 1.0;
+        float w1 = exp(-0.5);
+        acc += w1 * edge_at(fg, sampler, coords + (float2)( s, 0.0), r, position); ws += w1;
+        acc += w1 * edge_at(fg, sampler, coords + (float2)(-s, 0.0), r, position); ws += w1;
+        acc += w1 * edge_at(fg, sampler, coords + (float2)(0.0,  s), r, position); ws += w1;
+        acc += w1 * edge_at(fg, sampler, coords + (float2)(0.0, -s), r, position); ws += w1;
+        edge = clamp(acc / ws, 0.0, 1.0);
+        if (position == 1) edge *= a;
+    }
+    float3 colc = max((float3)(colR, colG, colB), 0.0);
+    float m = clamp(edge * clamp(opacity, 0.0, 1.0), 0.0, 1.0);
+    if (outlineOnly != 0) {
+        outpx = (float4)(colc * m, m);
+    } else if (position == 0) {
+        // Outer: composite outline under the foreground.
+        float t = m * (1.0 - a);
+        float3 rgb = max(f.xyz, 0.0) + colc * t;
+        outpx = (float4)(rgb, clamp(a + t, 0.0, 1.0));
+    } else {
+        // Inner / Center: composite outline over the foreground.
+        float3 rgb = colc * m + max(f.xyz, 0.0) * (1.0 - m);
+        outpx = (float4)(rgb, clamp(m + a * (1.0 - m), 0.0, 1.0));
+    }
+    if (!isfinite(outpx.x)) outpx.x = 0.0;
+    if (!isfinite(outpx.y)) outpx.y = 0.0;
+    if (!isfinite(outpx.z)) outpx.z = 0.0;
+    if (!isfinite(outpx.w)) outpx.w = 0.0;
+    outpx.w = clamp(outpx.w, 0.0, 1.0);
+    if (outpx.w <= 0.0) { outpx.xyz = 0.0; outpx.w = 0.0; }
+    write_imagef(dst, coords, outpx);
+}
+]==]
+
+function Process(req)
+    local img = self.Input:GetValue(req)
+    if not img then return end
+    local function num(id, def)
+        local v = self[id]:GetValue(req)
+        if v == nil then return def end
+        return v
+    end
+    local thickness = math.floor(num("Thickness", 2))
+    local position = math.floor(num("Position", 0))
+    local softness = num("Softness", 0.0)
+    local opacity = num("Opacity", 1.0)
+    local col = self.OutlineColor:GetValue(req)
+    local cr, cg, cb = 0.0, 0.0, 0.0
+    if col then
+        if col.R then cr, cg, cb = col.R, col.G, col.B
+        elseif type(col) == "table" then cr, cg, cb = col[1] or 0.0, col[2] or 0.0, col[3] or 0.0 end
+    end
+    local outlineOnly = math.floor(num("OutlineOnly", 0))
+    local ok, node = pcall(function()
+        return DVIPComputeNode({Name = "ACOutlineDCTL", Kernel = DCTLKernel})
+    end)
+    if ok and node then
+        local outimg = node:Process(req, img, thickness, position, softness, cr, cg, cb, opacity, outlineOnly)
+        if outimg then
+            self.Output:Set(req, outimg)
+            return
+        end
+    end
+    -- CPU fallback: pass foreground through unchanged (premultiplied-safe).
+    self.Output:Set(req, img)
+end

@@ -1,0 +1,5 @@
+#include "ground_abi.h"
+#include "ground_shared.h"
+extern "C" __global__ void ground_mask(const char*src,ImgSpec i,ImgSpec o,Projection p,Box t,Blur b,float*mask){int x=blockIdx.x*blockDim.x+threadIdx.x,y=blockIdx.y*blockDim.y+threadIdx.y,w=t.x2-t.x1+2*b.rx,h=t.y2-t.y1+2*b.ry;if(x<w&&y<h)mask[(long long)y*w+x]=gsProject(src,i,o,p,t.x1-b.rx+x,t.y1-b.ry+y);}
+extern "C" __global__ void ground_horizontal(const float*m,float*h,Box t,Blur b){int x=blockIdx.x*blockDim.x+threadIdx.x,y=blockIdx.y*blockDim.y+threadIdx.y,w=t.x2-t.x1,mw=w+2*b.rx,mh=t.y2-t.y1+2*b.ry;if(x<w&&y<mh){float v=0;for(int k=0;k<=2*b.rx;k++)v+=m[(long long)y*mw+x+k]*b.wx[k];h[(long long)y*w+x]=v;}}
+extern "C" __global__ void ground_output(const char*src,char*dst,ImgSpec i,ImgSpec o,Projection p,Box t,Blur b,OutputSpec f,const float*h){int x=blockIdx.x*blockDim.x+threadIdx.x,y=blockIdx.y*blockDim.y+threadIdx.y,w=t.x2-t.x1;if(x>=w||y>=t.y2-t.y1)return;float v=0;if(p.length>0&&f.opacity>0){if(h){for(int k=0;k<=2*b.ry;k++)v+=h[(long long)(y+k)*w+x]*b.wy[k];}else v=gsProject(src,i,o,p,t.x1+x,t.y1+y);}gsOutput(src,dst,i,o,f,v,t.x1+x,t.y1+y);}

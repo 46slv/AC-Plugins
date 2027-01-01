@@ -1,0 +1,13 @@
+--- ofx/p2_olm/anime_smoother_ofx.cpp
++++ ofx/p2_olm/anime_smoother_ofx.cpp
+@@ -20,8 +20,8 @@
+ namespace {
+ 
+ const char* kPluginId = "com.46slv.ac.animesmoother";
+-const char* kPluginLabel = "AC AnimeSmoother";
+-const char* kPluginGroup = "AC";
++const char* kPluginLabel = "AC Cel Edge Smoother";
++const char* kPluginGroup = "AC - Cel Preparation";
+ const char* kCudaKey = "animesmoother";
+ 
+ // CUDA kernels mirror render_anime_smoother (core/src/p2_olm.cpp) exactly:

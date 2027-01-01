@@ -1,0 +1,11 @@
+--- a/AC-OFX-Rename-Generic-Grouping-Sol-20261231/work/source/ACCompoundBlurSpeedTrial/src/map_ofx.grouping.cpp
++++ b/AC-OFX-Rename-Generic-Grouping-Sol-20261231/work/source/ACCompoundBlurSpeedTrial/src/map_ofx.grouping.cpp
+@@ -37,7 +37,7 @@
+ void C(OfxParamSetHandle s,const char*n,const char*l,int v,std::initializer_list<const char*>o,const char*desc){auto h=define(s,n,l,kOfxParamTypeChoice);pr->propSetInt(h,kOfxParamPropDefault,0,v);int i=0;for(auto x:o)pr->propSetString(h,kOfxParamPropChoiceOption,i++,x);hint(h,desc);}
+ void RGB(OfxParamSetHandle s,const char*n,const char*l,double a){auto h=define(s,n,l,kOfxParamTypeRGB);for(int i=0;i<3;i++){pr->propSetDouble(h,kOfxParamPropDefault,i,a);pr->propSetDouble(h,kOfxParamPropDisplayMin,i,0);pr->propSetDouble(h,kOfxParamPropDisplayMax,i,2);}}
+ OfxStatus describe(OfxImageEffectHandle e,bool blur){
+- auto h=props(e);label(h,blur?"AC Compound Blur (Preview)":"AC Displacement Map (Trial)");
++ auto h=props(e);label(h,blur?"AC Compound Blur":"AC Displacement Map (Trial)");
+  pr->propSetString(h,kOfxImageEffectPluginPropGrouping,0,"AC - Distortion and Blur");
+  pr->propSetString(h,kOfxImageEffectPropSupportedContexts,0,kOfxImageEffectContextGeneral);
+ 

@@ -1,0 +1,34 @@
+--- ofx/p3_vfx_filters/filters_ofx.cpp
++++ ofx/p3_vfx_filters/filters_ofx.cpp
+@@ -21,7 +21,7 @@
+ 
+ const char* kPluginId = "com.46slv.ac.filters";
+ const char* kPluginLabel = "AC Filters";
+-const char* kPluginGroup = "AC";
++const char* kPluginGroup = "AC - Utilities";
+ const char* kCudaKey = "filters";
+ 
+ // Deterministic hash RNG: identical recipe to core/src/p3_vfx_filters.cpp.
+@@ -574,15 +574,15 @@
+         };
+         {
+             OFX::ChoiceParamDescriptor* m = desc.defineChoiceParam("filterMode"); m->setLabel("Filter Mode"); m->setScriptName("filterMode");
+-            m->appendOption("FloodFill"); m->appendOption("Emboss"); m->appendOption("Gradient"); m->appendOption("Hyperbolic");
+-            m->appendOption("LogicGray"); m->appendOption("Mosaic"); m->appendOption("RandomMosaic"); m->appendOption("Mult");
+-            m->appendOption("Posterization"); m->appendOption("Threshold"); m->appendOption("ColorSampler"); m->appendOption("ColorSpaceInvert");
++            m->appendOption("Flood Fill"); m->appendOption("Emboss"); m->appendOption("Gradient"); m->appendOption("Hyperbolic Curve");
++            m->appendOption("Logic Gray"); m->appendOption("Mosaic"); m->appendOption("Random Mosaic"); m->appendOption("Multiply");
++            m->appendOption("Posterize"); m->appendOption("Threshold"); m->appendOption("Color Sampler"); m->appendOption("Color Space Invert");
+             m->setDefault(0); m->setEnabled(true);
+         }
+-        defineDouble("seedX", "Seed X", 0.5, 0.0, 1.0);
+-        defineDouble("seedY", "Seed Y", 0.5, 0.0, 1.0);
+-        defineDouble("tolerance", "Tolerance", 0.1, 0.0, 1.0);
+-        defineDouble("amount", "Amount", 1.0, -10.0, 10.0);
++        defineDouble("seedX", "Sample Point X", 0.5, 0.0, 1.0);
++        defineDouble("seedY", "Sample Point Y", 0.5, 0.0, 1.0);
++        defineDouble("tolerance", "Color Tolerance", 0.1, 0.0, 1.0);
++        defineDouble("amount", "Filter Amount", 1.0, -10.0, 10.0);
+         defineInt("blockSize", "Block Size", 8, 1, 128);
+         defineInt("levels", "Levels", 6, 2, 64);
+         {

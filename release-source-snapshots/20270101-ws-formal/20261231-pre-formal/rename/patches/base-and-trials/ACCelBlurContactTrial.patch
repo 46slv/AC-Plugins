@@ -1,0 +1,33 @@
+--- ofx/blur_morph/cel_blur_ofx.cpp
++++ ofx/blur_morph/cel_blur_ofx.cpp
+@@ -25,8 +25,8 @@
+ 
+ #ifdef AC_CELBLUR_CONTACT_TRIAL
+ const char* kPluginId = "com.46slv.ac.celblur.contacttrial";
+-const char* kPluginLabel = "AC CelBlur Contact Trial";
+-const char* kPluginGroup = "AC Trials";
++const char* kPluginLabel = "AC Cel Blur Contact (Preview)";
++const char* kPluginGroup = "AC - Cel Shading";
+ const char* kCudaKey = "celblur_trial_legacy_v1";
+ #else
+ const char* kPluginId = "com.46slv.ac.celblur";
+@@ -590,8 +590,8 @@
+         mode->setLabel("Boundary Mode");mode->setScriptName("contactMode");
+         mode->appendOption("Auto Contact");mode->appendOption("Selected Pair");mode->appendOption("Legacy Blur");
+         mode->setDefault(0);mode->setEnabled(true);
+-        defineDouble("radius", "Boundary Width", 4.0, 0.0, 100.0);
+-        defineDouble("colorTolerance", "Color Tolerance", 0.015, 1.0/255.0, 0.25);
++        defineDouble("radius", "Contact Width (render px)", 4.0, 0.0, 100.0);
++        defineDouble("colorTolerance", "Contact Color Tolerance", 0.015, 1.0/255.0, 0.25);
+         OFX::BooleanParamDescriptor* dark=desc.defineBooleanParam("protectDarkLines");
+         dark->setLabel("Protect Dark Lines");dark->setScriptName("protectDarkLines");dark->setDefault(true);dark->setEnabled(true);
+         defineDouble("lineThreshold", "Dark Line Threshold", 0.08, 0.0, 1.0);
+@@ -605,7 +605,7 @@
+         OFX::BooleanParamDescriptor* prot = desc.defineBooleanParam("protectAlphaBoundary");
+         prot->setLabel("Protect Alpha Boundary (Legacy)"); prot->setScriptName("protectAlphaBoundary");
+         prot->setDefault(true); prot->setEnabled(true);
+-        defineDouble("edgePreserve", "Edge Preserve", 0.0, 0.0, 1.0);
++        defineDouble("edgePreserve", "Inverse Blend (Legacy Edge Preserve)", 0.0, 0.0, 1.0);
+         OFX::IntParamDescriptor* iters = desc.defineIntParam("iterations");
+         iters->setLabel("Iterations (Legacy)"); iters->setScriptName("iterations"); iters->setDefault(1);
+         iters->setRange(1, 4); iters->setDisplayRange(1, 4); iters->setEnabled(true);

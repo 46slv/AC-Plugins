@@ -1,0 +1,27 @@
+--- ofx/blur_morph/cel_blur_ofx.cpp
++++ ofx/blur_morph/cel_blur_ofx.cpp
+@@ -21,8 +21,8 @@
+ namespace {
+ 
+ const char* kPluginId = "com.46slv.ac.celblur";
+-const char* kPluginLabel = "AC CelBlur";
+-const char* kPluginGroup = "AC";
++const char* kPluginLabel = "AC Cel Blur";
++const char* kPluginGroup = "AC - Cel Shading";
+ const char* kCudaKey = "celblur_v1";
+ 
+ // Kernels mirror render_cel_blur after the OFX premul read: sanitized
+@@ -466,11 +466,11 @@
+             p->setRange(lo, hi); p->setDisplayRange(lo, hi);
+             p->setDoubleType(OFX::eDoubleTypeScale); p->setEnabled(true);
+         };
+-        defineDouble("radius", "Radius", 4.0, 0.0, 100.0);
++        defineDouble("radius", "Blur Radius (px)", 4.0, 0.0, 100.0);
+         OFX::BooleanParamDescriptor* prot = desc.defineBooleanParam("protectAlphaBoundary");
+         prot->setLabel("Protect Alpha Boundary"); prot->setScriptName("protectAlphaBoundary");
+         prot->setDefault(true); prot->setEnabled(true);
+-        defineDouble("edgePreserve", "Edge Preserve", 0.0, 0.0, 1.0);
++        defineDouble("edgePreserve", "Color Edge Preserve", 0.0, 0.0, 1.0);
+         OFX::IntParamDescriptor* iters = desc.defineIntParam("iterations");
+         iters->setLabel("Iterations"); iters->setScriptName("iterations"); iters->setDefault(1);
+         iters->setRange(1, 4); iters->setDisplayRange(1, 4); iters->setEnabled(true);

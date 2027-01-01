@@ -1,0 +1,11 @@
+--- a/AC-Ground-Shadow-v02-Formal-WS-20270101/candidate/src/ground_ofx.cpp
++++ b/AC-Ground-Shadow-v02-Formal-WS-20270101/candidate/src/ground_ofx.cpp
+@@ -30,7 +30,7 @@
+ void B(OfxParamSetHandle s,const char*n,const char*l,int v,const char*hint,const char*g=nullptr){auto h=define(s,n,l,kOfxParamTypeBoolean,g,hint);pr->propSetInt(h,kOfxParamPropDefault,0,v);}
+ void C(OfxParamSetHandle s,const char*n,const char*l,int v,std::initializer_list<const char*>opts,const char*hint,const char*g=nullptr){auto h=define(s,n,l,kOfxParamTypeChoice,g,hint);pr->propSetInt(h,kOfxParamPropDefault,0,v);int i=0;for(auto x:opts)pr->propSetString(h,kOfxParamPropChoiceOption,i++,x);}
+ OfxStatus describe(OfxImageEffectHandle e){
+- auto h=props(e);label(h,"AC Ground Shadow (Preview)");pr->propSetString(h,kOfxImageEffectPluginPropGrouping,0,"AC - Lighting"); pr->propSetString(h,kOfxPropPluginDescription,0,"Pivot-anchored filled mirror silhouette projected onto the ground; independent length, width, taper and softness.");
++ auto h=props(e);label(h,"AC Ground Shadow");pr->propSetString(h,kOfxImageEffectPluginPropGrouping,0,"AC - Lighting"); pr->propSetString(h,kOfxPropPluginDescription,0,"Pivot-anchored filled mirror silhouette projected onto the ground; independent length, width, taper and softness.");
+  pr->propSetString(h,kOfxImageEffectPropSupportedContexts,0,kOfxImageEffectContextFilter);pr->propSetString(h,kOfxImageEffectPropSupportedContexts,1,kOfxImageEffectContextGeneral);
+  pr->propSetString(h,kOfxImageEffectPropSupportedPixelDepths,0,kOfxBitDepthFloat);
+  pr->propSetInt(h,kOfxImageEffectPropSupportsTiles,0,0);pr->propSetInt(h,kOfxImageEffectPropSupportsMultiResolution,0,1);pr->propSetInt(h,kOfxImageEffectPropSupportsMultipleClipDepths,0,0);pr->propSetInt(h,kOfxImageEffectPropSupportsMultipleClipPARs,0,0);pr->propSetInt(h,kOfxImageEffectPropTemporalClipAccess,0,0);

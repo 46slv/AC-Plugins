@@ -1,0 +1,22 @@
+--- ofx/outline_emboss/cell_emboss_ofx.cpp
++++ ofx/outline_emboss/cell_emboss_ofx.cpp
+@@ -21,8 +21,8 @@
+ namespace {
+ 
+ const char* kPluginId = "com.46slv.ac.cellemboss";
+-const char* kPluginLabel = "AC CellEmboss";
+-const char* kPluginGroup = "AC";
++const char* kPluginLabel = "AC Cel Emboss";
++const char* kPluginGroup = "AC - Cel Shading";
+ const char* kCudaKey = "cellemboss_v1";
+ 
+ // Kernels mirror render_cell_emboss after the OFX premul read: sanitized
+@@ -504,7 +504,7 @@
+         };
+         defineDouble("angle", "Angle (deg)", 45.0, -360.0, 360.0);
+         defineDouble("distance", "Distance (px)", 4.0, 0.0, 64.0);
+-        defineDouble("softness", "Softness", 1.0, 0.0, 32.0);
++        defineDouble("softness", "Edge Softness (px)", 1.0, 0.0, 32.0);
+         defineDouble("strength", "Strength", 0.7, 0.0, 2.0);
+ 
+         OFX::RGBParamDescriptor* hi = desc.defineRGBParam("highlightColor");

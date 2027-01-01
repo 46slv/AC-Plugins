@@ -1,0 +1,11 @@
+--- a/source/src/particles_ofx.cpp
++++ b/source/src/particles_ofx.cpp
+@@ -55,7 +55,7 @@
+ public:
+  Factory():OFX::PluginFactoryHelper<Factory>(ID,0,3){}
+  void describe(OFX::ImageEffectDescriptor&d)override{
+-  d.setLabel("AC Circle Particles (Preview)");d.setPluginGrouping("AC - Motion and FX");
++  d.setLabel("AC Circle Particles");d.setPluginGrouping("AC - Motion and FX");
+   d.setPluginDescription("Transparent white antialiased 2D circles flowing smoothly in a fixed random field. Direction 0 right, 90 up. Speed and diameter in 1080-height reference pixels. Source only provides extent, never its colors.");
+   d.addSupportedContext(OFX::eContextGenerator);d.addSupportedContext(OFX::eContextFilter);d.addSupportedContext(OFX::eContextGeneral);
+   d.addSupportedBitDepth(OFX::eBitDepthFloat);d.setSupportsTiles(true);d.setSupportsMultiResolution(true);d.setRenderThreadSafety(OFX::eRenderFullySafe);

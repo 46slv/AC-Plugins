@@ -1,0 +1,20 @@
+--- component/src/cel_component_delta_ofx.cpp
++++ component/src/cel_component_delta_ofx.cpp
+@@ -40,7 +40,7 @@
+ class Factory:public OFX::PluginFactoryHelper<Factory>{
+  public:Factory():OFX::PluginFactoryHelper<Factory>("com.46slv.ac.celcomponentreplace.trial",0,1){}
+  void describe(OFX::ImageEffectDescriptor& d)override{
+-  d.setLabel("AC Cel Component Replace Trial");d.setPluginGrouping("AC Trials");
++  d.setLabel("AC Cel Component Replace (Preview)");d.setPluginGrouping("AC - Matte & Channels");
+   d.setPluginDescription("Replace known color contributions from the same cel; Source alpha, other color contributions and ink are retained. Before/After inputs need matched, trusted component coverage. Ambiguous coverage is held unchanged. Flat RGBA color selection does not identify mixed ink.");
+   d.addSupportedContext(OFX::eContextGeneral);d.addSupportedBitDepth(OFX::eBitDepthFloat);d.setSupportsTiles(true);d.setSupportsMultiResolution(true);d.setRenderThreadSafety(OFX::eRenderFullySafe);
+   d.setSupportsMultipleClipDepths(false);d.setSupportsMultipleClipPARs(false);
+@@ -49,7 +49,7 @@
+  void describeInContext(OFX::ImageEffectDescriptor& d,OFX::ContextEnum)override{
+   auto clip=[&](const char* n,bool optional,const char* label){auto* c=d.defineClip(n);c->setLabel(label);c->addSupportedComponent(OFX::ePixelComponentRGBA);c->setOptional(optional);c->setTemporalClipAccess(false);};
+   clip(Source,false,"Original Cel");clip(Output,false,"Output");clip(Branches[0],true,"Group A - Before");clip(Branches[1],true,"Group A - After");clip(Branches[2],true,"Group B - Before");clip(Branches[3],true,"Group B - After");
+-  auto* p=d.defineDoubleParam("amount");p->setLabel("Amount");p->setScriptName("amount");p->setDefault(1.0);p->setHint("Strength of the color contribution change. Original coverage is never changed. Before and After must be the same selected component.");p->setRange(0,1);p->setDisplayRange(0,1);
++  auto* p=d.defineDoubleParam("amount");p->setLabel("Replace Amount");p->setScriptName("amount");p->setDefault(1.0);p->setHint("Strength of the color contribution change. Original coverage is never changed. Before and After must be the same selected component.");p->setRange(0,1);p->setDisplayRange(0,1);
+  }
+  OFX::ImageEffect* createInstance(OfxImageEffectHandle h,OFX::ContextEnum)override{return new Effect(h);}
+ };

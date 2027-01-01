@@ -1,0 +1,53 @@
+--- src/distance_gradation_ofx.cpp
++++ src/distance_gradation_ofx.cpp
+@@ -11,8 +11,8 @@
+ #include <mutex>
+ #include <vector>
+ 
+-#define kPluginName "AC DistanceGradation"
+-#define kPluginGrouping "AC"
++#define kPluginName "AC Distance Gradient"
++#define kPluginGrouping "AC - Cel Shading"
+ #define kPluginDescription "Distance gradation"
+ #define kPluginIdentifier "com.46slv.ac.distancegradation"
+ #define kPluginVersionMajor 1
+@@ -308,29 +308,29 @@
+     OFX::BooleanParamDescriptor* invert = desc.defineBooleanParam("invert");
+     invert->setLabel("Invert"); invert->setDefault(false); page->addChild(*invert);
+     OFX::ChoiceParamDescriptor* inOut = desc.defineChoiceParam("inOut");
+-    inOut->setLabel("In/Out"); inOut->appendOption("Inside"); inOut->appendOption("Outside"); inOut->appendOption("Both"); inOut->setDefault(0); page->addChild(*inOut);
++    inOut->setLabel("Side Mode"); inOut->appendOption("Inside"); inOut->appendOption("Outside"); inOut->appendOption("Both"); inOut->setDefault(0); page->addChild(*inOut);
+     OFX::IntParamDescriptor* it = desc.defineIntParam("insideThreshold");
+-    it->setLabel("Inside Threshold"); it->setDefault(128); it->setRange(0,1000); page->addChild(*it);
++    it->setLabel("Inside Max Distance (px)"); it->setDefault(128); it->setRange(0,1000); page->addChild(*it);
+     OFX::IntParamDescriptor* ot = desc.defineIntParam("outsideThreshold");
+-    ot->setLabel("Outside Threshold"); ot->setDefault(128); ot->setRange(0,1000); page->addChild(*ot);
++    ot->setLabel("Outside Max Distance (px)"); ot->setDefault(128); ot->setRange(0,1000); page->addChild(*ot);
+     OFX::ChoiceParamDescriptor* rm = desc.defineChoiceParam("renderMode");
+-    rm->setLabel("Render Mode"); rm->appendOption("RGB"); rm->appendOption("Layer"); rm->setDefault(0); page->addChild(*rm);
++    rm->setLabel("Output Fill Mode"); rm->appendOption("Color Fill"); rm->appendOption("Source Layer"); rm->setDefault(0); page->addChild(*rm);
+     OFX::BooleanParamDescriptor* ub = desc.defineBooleanParam("useBgColor");
+-    ub->setLabel("Use Background Color"); ub->setDefault(false); page->addChild(*ub);
++    ub->setLabel("Use End Color"); ub->setDefault(false); page->addChild(*ub);
+     OFX::RGBParamDescriptor* gc = desc.defineRGBParam("gradColor");
+-    gc->setLabel("Gradation Color"); gc->setDefault(1,0,0); page->addChild(*gc);
++    gc->setLabel("Edge Color"); gc->setDefault(1,0,0); page->addChild(*gc);
+     OFX::RGBParamDescriptor* bc = desc.defineRGBParam("bgColor");
+-    bc->setLabel("BG Color"); bc->setDefault(0,0,0); page->addChild(*bc);
++    bc->setLabel("End Color"); bc->setDefault(0,0,0); page->addChild(*bc);
+     OFX::ChoiceParamDescriptor* im = desc.defineChoiceParam("interpMode");
+     im->setLabel("Interpolation Mode"); im->appendOption("Constant"); im->appendOption("Linear"); im->appendOption("Sphere"); im->appendOption("Power"); im->setDefault(1); page->addChild(*im);
+     OFX::DoubleParamDescriptor* pw = desc.defineDoubleParam("power");
+     pw->setLabel("Power"); pw->setDefault(1.0); pw->setRange(0.01,5.0); page->addChild(*pw);
+     OFX::ChoiceParamDescriptor* bm = desc.defineChoiceParam("blurMode");
+-    bm->setLabel("Blur Mode"); bm->appendOption("No Blur"); bm->appendOption("Blur No Scale"); bm->appendOption("Blur"); bm->setDefault(0); page->addChild(*bm);
++    bm->setLabel("Blur Mode"); bm->appendOption("None"); bm->appendOption("Box Blur"); bm->appendOption("Gaussian Blur"); bm->setDefault(0); page->addChild(*bm);
+     OFX::IntParamDescriptor* bs = desc.defineIntParam("blurSize");
+-    bs->setLabel("Blur Size"); bs->setDefault(0); bs->setRange(0,4096); page->addChild(*bs);
++    bs->setLabel("Blur Radius (px)"); bs->setDefault(0); bs->setRange(0,4096); page->addChild(*bs);
+     OFX::BooleanParamDescriptor* up = desc.defineBooleanParam("usePadding");
+-    up->setLabel("Use Padding"); up->setDefault(false); page->addChild(*up);
++    up->setLabel("Pad Frame Edges"); up->setDefault(false); page->addChild(*up);
+ }
+ 
+ void OFX::Plugin::getPluginIDs(OFX::PluginFactoryArray& ids) {

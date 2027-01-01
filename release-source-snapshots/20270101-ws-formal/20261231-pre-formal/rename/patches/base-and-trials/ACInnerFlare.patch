@@ -1,0 +1,27 @@
+--- ofx/inner_flare/inner_flare_ofx.cpp
++++ ofx/inner_flare/inner_flare_ofx.cpp
+@@ -21,8 +21,8 @@
+ namespace {
+ 
+ const char* kPluginId = "com.46slv.ac.innerflare";
+-const char* kPluginLabel = "AC InnerFlare";
+-const char* kPluginGroup = "AC";
++const char* kPluginLabel = "AC Inner Flare";
++const char* kPluginGroup = "AC - Lighting";
+ const char* kCudaKey = "innerflare_v1";
+ 
+ // Kernels mirror render_inner_flare after the OFX premul read: seed from
+@@ -469,10 +469,10 @@
+             p->setDoubleType(OFX::eDoubleTypeScale);
+             p->setEnabled(true);
+         };
+-        defineDouble("radius", "Radius", 16.0, 0.0, 300.0);
++        defineDouble("radius", "Flare Radius (px)", 16.0, 0.0, 300.0);
+         defineDouble("intensity", "Intensity", 1.0, 0.0, 5.0);
+-        defineDouble("threshold", "Threshold", 0.0, 0.0, 0.99);
+-        defineDouble("hyperbolic", "Hyperbolic", 0.0, -10.0, 50.0);
++        defineDouble("threshold", "Matte Threshold", 0.0, 0.0, 0.99);
++        defineDouble("hyperbolic", "Matte Curve (Hyperbolic)", 0.0, -10.0, 50.0);
+ 
+         OFX::RGBParamDescriptor* rim = desc.defineRGBParam("flareColor");
+         rim->setLabel("Flare Color");

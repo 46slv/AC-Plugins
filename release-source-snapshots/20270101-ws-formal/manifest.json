@@ -1,0 +1,3150 @@
+{
+  "sources": [
+    {
+      "path": "20270101-ws/sparkle/source/sparkle/src/embedded_sparkle.h",
+      "sha256": "df959fb11c291dd4a18779c7cb2ead59b96d96e40435c397fe73bc310c5eae43"
+    },
+    {
+      "path": "20270101-ws/sparkle/source/sparkle/src/noise_core.h",
+      "sha256": "26a76e7a40bb0f076571a5d439644093105c9e89361ead8a6f29c94fbb63131a"
+    },
+    {
+      "path": "20270101-ws/sparkle/source/sparkle/src/sparkle_abi.h",
+      "sha256": "37705b9ae1613176e6bb96b93f3fc081c50d04033290268f6012f5852dd2ff40"
+    },
+    {
+      "path": "20270101-ws/sparkle/source/sparkle/src/sparkle_core.h",
+      "sha256": "4fcc7b680ea97f1c443eb59ad1bbe28ccb053e553f9464bf4b6fd4f20131d48c"
+    },
+    {
+      "path": "20270101-ws/sparkle/source/sparkle/src/sparkle_cuda.cu",
+      "sha256": "56e7865252e04e127622bcb936d80d4296d4885145ff6c4428b3f4ec495fa22a"
+    },
+    {
+      "path": "20270101-ws/sparkle/source/sparkle/src/sparkle_gpu.cpp",
+      "sha256": "9ebbea363d465b7c44428497512ea211dedf853589d1fc5ea516c27a755355f3"
+    },
+    {
+      "path": "20270101-ws/sparkle/source/sparkle/src/sparkle_gpu.h",
+      "sha256": "915fd731005cedd5f27fdc1da211cfcdc3cb50874702a82c7dd6d44ba473a6af"
+    },
+    {
+      "path": "20270101-ws/sparkle/source/sparkle/src/sparkle_ofx.cpp",
+      "sha256": "41196e1380ec823e0fb2b69c834a16f837ec887bea2a2ccddf2ecc955067ce94"
+    },
+    {
+      "path": "20270101-ws/sparkle/source/sparkle/src/sparkle_shared.h",
+      "sha256": "527f967dfa4e061235234ba22cfcecce5a3af261202ff437ad0b035b05078a9b"
+    },
+    {
+      "path": "20270101-ws/sparkle/source/sparkle/tests/host_scaffold.cpp",
+      "sha256": "4fbdd6d6fc9ad9d600905a5bd438c7f41d96bbe72be68d5a7f28056153493adf"
+    },
+    {
+      "path": "20270101-ws/sparkle/source/sparkle/tests/reactivity-bench.cpp",
+      "sha256": "6811b1413338a92a32bfa9e2170ba2bf6ae307ec0b35d1dfda499f4918f9fb39"
+    },
+    {
+      "path": "20270101-ws/sparkle/source/sparkle/tests/sparkle_qa.cpp",
+      "sha256": "e09306afb14b35c494ed2c6b39d0d489973a337a6380364ef365aae42715c52f"
+    },
+    {
+      "path": "20270101-ws/posterize-time/src/posterize_ofx.cpp",
+      "sha256": "2ef93ee2a942fa6afaf9a39a2a448a013a0bf134c4fe0196f612729b2f4031aa"
+    },
+    {
+      "path": "20270101-ws/posterize-time/src/time_core.h",
+      "sha256": "aa857cc99e149270e61f962eca97ca28fc84db804bd1122daf217cd3845d9297"
+    },
+    {
+      "path": "20270101-ws/posterize-time/tests/make_fixture.py",
+      "sha256": "62034945060071d69d78a260372ecb02e663302169e9cb820a8264eeaaf75905"
+    },
+    {
+      "path": "20270101-ws/posterize-time/tests/mock.cpp",
+      "sha256": "88dc1e6bc48bf8b68ba532ae12dd2532e038e0b596a7f369062953aa8332161e"
+    },
+    {
+      "path": "20270101-ws/noise/origin/noise_ofx.grouping.cpp",
+      "sha256": "c20b579c51b2628a3b2f5e6482c1a5ca117bb6290af93f0b2f0d77f50da9be85"
+    },
+    {
+      "path": "20270101-ws/noise/src/embedded_ptx.h",
+      "sha256": "eacc69ecf485027720e21aade5eaa56fca13f09dc84117f20ec9a89ddd8bc660"
+    },
+    {
+      "path": "20270101-ws/noise/src/gpu_abi.h",
+      "sha256": "5b3faa91529ef2069c501bfb210ffc82061195f99a659bb9a44745dea365a87d"
+    },
+    {
+      "path": "20270101-ws/noise/src/gpu_bridge.h",
+      "sha256": "c6c71b13032ccfada3600cbee1e20ffba63a70292381a65e24b9da1dd4bc64b8"
+    },
+    {
+      "path": "20270101-ws/noise/src/gpu_driver.cpp",
+      "sha256": "4c860489bdb0336d892e0b0e199ef5edb58d9391dce7ea2d2f578eab2a015127"
+    },
+    {
+      "path": "20270101-ws/noise/src/gpu_driver.h",
+      "sha256": "8de0db425af160612de96081ff92a9b56aafdf26382681c55a8e8dfb04d6ea44"
+    },
+    {
+      "path": "20270101-ws/noise/src/noise_core.h",
+      "sha256": "d9094e79daabe33bffb5ac3bf60039f8b78b1143a7fa54409cdea2e975be77ee"
+    },
+    {
+      "path": "20270101-ws/noise/src/noise_cuda_candidate.cu",
+      "sha256": "b6fdad7152330b408d5099d6d3768d2c5d5136a1fb1f568e1de041d1e2734530"
+    },
+    {
+      "path": "20270101-ws/noise/src/noise_ofx.cpp",
+      "sha256": "e5f79553440040b0a73bc13c6229d4ff79fbef9b9183381f5e06284fedc1d716"
+    },
+    {
+      "path": "20270101-ws/noise/tests/bridge_contract.cpp",
+      "sha256": "5fb3b3f37e352eb23f2b6864743d47406e3fabd998aa4fdb86cac4ab22d0d7e3"
+    },
+    {
+      "path": "20270101-ws/noise/tests/fake_driver.h",
+      "sha256": "a5503e118e47122a29d299d96afa2d56375c96e7abd2eba807534c7fa9710719"
+    },
+    {
+      "path": "20270101-ws/noise/tests/fake_driver_entry.cpp",
+      "sha256": "170c1de1a58f70d04ab56dde17d3070e362494176e2fef8a05fe8a1d9818a73f"
+    },
+    {
+      "path": "20270101-ws/noise/tests/kernel_emulation.cpp",
+      "sha256": "3ec37729dd8ebb62332c345e00112b8d18f0811d3cf714224b6eb29ae273fedf"
+    },
+    {
+      "path": "20270101-ws/noise/tests/live_cuda_mock.cpp",
+      "sha256": "be725eb76e35bc86bb664d95a7c201b30dcbdce710042f42f79c51f670860203"
+    },
+    {
+      "path": "20270101-ws/noise/tests/live_cuda_variation.cpp",
+      "sha256": "649dfbf484475cbedaf48f37cb177d844237d99f4d26411ad1986e3a1ad4471f"
+    },
+    {
+      "path": "20270101-ws/noise/tests/mock.cpp",
+      "sha256": "2e1a4076c4230a2e19b7b21a8040dde15dcd9e523b48005b86357c6cb34da385"
+    },
+    {
+      "path": "20270101-ws/noise/tests/parity_test.cpp",
+      "sha256": "2822893f6a7089df08615678a0b6d5865d29689016ff95dc1235559d524e8ce1"
+    },
+    {
+      "path": "20270101-ws/noise/tests/variation_qa.cpp",
+      "sha256": "773ae686707b239ad222786c4292519431669b9bb703af7b1d2c61cbeeeabe46"
+    },
+    {
+      "path": "20270101-ws/light-streaks/source/src/light_core.h",
+      "sha256": "f8021f52ada18ce20b70bab3cf051bace0ce94f286bf5357460ec62a73bd36b2"
+    },
+    {
+      "path": "20270101-ws/light-streaks/source/src/light_ofx.cpp",
+      "sha256": "f0e47dec035577a319ba6ff134a16a078013f9aaf91b303b51f39f010c585012"
+    },
+    {
+      "path": "20270101-ws/light-streaks/source/tests/mock.cpp",
+      "sha256": "73c5531ab3014eb520f4526099e79a4c83eb614528cb06c2ab2343938543abde"
+    },
+    {
+      "path": "20270101-ws/light-streaks/source/tests/reference_preview.cpp",
+      "sha256": "ce291f93847c7be705b56e848287358e698eac3035059c0136f3814759df5d39"
+    },
+    {
+      "path": "20270101-ws/ground-shadow-pre-label/src/embedded_ground.h",
+      "sha256": "7b1cd69c2414691b3fd3553d4e977fa149dcad63d41f3e250d5ca7b28101d7ee"
+    },
+    {
+      "path": "20270101-ws/ground-shadow-pre-label/src/ground_abi.h",
+      "sha256": "9742a16ab42734b2415ca264abc21cfa40d2e56016afd002fb16e5cc61eb06ca"
+    },
+    {
+      "path": "20270101-ws/ground-shadow-pre-label/src/ground_core.h",
+      "sha256": "a27d9a84b60d5ac9e3e1238b76d0c483eb302d77de12c82a9269655e3c7fbab6"
+    },
+    {
+      "path": "20270101-ws/ground-shadow-pre-label/src/ground_cuda.cu",
+      "sha256": "8a18bb2c18406ce6f556fe6256ab639ae24ef8564a813647dec4eb08e05c98cb"
+    },
+    {
+      "path": "20270101-ws/ground-shadow-pre-label/src/ground_gpu.cpp",
+      "sha256": "7c6470ac1a3c5f89511001abfece120af6f718bf3d3b1cbd431f0dd9dc0936d1"
+    },
+    {
+      "path": "20270101-ws/ground-shadow-pre-label/src/ground_gpu.h",
+      "sha256": "8e78298fcfc34686a452dc772114cf74de7a592859ebde7afb6fff5887dbca43"
+    },
+    {
+      "path": "20270101-ws/ground-shadow-pre-label/src/ground_ofx.cpp",
+      "sha256": "09ec6a601f197aaadff5b11295d66738a6ab409eb8f7e4699209447755197a56"
+    },
+    {
+      "path": "20270101-ws/ground-shadow-pre-label/src/ground_shared.h",
+      "sha256": "fecb4f879218d0c6eb8f6deaece984e9c7bbc43c7bf11845a525c72c400b43d8"
+    },
+    {
+      "path": "20270101-ws/ground-shadow-pre-label/tests/ground_qa.cpp",
+      "sha256": "8fbbff79353750f5423e9aa507d7e2cc502c9e1172ec52c012e9c6b6ae12c399"
+    },
+    {
+      "path": "20270101-ws/ground-shadow-pre-label/tests/host_scaffold.cpp",
+      "sha256": "4fbdd6d6fc9ad9d600905a5bd438c7f41d96bbe72be68d5a7f28056153493adf"
+    },
+    {
+      "path": "20270101-ws/ground-shadow-pre-label/tests/noise_core.h",
+      "sha256": "26a76e7a40bb0f076571a5d439644093105c9e89361ead8a6f29c94fbb63131a"
+    },
+    {
+      "path": "20270101-ws/ground-shadow-pre-label/tests/robust_qa.cpp",
+      "sha256": "666321fb346c3c50d7faafb94976ac3fc705430d37f0481db697e484f7dc9a5a"
+    },
+    {
+      "path": "20270101-ws/formal-labels/source-label-patches/ACAntiAntiAliasKeySafeSpeedTrial.patch",
+      "sha256": "b3686df01bee51fc6663e2b897428720bb80da57584c4b9e2308ddeb086befc1"
+    },
+    {
+      "path": "20270101-ws/formal-labels/source-label-patches/ACCastShadow.patch",
+      "sha256": "9b6ba82841b07628182cac5cd2ceb15395826bd69bcbe27e79576d8368ea199e"
+    },
+    {
+      "path": "20270101-ws/formal-labels/source-label-patches/ACCelComponentReplaceTrial.patch",
+      "sha256": "694b4254096c8bebcd8993b652ccc71b9cd3226a21eb17012a7df569927e606c"
+    },
+    {
+      "path": "20270101-ws/formal-labels/source-label-patches/ACCelFastBoundaryTrial.patch",
+      "sha256": "69d5207a51b9510c109076f7db9add2a12f635b639456435e236baf0008b0cbb"
+    },
+    {
+      "path": "20270101-ws/formal-labels/source-label-patches/ACChannelSweepTrial.patch",
+      "sha256": "0c88d33abe3fda4dd822bb2cc8b96f9bc1bfc9b4a7041f6e063a1cd1bef1086d"
+    },
+    {
+      "path": "20270101-ws/formal-labels/source-label-patches/ACCircleParticles.patch",
+      "sha256": "7c9ba3ac3056dd6db74f189b90b9be37243dd835ea86db725484af739e63dac8"
+    },
+    {
+      "path": "20270101-ws/formal-labels/source-label-patches/ACColorKeyRegionTrial.patch",
+      "sha256": "96300860c252d9558fbd5180c5bb6e84c7c02eac2e1defaf27a9eb3ae2d272ea"
+    },
+    {
+      "path": "20270101-ws/formal-labels/source-label-patches/ACCompoundBlurSpeedTrial.patch",
+      "sha256": "0bb84b75e25a20db89668dcdcf67daee8f6caba363fffcf7341b049b4f0b58d8"
+    },
+    {
+      "path": "20270101-ws/formal-labels/source-label-patches/ACGroundShadow.patch",
+      "sha256": "ad3cab6c47d191a5fb2b7115d55ed3301dbae09fcc7111a4227c87d4bfd466b5"
+    },
+    {
+      "path": "20270101-ws/formal-labels/source-label-patches/ACMLAAPreserveTrial.patch",
+      "sha256": "52437f6cb60e79fb9f080e877b55a63e2b7b93d3724463038c23cbd479a49125"
+    },
+    {
+      "path": "20270101-ws/formal-labels/source-label-patches/ACPatternField.patch",
+      "sha256": "68fb2dd14678aed5e5f450fc804b8e9f3ae0741de0b3a0329a05109443832cbe"
+    },
+    {
+      "path": "20270101-ws/formal-labels/source-label-patches/ACPetalParticles.patch",
+      "sha256": "183957263626937e3466e9a9e9670f541f1c180261ff3a4c2938c602ec2d7044"
+    },
+    {
+      "path": "20270101-ws/formal-labels/source-label-patches/ACPixelSortCandidate.patch",
+      "sha256": "fe74613f93f043c44b78dc77145daaf737afe2f429376e3a6171df385220d116"
+    },
+    {
+      "path": "20270101-ws/formal-labels/source-label-patches/ACRoughenEdgesSpeedTrial.patch",
+      "sha256": "babe965444d5f5ea8a48cb2d3b52655f7d91dc8711f4f83fda594aa04907610c"
+    },
+    {
+      "path": "20270101-ws/circle-pre-label/source/src/particles.h",
+      "sha256": "0247039486f98203372289ef9e6f5901eca2cca092f9ebd0dd4cc43ac7effb5f"
+    },
+    {
+      "path": "20270101-ws/circle-pre-label/source/src/particles_cpu.cpp",
+      "sha256": "fad71393ad74e14b319aa4eff942d8f13770cff75f38c1b5534e4652b2d0849b"
+    },
+    {
+      "path": "20270101-ws/circle-pre-label/source/src/particles_cuda.cu",
+      "sha256": "c1ed07ac38d2e6bc22ee8c0f1c72251f9ee034b48744fe7cabc22b14ff58d58b"
+    },
+    {
+      "path": "20270101-ws/circle-pre-label/source/src/particles_gpu.cpp",
+      "sha256": "f79f92a6dedec84cc292b2525e50b0c4204d5094fad6caad55438fba165dd30a"
+    },
+    {
+      "path": "20270101-ws/circle-pre-label/source/src/particles_ofx.cpp",
+      "sha256": "1a64b22c441f9d4e33d36db7e659a6e4a5b55710898e34ae5171fe69473444f2"
+    },
+    {
+      "path": "20270101-ws/circle-pre-label/source/src/particles_ptx.h",
+      "sha256": "b06b6f9f5c8e9161c8a84ef50421e77db0d2de7fb0c7234c46b2785535634291"
+    },
+    {
+      "path": "20270101-ws/circle-pre-label/source/src/particles_shared.h",
+      "sha256": "52c1436d05ee0289c399b8040d4239435bb578f4f9cefb358aa0312ba0b1a1df"
+    },
+    {
+      "path": "20270101-ws/circle-pre-label/source/tests/compile_ptx.py",
+      "sha256": "6fd62c74de35e40e00aa8bad034a53771d2834277634eaa4f508f89226f47957"
+    },
+    {
+      "path": "20270101-ws/circle-pre-label/source/tests/test_core.cpp",
+      "sha256": "9cf4a58b5449efb0e3df944f4310d25185995146edb1d482b6eb5eb8bc277656"
+    },
+    {
+      "path": "20270101-ws/circle-pre-label/source/tests/host/mock_cpu_small.cpp",
+      "sha256": "2535fdcd91b0de55b51917513f7995ad57276213feff8bf66e9af0e8a388065a"
+    },
+    {
+      "path": "20270101-ws/circle-pre-label/source/tests/host/noise_core.h",
+      "sha256": "26a76e7a40bb0f076571a5d439644093105c9e89361ead8a6f29c94fbb63131a"
+    },
+    {
+      "path": "20270101-ws/circle-pre-label/source/tests/host/qa_particles.cpp",
+      "sha256": "bf4c1d78612c8ecab4c2781e4ab9ce1cd5dfaee4dd36cf4fcba8fed4716584a5"
+    },
+    {
+      "path": "20270101-ws/circle-pre-label/source/tests/host/stream_repeat.cpp",
+      "sha256": "3f1fab0d560dbe1b166a34dfb7f80e039938c6437f04e19892c8ed2108a4d794"
+    },
+    {
+      "path": "20261231-pre-formal/rename/tests/component-parity/CMakeLists.txt",
+      "sha256": "428b8fd3054d1c9d4bef23187d5235a7cdd9c57ba763165691249982f66dd1c1"
+    },
+    {
+      "path": "20261231-pre-formal/rename/tests/component-parity/mock_cpu_small.cpp",
+      "sha256": "db819160257eaa1a4a1c5f0fc2bcdf944b838bf00c82dff88af51ee440fbcdb7"
+    },
+    {
+      "path": "20261231-pre-formal/rename/tests/component-parity/noise_core.h",
+      "sha256": "26a76e7a40bb0f076571a5d439644093105c9e89361ead8a6f29c94fbb63131a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/tests/component-parity/qa_next.cpp",
+      "sha256": "9a601b2c8158f0360be5a5b1df84e665cf0e7dd38bc10ef764e2709d002a6c50"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/CMakeLists.txt",
+      "sha256": "f0d00231e4dc3afb4c7aab8d58802b42abb9bd82455f790d96ff44bf28232598"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/CMakeLists.txt",
+      "sha256": "e7b8c1f9f8121c3b44dc54572bf3704d615577ccea2e0cf52f91f1bf4c1d5cd0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/CMakeLists.txt",
+      "sha256": "c5e8ef1166925aa33f9a9aa6c9066623dd1c937ceb30b43b700a5d09e2c32eff"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/region/CMakeLists.txt",
+      "sha256": "4ab30b1d92c52852bb0cf6354ad7fb72df7a612dcf9b5100756c3be1d7746742"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/CMakeLists.txt",
+      "sha256": "f0d00231e4dc3afb4c7aab8d58802b42abb9bd82455f790d96ff44bf28232598"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_AlphaFill.fuse",
+      "sha256": "606f055310dcb598e74619ad6273d248e394693be626f9bb17955974e1961864"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_CameraShake.fuse",
+      "sha256": "e0f78dedae4a32f4a44230741e84535b92a9d32aabdb550d035505d796890899"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_ColorSwitch.fuse",
+      "sha256": "a1fd12164ed239437262fc148aad6cbdc1f16326a4cbdd6151a1901a992c7d35"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_EdgeLine.fuse",
+      "sha256": "7d3ff0d7cbde2c98c15a1029f490c1dca4c73bd411ed11b17224e1da954824bd"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_Grain.fuse",
+      "sha256": "dc1942fb8eef80d44499b67173861e069cda537ef4bef09bede26542734ec2c9"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_HeatHaze.fuse",
+      "sha256": "e172733d84ab51b1940294eddcb8764d6b49467505e313d6b95326b8c87f8f06"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_Jitter.fuse",
+      "sha256": "a2b76de90b82911176d8c6d56611c679aabfa30a413eaa23be8178edcb88efea"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_LightWrap.fuse",
+      "sha256": "bee7cbccc3df2ba763d7b37b5b0a6bf1574d8d4ff0c7266105ca0501c78a433f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_LineBoil.fuse",
+      "sha256": "9e07e61fc34ccafd98c0dbbbb9a2fa53628754b08ee98be37f8704089649f477"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_LineExtraction.fuse",
+      "sha256": "20d4050545c37c6f6359f416b1c2cc7d3c27020335f842526a892b4bb4ede9c2"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_MainLineRepaint.fuse",
+      "sha256": "962ce97e06f39f7d3da7b90ac34ed50001d03fd678d29e43810453d6a2b923b0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_Mosaic.fuse",
+      "sha256": "87d6af491d3055835c71cd38d8bb6f28f2f117b4c6297ae4c2d4aee7a91f9197"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_Outline.fuse",
+      "sha256": "c3dfc153adb209beb339444337cbea95a005a7e4f274bf277f02dc3aaf9e5acd"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_Passthrough.fuse",
+      "sha256": "59290b1b41cc689e4483170990e6caa436509fd8e3f1e6334d489ed60298adf0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_Posterization.fuse",
+      "sha256": "3af4d67a3041cc86409d991df0e788eb51fb0ff3ee57f62fc30f4e9bd504d7c6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_PremultiplyColor.fuse",
+      "sha256": "0bc7f7680e216c042af96a4cd719cd79b37fce845c9f9eb625db6cb42fbc9abb"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_RGBShifter.fuse",
+      "sha256": "02f41f4d9c1a2dfcdda6fb2dc6057de2661685994ff7a27f8877dbba6259d0d2"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_RimFill.fuse",
+      "sha256": "8553305986887a9f7e152a77d8b610a840fd0c89e8020cf01a67370f9749a756"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_SelectColor.fuse",
+      "sha256": "1cf4d3948a10d83a7298a276a9837076cfbdced20298abcca5c4dc9fa7e69ce4"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_SelectiveColorBlur.fuse",
+      "sha256": "1d4fe27ec4920479217d38a801bd4d323ed65a584b2de41c57a51b87acfd9d21"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_TargetGrad.fuse",
+      "sha256": "0c725fa51e91d9a5cdb5e14b43c0d426f4ee5cc858f357c66d8d1060305ec591"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_Thin.fuse",
+      "sha256": "b3f96e84896cc2714aef83c8d65d8127d69cb9e9821f1a857544fd8dce4799fb"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_Threshold.fuse",
+      "sha256": "35812e2beddd0f791ca02316b6c39e0d005655bcef022c453a5765f8c2298c85"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/fuse/AC_WhiteKeying.fuse",
+      "sha256": "f9eff093b16073d1cf9f999c5f32f53e7b718562395e7d8eb1e628dc6b394168"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/tests/p0_inner_flare_gate.py",
+      "sha256": "4c35cfe363044f1f7e232ae244044675dbb6241cf7ad2f647d9f29f5f670cc24"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/tests/p0_light_wrap_gate.py",
+      "sha256": "4c8896abcb2ec695276c98b0ce8ac2cc488bb386fba48ac38536176fccfab94a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/tests/p0_rim_fill_gate.py",
+      "sha256": "cdd2c7d145ce59e1d622c95393ff1de2ab5aaf5ebd40bce58d80638a94f7f2ea"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/tests/p1_blur_morph_gate.py",
+      "sha256": "867d04a394194db7c0022e6014715c4eb3056f4138ad1e36528fe61e1bf1a1a7"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/tests/p1_grad_flare_gate.py",
+      "sha256": "ebe5f62df7ba5e8e46cc2b424dfeabebd80ce9dc5c19e000cdcb5cc422024c93"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/tests/p1_line_tools_gate.py",
+      "sha256": "40850568dd9453b186ba71185ed9ea09e08684ad08835f01d4bb2a5777781e8f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/tests/p1_outline_emboss_gate.py",
+      "sha256": "216961f63b44a64a61b31e3f77e39bf1822c75b505b0d3f9c7b461c281eb4676"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/tests/p2_olm_gate.py",
+      "sha256": "891fad78f39f65f5e1e37bec047b830ec1e678d057de4f076d6b26dd083527c2"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/tests/p2_utils_gate.py",
+      "sha256": "0a9e294f8f214c8605bf2659dbc07c0cc68d9f241cc18ad197abbced22da0286"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/tests/p3_finish_motion_gate.py",
+      "sha256": "19e1c30adb5843f7eefe21668a62e71d6a0a762de3b6cf8a9f1b30c29c6da862"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/tests/p3_vfx_filters_gate.py",
+      "sha256": "8a33ac6a03f91fa9c413f48fc5a879b3ab2c0f94bf2e8f3e7422ccb040553999"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/tests/phase0_core_tests.cpp",
+      "sha256": "1963fc626b926846dcebdb20862061dcd7f615ab63cddda8e8ef812afe78afa0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/tests/phase0_gate_check.py",
+      "sha256": "ab861b7e83a05ba88571493c45b5430d42f6ee739cfb1e840d9d329c78cbbaaf"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/tests/harness/ofx_host_runner.cpp",
+      "sha256": "214e990293562e70ee3e8e5e3972f8c0bf168dd579ab3e892b5e28b2a180ad36"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/tests/harness/resolve_smoke.py",
+      "sha256": "184eee067a453f9f294a740ccd72bab19a996153a4e544fcfd801665dbf86b2a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/tests/harness/verify_suite.py",
+      "sha256": "9d4c76c0980b699247686efc0fd3f06a20fb3bc1e1b360ceb982f272b16c67a1"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/blur_morph/cel_blur_ofx.cpp",
+      "sha256": "5f0c5d1e85e968af34bfe95c2d863b9d2771cdc646e798b333ac049d0d7b72a8"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/blur_morph/max_blur_ofx.cpp",
+      "sha256": "8b44ac1050c83ebac4aefebad42d8f8077599b11add4caa562f60e2f78aaaf28"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/common/ofx_cuda_filters.cpp",
+      "sha256": "02018ad3b8db53dcb47021a542c656b02953892e9fcac0bbe2b92a506b49ce14"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/common/ofx_cuda_filters.h",
+      "sha256": "f94a2e2b92fe89c324469200f9c1e317dc47834d237182bb17fea2a4c6ef7ef0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/common/ofx_cuda_runtime.cpp",
+      "sha256": "3229d994d0d5947a18ec8c228103038d8b93b16a73ba2f7b669038205c0cc487"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/common/ofx_cuda_runtime.h",
+      "sha256": "c5d0a043af44f478f6b90d771bb33a41b70637ca43ec9f6cedec161bc27ef5f9"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/common/ofx_dll_init.cpp",
+      "sha256": "f8c8454c3a6ac9ce4b58ef01d59d418b4fe4a84388ad171e8c7827d6a9f5cb43"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/common/ofx_plugin_base.h",
+      "sha256": "312310fce85c4213ed0a03c1a4513313c80b6c2eca5bd159c25b5784661f42a0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/grad_flare/fs_flare_ofx.cpp",
+      "sha256": "63873a3bc0baba29b75a3257fc687cf176b0b743e7a97f52c234df3ff4574e9b"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/grad_flare/target_grad_ofx.cpp",
+      "sha256": "9eddcb1daac97ec6d7bb3e3cad7ebfd81ee42bb02b408d99b49dad3651540374"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/inner_flare/inner_flare_ofx.cpp",
+      "sha256": "03782e323203cdcbab7d4b3b104272a22a40f7b802173c03a5ee1c2b42cd89c0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/inner_flare/inner_flare_rot_ofx.cpp",
+      "sha256": "3887f676ce26d90bbd1880705750b75fb3c176e0fd4e0679e239df15991d4530"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/light_wrap/light_wrap_ofx.cpp",
+      "sha256": "9a7aa3410c00e67a9503a1191516a1f00914268eb9321a76030554b3882cd330"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/line_tools/cell_line_eraser_ofx.cpp",
+      "sha256": "1389688dcd6d815db576a4bff3305c4f16b5b4c8f7528e12dcbae4d09f8db583"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/line_tools/inking_line_blur_ofx.cpp",
+      "sha256": "1a5f4f01c8dcac8bd102125e146d8c3730abd205aeed12ef70105f63919ada54"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/outline_emboss/cell_emboss_ofx.cpp",
+      "sha256": "6aa385ba36a30fd4b88467f0c6f29c9adf7d91174ba53b758c40ef9a5c9a2255"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/outline_emboss/outline_ofx.cpp",
+      "sha256": "b84d21d06997f27a2b53fe0306576748272f4b44582696abe28787c181c8c1d4"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/p2_olm/anime_smoother_ofx.cpp",
+      "sha256": "b5c6bd31b5b97e552f49919a5a02c0557e1d6e577bc6be2c7a4218b5d09464b6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/p2_olm/anti_anti_alias_ofx.cpp",
+      "sha256": "6f449e02ec969c6a07f04719312df157906947aea615e07b256cbc3f14b0aa6d"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/p2_olm/uv_map_ofx.cpp",
+      "sha256": "61fd809a29e70b15d92ad1f7a7570d4647996eff4bc8da56fb3ba377099a181a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/p2_utils/color_tools_ofx.cpp",
+      "sha256": "607945196df2bd67e65fa8a60a36a7f67c46e7a4290e3c582f896cd374d7f205"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/p2_utils/line_alpha_tools_ofx.cpp",
+      "sha256": "601459dae4ae66af090be048fe1cc3cb2000ebec2440a43a3a7b03461d1f8fee"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/p3_finish_motion/action_lines_ofx.cpp",
+      "sha256": "c04bb028d29cad3244544bc3cd14b2bb8ff9deab7fd436e3ce3bbd34a6b4e47a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/p3_finish_motion/anime_motion_ofx.cpp",
+      "sha256": "d633932dff593944715fa200c2b10e672ae14ae6b1abba4991fe288d436c31f0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/p3_finish_motion/finish_fx_ofx.cpp",
+      "sha256": "50901ad07ee41d001899bc688bea58b4e31371f58fcb2f368114d889c5a44377"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/p3_vfx_filters/filters_ofx.cpp",
+      "sha256": "d3f251a8bbe5daeaeb7f5e1dd444a19ce6ce6d34ab9940d95335d0933844f50e"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/p3_vfx_filters/vfx_ofx.cpp",
+      "sha256": "1727db2a942f503baf9022f477329e9321e0ba83cb70f62e3dd1e692d0043ecb"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/rim_fill/rim_fill_ofx.cpp",
+      "sha256": "68127c18abb79ef452f1af10a4675b6e2a24e1c3f7838fb4325c632ee00cbfd4"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/ofx/template_passthrough/passthrough_ofx.cpp",
+      "sha256": "47d04dfa2bb7354a35251a2559874533c4c9601966345a83b237d0a1d18d1e99"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/src/blur_morph.cpp",
+      "sha256": "8fe96ab1502e4b095e6dccf8ba11ea20b630a32a80691e21655a8a0931d7b47c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/src/celrestore_core.cpp",
+      "sha256": "a4961dc03859519a52000641e041c199834fa3f1122ecfafb12335318685021a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/src/filters.cpp",
+      "sha256": "f196067976fabc9c2bd2231dcaa6caa1c0de25a21462f55b92c8c147b3538d65"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/src/grad_flare.cpp",
+      "sha256": "01aaebd98886c8dd5509b65f5647b3f3abc18a62255cdd06f1ebeaa3883f5a8a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/src/inner_flare.cpp",
+      "sha256": "28626c512272a67e2460b83e6e2a88d60f8219d12642a7fbeada60d1a260e209"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/src/light_wrap.cpp",
+      "sha256": "5ad997cdab8374bce073c8173cc9b7719d1fc9d8503a5a9d327aa81dd2c948f9"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/src/line_tools.cpp",
+      "sha256": "58d164051e4468cfd4e6b377abd3dd28717ca32266afc8c01e950ff4c76592b1"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/src/outline_emboss.cpp",
+      "sha256": "a0d60730874d768a325880c8fe05b28e8454268dfd1c163b7bd7618b9354860f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/src/p2_olm.cpp",
+      "sha256": "f9acd8953f559fa0c5cec3ab79c1a022d7d5df25e1b012a4526f086e00410d90"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/src/p2_utils.cpp",
+      "sha256": "dbe4c1523e0e29704560dc25d7ead63442e3eccffecbb350345c718a372fdca3"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/src/p3_finish_motion.cpp",
+      "sha256": "528b2603e6032724f1c190f0c1246ff5f597a01503799b32fe278f6620ef4ffb"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/src/p3_vfx_filters.cpp",
+      "sha256": "5d715c327b2ac261bcb5580ac80c7792fa682cb97131ec4f806bb29052082032"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/src/rim_fill.cpp",
+      "sha256": "a9ff32c91d654d62615fb7c2e39efbd7242b98fd5d246ad5d29158662887d468"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/include/animecomp/blur_morph.h",
+      "sha256": "4c2d5a55035e418d48988fa19efcc06e5309a6d1e27c9f7b097119a129e2dc93"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/include/animecomp/filters.h",
+      "sha256": "33a41217cc40eb545b341059d7cecd9ed7b37236f7f9dbe910dedaaf866d1364"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/include/animecomp/grad_flare.h",
+      "sha256": "7b6f8f21612388010848340ef7b8daba181ecb9e069c1c66c9a88cdc76254ce0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/include/animecomp/image.h",
+      "sha256": "65739d7b9e65e204729ce1fb333f892b4d8d96d856a8437befd41c53bfa78ab6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/include/animecomp/inner_flare.h",
+      "sha256": "f5cc3a87e3ef520d658114eb8072839c063628a617c58e689546e216e4cb29fb"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/include/animecomp/light_wrap.h",
+      "sha256": "772bfc6584ca3b751848bad2761359336c56fbf08a0fc226cae9ca1db80e2b6d"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/include/animecomp/line_tools.h",
+      "sha256": "c2eb15d6f87b0ed158d457becc47434db76fa6ad3580cded8d53d07251bf8b57"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/include/animecomp/outline_emboss.h",
+      "sha256": "d1537d56206ccc307f619dd8c44f95f86b45f27345ab0fdb7ae4cfd18f498cf6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/include/animecomp/p2_olm.h",
+      "sha256": "c8d4b50a672a6112041856f3c39c26f969333de112ea67f7afbe0b7d61510f03"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/include/animecomp/p2_utils.h",
+      "sha256": "4cdcd21c651ed8236353eee2e3b40a5a4f26adfcc80995534883929a2ad0235c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/include/animecomp/p3_finish_motion.h",
+      "sha256": "792e021d6ce7f3ce47716289f9f88db68ed328c52011588a6e114876e4c4f6ae"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/include/animecomp/p3_vfx_filters.h",
+      "sha256": "bc0e23329aaee919a27479664d0605a47f5d88f68f5e670a8edd2b5f22950f15"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/include/animecomp/rim_fill.h",
+      "sha256": "5568b738d1ef9be9846ecf71b9263c4fde416e3b16cb966fb89771b30edd27f6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/include/celrestore/celrestore_core.h",
+      "sha256": "b491db8083ae69087482c610d5dbd663a17a45dfac6ee348c0ffbe0ae3eee864"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/speed/core/include/celrestore/key_safe_boundaries.h",
+      "sha256": "7d48b29365f99c58538121c0bc8bfd264dad8fee913f82e97210bea714e904cd"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/region/src/ac_colorkey_core.cpp",
+      "sha256": "43234e0a7792a2791547a01e5f3545a3e94f6859dd10c775bd5adddc710bc280"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/region/src/ac_colorkey_core.h",
+      "sha256": "2d35aa36fb163161748d0b8dd175abb70520e63de89f5604b76f499f862c0024"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/region/src/ac_colorkey_ofx.cpp",
+      "sha256": "e8e8cec039148ee68910f4610da62be01e90f31b47780bc5ea853e7436680a0b"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/region/src/ac_common.h",
+      "sha256": "11a78d6d66af62c7004a979707b3db0127f31316f94b3aeabf4fa951f5de687f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/region/src/ac_cuda.cpp",
+      "sha256": "ee5627ed229254bbfc5728e2ca517ff0737c310f571f67ae2adf00e7ac4e5c19"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/region/src/ac_cuda.h",
+      "sha256": "311cc8645384bbad72e8b119618e6ef6c0df1501cd5c0a5c28ac3a872799d0b8"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/region/src/ac_cuda_stage.h",
+      "sha256": "6e8462c85bf86f010e64afa39ccc9e5747b9bc9b9720912098f2a2ba5b496de0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/region/src/ac_smoother_core.cpp",
+      "sha256": "ab0a0bdc1091ec3a12b72a7bddcabdda9827a89f39c0f1b61121451135d86de8"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/region/src/ac_smoother_core.h",
+      "sha256": "c654a31531fbf141517feb219ecf2e387959e3fa9e9fbb44b18df9d55e8c4c72"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/region/src/ac_smoother_ofx.cpp",
+      "sha256": "dd54f996f22c714ec428aa7a60ce5788aafa268653093fb3a64d964e571f6edb"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/region/tests/ac_bench.cpp",
+      "sha256": "185d2ba6354ba9469798f4aa0b83bdd25de4b8e2f8972eee0e5e04ad922e1441"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/region/tests/contract_tests.cpp",
+      "sha256": "5ed20e0c2fdc39d6ca9bb4bd232466939ae3648ba94741d69ce0a4d845400297"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/region/tests/ofx_host_test.cpp",
+      "sha256": "2fe3411bb36eff83de6bb502b67d26d5f0e4e5219681f183666436d73eecdd6b"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/region/tests/region_ofx_host_test.cpp",
+      "sha256": "91611f9f3ad722bbba333267eda13d0485f28822c3badb6b79917fecedee6117"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/region/tests/region_stage_matrix.cpp",
+      "sha256": "faf2d49a49acb3ec2a0e928c349f3eb83451585c70a0f6138779c85404bdfb96"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/region/tests/region_tests.cpp",
+      "sha256": "258b1bdf17941a2a79de9dfd6756b8aa600e83b4df051feb5f078c6d4c59e21d"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/region/tests/stage_tests.cpp",
+      "sha256": "9af739b60f18879908cf130eca593b65a49651eb19f1fe0fa3ae17266b49f55c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/mlaa/reference/ACMLAAPreserveTrial.fuse",
+      "sha256": "c9f4859c935134df243fe1a422649ae941c53fb20968300eb03340b61e781f09"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/mlaa/reference/fuse_oracle.cpp",
+      "sha256": "03d8ceafd1d24eeeccbc6a11cb14b00ad3b0e7ca520919a74888847261cceea5"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/mlaa/src/cel_replace.cpp",
+      "sha256": "2a74840fb1321cf0d5baf4b06039682d387bb602a801df0e411cf7e90793e883"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/mlaa/src/cel_replace.h",
+      "sha256": "2d4d88d2b42166e34ad1c6959d500fd149578b8daff71db1b2283ffb56188f72"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/mlaa/src/cel_replace_shared.h",
+      "sha256": "ad618a56ccd944338fa3018de32cca440787f22e156ecb96e016f1d049806389"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/mlaa/src/mlaa_preserve.h",
+      "sha256": "e60d101dd3a7ff2a231ddd248c9ec37cf8a5c0ea8f9d0d983eb4c894d776ca00"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/mlaa/src/mlaa_preserve_cpu.cpp",
+      "sha256": "a5cf22d5b5233f2cb64ad53abe057c8b9ad396a2b7b5566599b203edc95cf2b1"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/mlaa/src/mlaa_preserve_cuda.cu",
+      "sha256": "7592586bdc477d62f362fb7412450253f27d9ec626c094de9b1e3272dfdfc9c6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/mlaa/src/mlaa_preserve_gpu.cpp",
+      "sha256": "70215d828f672fb00605cca6837954f3f29fb7d38fef9ce9b6b370ad895b46b2"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/mlaa/src/mlaa_preserve_ofx.cpp",
+      "sha256": "11905f8ca8e5435f82159a6c539d49a26bb53af5f8cbfee5e2ae65611999010a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/mlaa/src/mlaa_preserve_ptx.h",
+      "sha256": "6f989d3031dad8372f76f61fcb488d76c7cd23d28a61bbc68bcd3812a57f149a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/mlaa/src/mlaa_preserve_shared.h",
+      "sha256": "fd028ffe3351b4e2d37cebc2e02e362d43631cae85b92ec5ab8a879690a41a89"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/mlaa/tests/compile_ptx.py",
+      "sha256": "0baf432251304ac0a6527f53035c819ad26af1d50f3ef02cdce4fafb2d22deec"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/mlaa/tests/generate_shared.py",
+      "sha256": "96e5296af8a5d4560e9d94072a39b270de1bf8550196b1ae2d7c7acad05ea562"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/mlaa/tests/test_kernel.cpp",
+      "sha256": "b708f744094656c2aef6323c5074d39d09ac466fed26725f3166643b4e2e6667"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/mlaa/tests/verify.py",
+      "sha256": "d818ba7930e0d77d3e6f60cb649a27defbfc8d026949151575b568214ba79e02"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/mlaa/tests/host/mock_cpu_small.cpp",
+      "sha256": "2535fdcd91b0de55b51917513f7995ad57276213feff8bf66e9af0e8a388065a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/mlaa/tests/host/noise_core.h",
+      "sha256": "26a76e7a40bb0f076571a5d439644093105c9e89361ead8a6f29c94fbb63131a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/mlaa/tests/host/qa_mlaa.cpp",
+      "sha256": "f2478b9c37277ba92c6733bc51204dfbd97a6c1394eb235c97a6eddc0546b773"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/mlaa/core/animecomp/cel_blur_render_pool.h",
+      "sha256": "0abb3ac6a0756a4547ac950eccf921ed5a8663e931387a33cb6244fdc94770e3"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/src/cel_palette.cpp",
+      "sha256": "77e81b1ce9241a1324639b603b826b72118a43ecce561ea817fa5ddd45dd8986"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/src/cel_palette.h",
+      "sha256": "04bf543d6a5d03e1ff4394e52e7c5a2bea28663f06abb21d1f404d49d542ad55"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/src/cel_palette_sparse_ofx.cpp",
+      "sha256": "2b076c959a97a03194bb01672112ab32c27c511188cc7c31cc56a384f9232575"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/src/cel_replace.cpp",
+      "sha256": "2a74840fb1321cf0d5baf4b06039682d387bb602a801df0e411cf7e90793e883"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/src/cel_replace.h",
+      "sha256": "2d4d88d2b42166e34ad1c6959d500fd149578b8daff71db1b2283ffb56188f72"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/src/cel_replace_shared.h",
+      "sha256": "ad618a56ccd944338fa3018de32cca440787f22e156ecb96e016f1d049806389"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/src/fast_signed_cpu.cpp",
+      "sha256": "c534d4b55953d1f52ee214293e69e42b4371dda5e85f4737cd2111fd94eeb089"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/src/fast_signed_cuda.cu",
+      "sha256": "2301552c71e7eaf293652a2af82f3096952e8f1c7a0777041c4c1c268f490541"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/src/fast_signed_gpu.cpp",
+      "sha256": "92a21d9c288ac63499a12fa4dc20998d0681286f9bda862088d8a69600bfae41"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/src/fast_signed_gpu.h",
+      "sha256": "5886a4480a2e10a4c76e750b3b29cf94c12ccfc8ddf133ef593f40cd268dd09c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/src/fast_signed_ofx.cpp",
+      "sha256": "fbba76e0295b232867887431e92bb755acb52670d4ab0cced4d29a009006b49f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/src/fast_signed_ptx.h",
+      "sha256": "191ec46c5cebe74e4125f24d563bf238e6633c35fd5916d8f09cd41c227f78ef"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/src/fast_signed_region_cpu.cpp",
+      "sha256": "4070fac5313ce9227f656c79edc3897c1caad8fac61120c41916128c58aae1a5"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/src/fast_signed_shared.h",
+      "sha256": "4f91fb08efca642fe3e011f1c52a5f21a5e4367876f6c74f440d3550123ad865"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/tests/compare_picked.py",
+      "sha256": "6399944f8c66502ed99fc845e2e4e10a4e96a08d66ac0e8c11a21c9c367c95d0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/tests/compile_ptx.py",
+      "sha256": "0c03c37ce72f37427aa1febe02cdf21788d925917d742836fc7cea2febe89c6c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/tests/test_wave_kernel.cpp",
+      "sha256": "1a380388a5592edf4088b131f6134c41bb868f981064eea7bdca670fe6bda1a9"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/tests/verify_region.py",
+      "sha256": "612252fe77d4bb0f13d20da32d73967e45826bae0a5f4197883da2038c1b30c9"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/tests/verify_wave.py",
+      "sha256": "3facea3d1d94828f593db5aa1c87b2cda6c1c70c674c396b5038566c543123f1"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/tests/host/mock_cpu_small.cpp",
+      "sha256": "db819160257eaa1a4a1c5f0fc2bcdf944b838bf00c82dff88af51ee440fbcdb7"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/tests/host/noise_core.h",
+      "sha256": "26a76e7a40bb0f076571a5d439644093105c9e89361ead8a6f29c94fbb63131a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/tests/host/qa_fast.cpp",
+      "sha256": "3edab6525075c6b3967c71965436048951ca5401e4f9d0dca447bb18a75ee8a9"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/fast/core/animecomp/cel_blur_render_pool.h",
+      "sha256": "0abb3ac6a0756a4547ac950eccf921ed5a8663e931387a33cb6244fdc94770e3"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/contact-experiment/buffer_gate.cpp",
+      "sha256": "ca6e2346dedd6f56dfb1a5187472ca2eb0b64031dab8c4a36fa992e729389ba6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/contact-experiment/compare.py",
+      "sha256": "f7dbf4395a8ea1adb17b6f89ab0bdc52cae761f30aba0fbcc5bdac055568a4f2"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/contact-experiment/compare_direct.py",
+      "sha256": "8f6ccb570b8a53c1742313850b7860d143192afd29379bb4ee28f5aa58c9735e"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/contact-experiment/cpu_bridge.cpp",
+      "sha256": "9436a7d9e1c4ca5deb63c722246eb05b2c7006fde0397ffa1183bede6605874a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/contact-experiment/direct_perf.cpp",
+      "sha256": "fc154011fbed66bf29dc9cf60f381ed271cbf352b23a944043ddac0ec39a4291"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/contact-experiment/fast_buffer_gate.cpp",
+      "sha256": "3be6804795d6bec59ae4c51f14d90b0e3847cbead13eb46fab65f70c4bfda02d"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/contact-experiment/reference-v11-contact.cpp",
+      "sha256": "4d29fd85b448fcec848e56c346ddfef4739c4228fc0db2fe4b8b691aa8dac4f4"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/contact-experiment/reference-v12-contact.cpp",
+      "sha256": "6eb0ea43827bdfef062c32d8cdb59ffb795f4e302fe4460112a6ba389cdb3eba"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/contact-experiment/smooth_compare.py",
+      "sha256": "d7764590f91dc61b66b91977975185ecc233e74e35e9d0b9d3e68a5dadafd6a7"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/contact-experiment/tile_compare.py",
+      "sha256": "bb2cfcb9e2e96e345103b3ffe6415ea5bd0704e4ebb54c4340dc1564bbd6dc7a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_AlphaFill.fuse",
+      "sha256": "606f055310dcb598e74619ad6273d248e394693be626f9bb17955974e1961864"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_CameraShake.fuse",
+      "sha256": "e0f78dedae4a32f4a44230741e84535b92a9d32aabdb550d035505d796890899"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_ColorSwitch.fuse",
+      "sha256": "a1fd12164ed239437262fc148aad6cbdc1f16326a4cbdd6151a1901a992c7d35"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_EdgeLine.fuse",
+      "sha256": "7d3ff0d7cbde2c98c15a1029f490c1dca4c73bd411ed11b17224e1da954824bd"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_Grain.fuse",
+      "sha256": "dc1942fb8eef80d44499b67173861e069cda537ef4bef09bede26542734ec2c9"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_HeatHaze.fuse",
+      "sha256": "e172733d84ab51b1940294eddcb8764d6b49467505e313d6b95326b8c87f8f06"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_Jitter.fuse",
+      "sha256": "a2b76de90b82911176d8c6d56611c679aabfa30a413eaa23be8178edcb88efea"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_LightWrap.fuse",
+      "sha256": "bee7cbccc3df2ba763d7b37b5b0a6bf1574d8d4ff0c7266105ca0501c78a433f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_LineBoil.fuse",
+      "sha256": "9e07e61fc34ccafd98c0dbbbb9a2fa53628754b08ee98be37f8704089649f477"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_LineExtraction.fuse",
+      "sha256": "20d4050545c37c6f6359f416b1c2cc7d3c27020335f842526a892b4bb4ede9c2"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_MainLineRepaint.fuse",
+      "sha256": "962ce97e06f39f7d3da7b90ac34ed50001d03fd678d29e43810453d6a2b923b0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_Mosaic.fuse",
+      "sha256": "87d6af491d3055835c71cd38d8bb6f28f2f117b4c6297ae4c2d4aee7a91f9197"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_Outline.fuse",
+      "sha256": "c3dfc153adb209beb339444337cbea95a005a7e4f274bf277f02dc3aaf9e5acd"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_Passthrough.fuse",
+      "sha256": "59290b1b41cc689e4483170990e6caa436509fd8e3f1e6334d489ed60298adf0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_Posterization.fuse",
+      "sha256": "3af4d67a3041cc86409d991df0e788eb51fb0ff3ee57f62fc30f4e9bd504d7c6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_PremultiplyColor.fuse",
+      "sha256": "0bc7f7680e216c042af96a4cd719cd79b37fce845c9f9eb625db6cb42fbc9abb"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_RGBShifter.fuse",
+      "sha256": "02f41f4d9c1a2dfcdda6fb2dc6057de2661685994ff7a27f8877dbba6259d0d2"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_RimFill.fuse",
+      "sha256": "8553305986887a9f7e152a77d8b610a840fd0c89e8020cf01a67370f9749a756"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_SelectColor.fuse",
+      "sha256": "1cf4d3948a10d83a7298a276a9837076cfbdced20298abcca5c4dc9fa7e69ce4"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_SelectiveColorBlur.fuse",
+      "sha256": "1d4fe27ec4920479217d38a801bd4d323ed65a584b2de41c57a51b87acfd9d21"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_TargetGrad.fuse",
+      "sha256": "0c725fa51e91d9a5cdb5e14b43c0d426f4ee5cc858f357c66d8d1060305ec591"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_Thin.fuse",
+      "sha256": "b3f96e84896cc2714aef83c8d65d8127d69cb9e9821f1a857544fd8dce4799fb"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_Threshold.fuse",
+      "sha256": "35812e2beddd0f791ca02316b6c39e0d005655bcef022c453a5765f8c2298c85"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/fuse/AC_WhiteKeying.fuse",
+      "sha256": "f9eff093b16073d1cf9f999c5f32f53e7b718562395e7d8eb1e628dc6b394168"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/tests/p0_inner_flare_gate.py",
+      "sha256": "4c35cfe363044f1f7e232ae244044675dbb6241cf7ad2f647d9f29f5f670cc24"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/tests/p0_light_wrap_gate.py",
+      "sha256": "4c8896abcb2ec695276c98b0ce8ac2cc488bb386fba48ac38536176fccfab94a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/tests/p0_rim_fill_gate.py",
+      "sha256": "cdd2c7d145ce59e1d622c95393ff1de2ab5aaf5ebd40bce58d80638a94f7f2ea"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/tests/p1_blur_morph_gate.py",
+      "sha256": "867d04a394194db7c0022e6014715c4eb3056f4138ad1e36528fe61e1bf1a1a7"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/tests/p1_grad_flare_gate.py",
+      "sha256": "ebe5f62df7ba5e8e46cc2b424dfeabebd80ce9dc5c19e000cdcb5cc422024c93"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/tests/p1_line_tools_gate.py",
+      "sha256": "40850568dd9453b186ba71185ed9ea09e08684ad08835f01d4bb2a5777781e8f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/tests/p1_outline_emboss_gate.py",
+      "sha256": "216961f63b44a64a61b31e3f77e39bf1822c75b505b0d3f9c7b461c281eb4676"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/tests/p2_olm_gate.py",
+      "sha256": "891fad78f39f65f5e1e37bec047b830ec1e678d057de4f076d6b26dd083527c2"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/tests/p2_utils_gate.py",
+      "sha256": "0a9e294f8f214c8605bf2659dbc07c0cc68d9f241cc18ad197abbced22da0286"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/tests/p3_finish_motion_gate.py",
+      "sha256": "19e1c30adb5843f7eefe21668a62e71d6a0a762de3b6cf8a9f1b30c29c6da862"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/tests/p3_vfx_filters_gate.py",
+      "sha256": "8a33ac6a03f91fa9c413f48fc5a879b3ab2c0f94bf2e8f3e7422ccb040553999"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/tests/phase0_core_tests.cpp",
+      "sha256": "1963fc626b926846dcebdb20862061dcd7f615ab63cddda8e8ef812afe78afa0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/tests/phase0_gate_check.py",
+      "sha256": "ab861b7e83a05ba88571493c45b5430d42f6ee739cfb1e840d9d329c78cbbaaf"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/tests/harness/ofx_host_runner.cpp",
+      "sha256": "214e990293562e70ee3e8e5e3972f8c0bf168dd579ab3e892b5e28b2a180ad36"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/tests/harness/resolve_smoke.py",
+      "sha256": "184eee067a453f9f294a740ccd72bab19a996153a4e544fcfd801665dbf86b2a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/tests/harness/verify_suite.py",
+      "sha256": "9d4c76c0980b699247686efc0fd3f06a20fb3bc1e1b360ceb982f272b16c67a1"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/blur_morph/cel_blur_contact_buffer.h",
+      "sha256": "f76694e047c60b47c56239836bf687f66fa1a942a51327b129a6fafb91733cad"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/blur_morph/cel_blur_ofx.cpp",
+      "sha256": "8fd822d04b687f4382476d7a4714dc84665fe9b8dc115b2485e8110d3009798a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/blur_morph/max_blur_ofx.cpp",
+      "sha256": "8b44ac1050c83ebac4aefebad42d8f8077599b11add4caa562f60e2f78aaaf28"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/common/ofx_cuda_filters.cpp",
+      "sha256": "02018ad3b8db53dcb47021a542c656b02953892e9fcac0bbe2b92a506b49ce14"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/common/ofx_cuda_filters.h",
+      "sha256": "f94a2e2b92fe89c324469200f9c1e317dc47834d237182bb17fea2a4c6ef7ef0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/common/ofx_cuda_runtime.cpp",
+      "sha256": "3229d994d0d5947a18ec8c228103038d8b93b16a73ba2f7b669038205c0cc487"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/common/ofx_cuda_runtime.h",
+      "sha256": "c5d0a043af44f478f6b90d771bb33a41b70637ca43ec9f6cedec161bc27ef5f9"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/common/ofx_dll_init.cpp",
+      "sha256": "f8c8454c3a6ac9ce4b58ef01d59d418b4fe4a84388ad171e8c7827d6a9f5cb43"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/common/ofx_plugin_base.h",
+      "sha256": "312310fce85c4213ed0a03c1a4513313c80b6c2eca5bd159c25b5784661f42a0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/grad_flare/fs_flare_ofx.cpp",
+      "sha256": "63873a3bc0baba29b75a3257fc687cf176b0b743e7a97f52c234df3ff4574e9b"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/grad_flare/target_grad_ofx.cpp",
+      "sha256": "9eddcb1daac97ec6d7bb3e3cad7ebfd81ee42bb02b408d99b49dad3651540374"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/inner_flare/inner_flare_ofx.cpp",
+      "sha256": "03782e323203cdcbab7d4b3b104272a22a40f7b802173c03a5ee1c2b42cd89c0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/inner_flare/inner_flare_rot_ofx.cpp",
+      "sha256": "3887f676ce26d90bbd1880705750b75fb3c176e0fd4e0679e239df15991d4530"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/light_wrap/light_wrap_ofx.cpp",
+      "sha256": "9a7aa3410c00e67a9503a1191516a1f00914268eb9321a76030554b3882cd330"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/line_tools/cell_line_eraser_ofx.cpp",
+      "sha256": "1389688dcd6d815db576a4bff3305c4f16b5b4c8f7528e12dcbae4d09f8db583"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/line_tools/inking_line_blur_ofx.cpp",
+      "sha256": "1a5f4f01c8dcac8bd102125e146d8c3730abd205aeed12ef70105f63919ada54"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/outline_emboss/cell_emboss_ofx.cpp",
+      "sha256": "6aa385ba36a30fd4b88467f0c6f29c9adf7d91174ba53b758c40ef9a5c9a2255"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/outline_emboss/outline_ofx.cpp",
+      "sha256": "b84d21d06997f27a2b53fe0306576748272f4b44582696abe28787c181c8c1d4"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/p2_olm/anime_smoother_ofx.cpp",
+      "sha256": "b5c6bd31b5b97e552f49919a5a02c0557e1d6e577bc6be2c7a4218b5d09464b6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/p2_olm/anti_anti_alias_ofx.cpp",
+      "sha256": "04ea0e0c56ea587bd3468e0cbe9bebb080bdf000ee990fe8c39eaa897f61e330"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/p2_olm/uv_map_ofx.cpp",
+      "sha256": "61fd809a29e70b15d92ad1f7a7570d4647996eff4bc8da56fb3ba377099a181a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/p2_utils/color_tools_ofx.cpp",
+      "sha256": "607945196df2bd67e65fa8a60a36a7f67c46e7a4290e3c582f896cd374d7f205"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/p2_utils/line_alpha_tools_ofx.cpp",
+      "sha256": "601459dae4ae66af090be048fe1cc3cb2000ebec2440a43a3a7b03461d1f8fee"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/p3_finish_motion/action_lines_ofx.cpp",
+      "sha256": "c04bb028d29cad3244544bc3cd14b2bb8ff9deab7fd436e3ce3bbd34a6b4e47a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/p3_finish_motion/anime_motion_ofx.cpp",
+      "sha256": "d633932dff593944715fa200c2b10e672ae14ae6b1abba4991fe288d436c31f0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/p3_finish_motion/finish_fx_ofx.cpp",
+      "sha256": "50901ad07ee41d001899bc688bea58b4e31371f58fcb2f368114d889c5a44377"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/p3_vfx_filters/filters_ofx.cpp",
+      "sha256": "d3f251a8bbe5daeaeb7f5e1dd444a19ce6ce6d34ab9940d95335d0933844f50e"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/p3_vfx_filters/vfx_ofx.cpp",
+      "sha256": "1727db2a942f503baf9022f477329e9321e0ba83cb70f62e3dd1e692d0043ecb"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/rim_fill/rim_fill_ofx.cpp",
+      "sha256": "68127c18abb79ef452f1af10a4675b6e2a24e1c3f7838fb4325c632ee00cbfd4"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/ofx/template_passthrough/passthrough_ofx.cpp",
+      "sha256": "47d04dfa2bb7354a35251a2559874533c4c9601966345a83b237d0a1d18d1e99"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/src/blur_morph.cpp",
+      "sha256": "1444fcf628c14870190adc144aaca380b15cbaef387cd8b188eff255b3625fe1"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/src/celrestore_core.cpp",
+      "sha256": "27e5dbd26d213a6eca8817cbe45ce4fd170222ce9309d45075b96439db0531d4"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/src/cel_blur_contact.cpp",
+      "sha256": "7eba5c4334db29aa65870939c4ad414fcd7e42ee3a5d08007dda95195736b180"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/src/filters.cpp",
+      "sha256": "f196067976fabc9c2bd2231dcaa6caa1c0de25a21462f55b92c8c147b3538d65"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/src/grad_flare.cpp",
+      "sha256": "01aaebd98886c8dd5509b65f5647b3f3abc18a62255cdd06f1ebeaa3883f5a8a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/src/inner_flare.cpp",
+      "sha256": "28626c512272a67e2460b83e6e2a88d60f8219d12642a7fbeada60d1a260e209"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/src/light_wrap.cpp",
+      "sha256": "5ad997cdab8374bce073c8173cc9b7719d1fc9d8503a5a9d327aa81dd2c948f9"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/src/line_tools.cpp",
+      "sha256": "58d164051e4468cfd4e6b377abd3dd28717ca32266afc8c01e950ff4c76592b1"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/src/outline_emboss.cpp",
+      "sha256": "a0d60730874d768a325880c8fe05b28e8454268dfd1c163b7bd7618b9354860f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/src/p2_olm.cpp",
+      "sha256": "f9acd8953f559fa0c5cec3ab79c1a022d7d5df25e1b012a4526f086e00410d90"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/src/p2_utils.cpp",
+      "sha256": "dbe4c1523e0e29704560dc25d7ead63442e3eccffecbb350345c718a372fdca3"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/src/p3_finish_motion.cpp",
+      "sha256": "528b2603e6032724f1c190f0c1246ff5f597a01503799b32fe278f6620ef4ffb"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/src/p3_vfx_filters.cpp",
+      "sha256": "5d715c327b2ac261bcb5580ac80c7792fa682cb97131ec4f806bb29052082032"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/src/rim_fill.cpp",
+      "sha256": "a9ff32c91d654d62615fb7c2e39efbd7242b98fd5d246ad5d29158662887d468"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/include/animecomp/blur_morph.h",
+      "sha256": "99a35610f94b384b9ebb325c82ce22a8beda096e6117e887e17350b1bc8afa79"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/include/animecomp/filters.h",
+      "sha256": "33a41217cc40eb545b341059d7cecd9ed7b37236f7f9dbe910dedaaf866d1364"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/include/animecomp/grad_flare.h",
+      "sha256": "7b6f8f21612388010848340ef7b8daba181ecb9e069c1c66c9a88cdc76254ce0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/include/animecomp/image.h",
+      "sha256": "65739d7b9e65e204729ce1fb333f892b4d8d96d856a8437befd41c53bfa78ab6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/include/animecomp/inner_flare.h",
+      "sha256": "f5cc3a87e3ef520d658114eb8072839c063628a617c58e689546e216e4cb29fb"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/include/animecomp/light_wrap.h",
+      "sha256": "772bfc6584ca3b751848bad2761359336c56fbf08a0fc226cae9ca1db80e2b6d"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/include/animecomp/line_tools.h",
+      "sha256": "c2eb15d6f87b0ed158d457becc47434db76fa6ad3580cded8d53d07251bf8b57"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/include/animecomp/outline_emboss.h",
+      "sha256": "d1537d56206ccc307f619dd8c44f95f86b45f27345ab0fdb7ae4cfd18f498cf6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/include/animecomp/p2_olm.h",
+      "sha256": "c8d4b50a672a6112041856f3c39c26f969333de112ea67f7afbe0b7d61510f03"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/include/animecomp/p2_utils.h",
+      "sha256": "4cdcd21c651ed8236353eee2e3b40a5a4f26adfcc80995534883929a2ad0235c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/include/animecomp/p3_finish_motion.h",
+      "sha256": "792e021d6ce7f3ce47716289f9f88db68ed328c52011588a6e114876e4c4f6ae"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/include/animecomp/p3_vfx_filters.h",
+      "sha256": "bc0e23329aaee919a27479664d0605a47f5d88f68f5e670a8edd2b5f22950f15"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/include/animecomp/rim_fill.h",
+      "sha256": "5568b738d1ef9be9846ecf71b9263c4fde416e3b16cb966fb89771b30edd27f6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/contact/core/include/celrestore/celrestore_core.h",
+      "sha256": "12980de868e24e594fb7b50978237e8bcb7184c421f7698438eaa557a94678ef"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/palette/docs/per-component-only.cpp",
+      "sha256": "52871e40dda82e00c2c07b6b3c9aca340fb6127adbe746df39b61223931ec5d0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/palette/src/cel_palette.cpp",
+      "sha256": "12966ca6899a764b9e18dcd37cbd43fbd36fa8539dfc842ad875fc71c1225186"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/palette/src/cel_palette.h",
+      "sha256": "2a1ab10a65a688c418dbaf143e4eb552afaea92411c8fc8b4875125dd88a59e8"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/palette/src/cel_palette_sparse_ofx.cpp",
+      "sha256": "2809987b4a0cbcf80f68634a2d1254d9b151a585d2defddc0d98d38c9805d82a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/palette/src/cel_replace.cpp",
+      "sha256": "2a74840fb1321cf0d5baf4b06039682d387bb602a801df0e411cf7e90793e883"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/palette/src/cel_replace.h",
+      "sha256": "2d4d88d2b42166e34ad1c6959d500fd149578b8daff71db1b2283ffb56188f72"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/palette/src/cel_replace_shared.h",
+      "sha256": "ad618a56ccd944338fa3018de32cca440787f22e156ecb96e016f1d049806389"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/palette/tests/bench_fhd_proxy.py",
+      "sha256": "090d563a10a44a165f365c39019d60d77cc257b7d15b5d227bebd32d3f595b3b"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/palette/tests/compare_sparse.py",
+      "sha256": "6aaccd9e171ed5872ddd07f7827d64a953900041991f62855ad992f7462944c8"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/palette/tests/verify_palette.py",
+      "sha256": "9ab776f2cd20de71b1a821e3d028e5e0683a2714dc12996d05da09556fe9db14"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/core/animecomp/cel_blur_render_pool.h",
+      "sha256": "0abb3ac6a0756a4547ac950eccf921ed5a8663e931387a33cb6244fdc94770e3"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/component/src/cel_component_delta.cpp",
+      "sha256": "0707d68e1635c201f572bb43b0887771ff0093b749b63e779ec74e2d10d72f0b"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/component/src/cel_component_delta.h",
+      "sha256": "6d64f5030b25ca329e09f06e6ce851e2fa6b731c0c671d976e7a9fd5dc536453"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/component/src/cel_component_delta_cuda.cu",
+      "sha256": "070427f74994f497d01a0983809ae85cf64da8cfa51c77467f5e3e5791d75c7f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/component/src/cel_component_delta_gpu.cpp",
+      "sha256": "d640b4f1b8a415df6aee207f93655a684ba77e33a54bdfb5700becd7146e460e"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/component/src/cel_component_delta_ofx.cpp",
+      "sha256": "c4133bbae6c4a1cb6c597b7ab8e2b8216104f15444735fe900c78aa84ea0a986"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/component/src/cel_component_delta_ptx.h",
+      "sha256": "6370bb08d44d61de6b76a5e41f91f7ca839b7decae1333e616afd61439cc5f8b"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/component/src/cel_component_delta_shared.h",
+      "sha256": "39a96870f2b1d391db832674d133f8529c5dfa510664f896eb652b124cb97bf7"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/component/src/cel_replace.h",
+      "sha256": "2d4d88d2b42166e34ad1c6959d500fd149578b8daff71db1b2283ffb56188f72"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/component/src/cel_replace_shared.h",
+      "sha256": "ad618a56ccd944338fa3018de32cca440787f22e156ecb96e016f1d049806389"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/component/tests/compile_ptx.py",
+      "sha256": "ea6ef882996b6e2116675abbe54e69e2457c008615deb225494c4a1c943305f6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/component/tests/real_delta_compare.py",
+      "sha256": "34f4747ace33a7a78f4c713dead6e3e3a3a30e261156cb125a8ea8f575883687"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/component/component/tests/test_component_delta.cpp",
+      "sha256": "66020165e49da6fb6ce1ba830052ca9ced1e49bd2d0b7a95aef04be88063b82f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_AlphaFill.fuse",
+      "sha256": "606f055310dcb598e74619ad6273d248e394693be626f9bb17955974e1961864"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_CameraShake.fuse",
+      "sha256": "e0f78dedae4a32f4a44230741e84535b92a9d32aabdb550d035505d796890899"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_ColorSwitch.fuse",
+      "sha256": "a1fd12164ed239437262fc148aad6cbdc1f16326a4cbdd6151a1901a992c7d35"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_EdgeLine.fuse",
+      "sha256": "7d3ff0d7cbde2c98c15a1029f490c1dca4c73bd411ed11b17224e1da954824bd"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_Grain.fuse",
+      "sha256": "dc1942fb8eef80d44499b67173861e069cda537ef4bef09bede26542734ec2c9"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_HeatHaze.fuse",
+      "sha256": "e172733d84ab51b1940294eddcb8764d6b49467505e313d6b95326b8c87f8f06"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_Jitter.fuse",
+      "sha256": "a2b76de90b82911176d8c6d56611c679aabfa30a413eaa23be8178edcb88efea"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_LightWrap.fuse",
+      "sha256": "bee7cbccc3df2ba763d7b37b5b0a6bf1574d8d4ff0c7266105ca0501c78a433f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_LineBoil.fuse",
+      "sha256": "9e07e61fc34ccafd98c0dbbbb9a2fa53628754b08ee98be37f8704089649f477"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_LineExtraction.fuse",
+      "sha256": "20d4050545c37c6f6359f416b1c2cc7d3c27020335f842526a892b4bb4ede9c2"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_MainLineRepaint.fuse",
+      "sha256": "962ce97e06f39f7d3da7b90ac34ed50001d03fd678d29e43810453d6a2b923b0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_Mosaic.fuse",
+      "sha256": "87d6af491d3055835c71cd38d8bb6f28f2f117b4c6297ae4c2d4aee7a91f9197"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_Outline.fuse",
+      "sha256": "c3dfc153adb209beb339444337cbea95a005a7e4f274bf277f02dc3aaf9e5acd"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_Passthrough.fuse",
+      "sha256": "59290b1b41cc689e4483170990e6caa436509fd8e3f1e6334d489ed60298adf0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_Posterization.fuse",
+      "sha256": "3af4d67a3041cc86409d991df0e788eb51fb0ff3ee57f62fc30f4e9bd504d7c6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_PremultiplyColor.fuse",
+      "sha256": "0bc7f7680e216c042af96a4cd719cd79b37fce845c9f9eb625db6cb42fbc9abb"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_RGBShifter.fuse",
+      "sha256": "02f41f4d9c1a2dfcdda6fb2dc6057de2661685994ff7a27f8877dbba6259d0d2"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_RimFill.fuse",
+      "sha256": "8553305986887a9f7e152a77d8b610a840fd0c89e8020cf01a67370f9749a756"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_SelectColor.fuse",
+      "sha256": "1cf4d3948a10d83a7298a276a9837076cfbdced20298abcca5c4dc9fa7e69ce4"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_SelectiveColorBlur.fuse",
+      "sha256": "1d4fe27ec4920479217d38a801bd4d323ed65a584b2de41c57a51b87acfd9d21"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_TargetGrad.fuse",
+      "sha256": "0c725fa51e91d9a5cdb5e14b43c0d426f4ee5cc858f357c66d8d1060305ec591"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_Thin.fuse",
+      "sha256": "b3f96e84896cc2714aef83c8d65d8127d69cb9e9821f1a857544fd8dce4799fb"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_Threshold.fuse",
+      "sha256": "35812e2beddd0f791ca02316b6c39e0d005655bcef022c453a5765f8c2298c85"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/fuse/AC_WhiteKeying.fuse",
+      "sha256": "f9eff093b16073d1cf9f999c5f32f53e7b718562395e7d8eb1e628dc6b394168"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/tests/p0_inner_flare_gate.py",
+      "sha256": "4c35cfe363044f1f7e232ae244044675dbb6241cf7ad2f647d9f29f5f670cc24"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/tests/p0_light_wrap_gate.py",
+      "sha256": "4c8896abcb2ec695276c98b0ce8ac2cc488bb386fba48ac38536176fccfab94a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/tests/p0_rim_fill_gate.py",
+      "sha256": "cdd2c7d145ce59e1d622c95393ff1de2ab5aaf5ebd40bce58d80638a94f7f2ea"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/tests/p1_blur_morph_gate.py",
+      "sha256": "867d04a394194db7c0022e6014715c4eb3056f4138ad1e36528fe61e1bf1a1a7"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/tests/p1_grad_flare_gate.py",
+      "sha256": "ebe5f62df7ba5e8e46cc2b424dfeabebd80ce9dc5c19e000cdcb5cc422024c93"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/tests/p1_line_tools_gate.py",
+      "sha256": "40850568dd9453b186ba71185ed9ea09e08684ad08835f01d4bb2a5777781e8f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/tests/p1_outline_emboss_gate.py",
+      "sha256": "216961f63b44a64a61b31e3f77e39bf1822c75b505b0d3f9c7b461c281eb4676"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/tests/p2_olm_gate.py",
+      "sha256": "891fad78f39f65f5e1e37bec047b830ec1e678d057de4f076d6b26dd083527c2"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/tests/p2_utils_gate.py",
+      "sha256": "0a9e294f8f214c8605bf2659dbc07c0cc68d9f241cc18ad197abbced22da0286"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/tests/p3_finish_motion_gate.py",
+      "sha256": "19e1c30adb5843f7eefe21668a62e71d6a0a762de3b6cf8a9f1b30c29c6da862"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/tests/p3_vfx_filters_gate.py",
+      "sha256": "8a33ac6a03f91fa9c413f48fc5a879b3ab2c0f94bf2e8f3e7422ccb040553999"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/tests/phase0_core_tests.cpp",
+      "sha256": "1963fc626b926846dcebdb20862061dcd7f615ab63cddda8e8ef812afe78afa0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/tests/phase0_gate_check.py",
+      "sha256": "ab861b7e83a05ba88571493c45b5430d42f6ee739cfb1e840d9d329c78cbbaaf"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/tests/harness/ofx_host_runner.cpp",
+      "sha256": "214e990293562e70ee3e8e5e3972f8c0bf168dd579ab3e892b5e28b2a180ad36"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/tests/harness/resolve_smoke.py",
+      "sha256": "184eee067a453f9f294a740ccd72bab19a996153a4e544fcfd801665dbf86b2a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/tests/harness/verify_suite.py",
+      "sha256": "9d4c76c0980b699247686efc0fd3f06a20fb3bc1e1b360ceb982f272b16c67a1"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/blur_morph/cel_blur_ofx.cpp",
+      "sha256": "5f0c5d1e85e968af34bfe95c2d863b9d2771cdc646e798b333ac049d0d7b72a8"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/blur_morph/max_blur_ofx.cpp",
+      "sha256": "8b44ac1050c83ebac4aefebad42d8f8077599b11add4caa562f60e2f78aaaf28"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/common/ofx_cuda_filters.cpp",
+      "sha256": "02018ad3b8db53dcb47021a542c656b02953892e9fcac0bbe2b92a506b49ce14"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/common/ofx_cuda_filters.h",
+      "sha256": "f94a2e2b92fe89c324469200f9c1e317dc47834d237182bb17fea2a4c6ef7ef0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/common/ofx_cuda_runtime.cpp",
+      "sha256": "3229d994d0d5947a18ec8c228103038d8b93b16a73ba2f7b669038205c0cc487"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/common/ofx_cuda_runtime.h",
+      "sha256": "c5d0a043af44f478f6b90d771bb33a41b70637ca43ec9f6cedec161bc27ef5f9"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/common/ofx_dll_init.cpp",
+      "sha256": "f8c8454c3a6ac9ce4b58ef01d59d418b4fe4a84388ad171e8c7827d6a9f5cb43"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/common/ofx_plugin_base.h",
+      "sha256": "312310fce85c4213ed0a03c1a4513313c80b6c2eca5bd159c25b5784661f42a0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/grad_flare/fs_flare_ofx.cpp",
+      "sha256": "63873a3bc0baba29b75a3257fc687cf176b0b743e7a97f52c234df3ff4574e9b"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/grad_flare/target_grad_ofx.cpp",
+      "sha256": "9eddcb1daac97ec6d7bb3e3cad7ebfd81ee42bb02b408d99b49dad3651540374"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/inner_flare/inner_flare_ofx.cpp",
+      "sha256": "03782e323203cdcbab7d4b3b104272a22a40f7b802173c03a5ee1c2b42cd89c0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/inner_flare/inner_flare_rot_ofx.cpp",
+      "sha256": "3887f676ce26d90bbd1880705750b75fb3c176e0fd4e0679e239df15991d4530"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/light_wrap/light_wrap_ofx.cpp",
+      "sha256": "9a7aa3410c00e67a9503a1191516a1f00914268eb9321a76030554b3882cd330"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/line_tools/cell_line_eraser_ofx.cpp",
+      "sha256": "1389688dcd6d815db576a4bff3305c4f16b5b4c8f7528e12dcbae4d09f8db583"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/line_tools/inking_line_blur_ofx.cpp",
+      "sha256": "1a5f4f01c8dcac8bd102125e146d8c3730abd205aeed12ef70105f63919ada54"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/outline_emboss/cell_emboss_ofx.cpp",
+      "sha256": "6aa385ba36a30fd4b88467f0c6f29c9adf7d91174ba53b758c40ef9a5c9a2255"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/outline_emboss/outline_ofx.cpp",
+      "sha256": "b84d21d06997f27a2b53fe0306576748272f4b44582696abe28787c181c8c1d4"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/p2_olm/anime_smoother_ofx.cpp",
+      "sha256": "b5c6bd31b5b97e552f49919a5a02c0557e1d6e577bc6be2c7a4218b5d09464b6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/p2_olm/anti_anti_alias_ofx.cpp",
+      "sha256": "60eb4115e0b536be4b06e0fc570fc544042ec08225332db0a33c74f86e9d02fa"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/p2_olm/uv_map_ofx.cpp",
+      "sha256": "61fd809a29e70b15d92ad1f7a7570d4647996eff4bc8da56fb3ba377099a181a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/p2_utils/color_tools_ofx.cpp",
+      "sha256": "607945196df2bd67e65fa8a60a36a7f67c46e7a4290e3c582f896cd374d7f205"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/p2_utils/line_alpha_tools_ofx.cpp",
+      "sha256": "601459dae4ae66af090be048fe1cc3cb2000ebec2440a43a3a7b03461d1f8fee"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/p3_finish_motion/action_lines_ofx.cpp",
+      "sha256": "c04bb028d29cad3244544bc3cd14b2bb8ff9deab7fd436e3ce3bbd34a6b4e47a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/p3_finish_motion/anime_motion_ofx.cpp",
+      "sha256": "d633932dff593944715fa200c2b10e672ae14ae6b1abba4991fe288d436c31f0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/p3_finish_motion/finish_fx_ofx.cpp",
+      "sha256": "50901ad07ee41d001899bc688bea58b4e31371f58fcb2f368114d889c5a44377"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/p3_vfx_filters/filters_ofx.cpp",
+      "sha256": "d3f251a8bbe5daeaeb7f5e1dd444a19ce6ce6d34ab9940d95335d0933844f50e"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/p3_vfx_filters/vfx_ofx.cpp",
+      "sha256": "1727db2a942f503baf9022f477329e9321e0ba83cb70f62e3dd1e692d0043ecb"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/rim_fill/rim_fill_ofx.cpp",
+      "sha256": "68127c18abb79ef452f1af10a4675b6e2a24e1c3f7838fb4325c632ee00cbfd4"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/ofx/template_passthrough/passthrough_ofx.cpp",
+      "sha256": "47d04dfa2bb7354a35251a2559874533c4c9601966345a83b237d0a1d18d1e99"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/src/blur_morph.cpp",
+      "sha256": "8fe96ab1502e4b095e6dccf8ba11ea20b630a32a80691e21655a8a0931d7b47c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/src/celrestore_core.cpp",
+      "sha256": "c1495161b277c51f12beaf6d24f5c964b35502eb7df8acbc031f787171496b95"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/src/filters.cpp",
+      "sha256": "f196067976fabc9c2bd2231dcaa6caa1c0de25a21462f55b92c8c147b3538d65"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/src/grad_flare.cpp",
+      "sha256": "01aaebd98886c8dd5509b65f5647b3f3abc18a62255cdd06f1ebeaa3883f5a8a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/src/inner_flare.cpp",
+      "sha256": "28626c512272a67e2460b83e6e2a88d60f8219d12642a7fbeada60d1a260e209"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/src/light_wrap.cpp",
+      "sha256": "5ad997cdab8374bce073c8173cc9b7719d1fc9d8503a5a9d327aa81dd2c948f9"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/src/line_tools.cpp",
+      "sha256": "58d164051e4468cfd4e6b377abd3dd28717ca32266afc8c01e950ff4c76592b1"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/src/outline_emboss.cpp",
+      "sha256": "a0d60730874d768a325880c8fe05b28e8454268dfd1c163b7bd7618b9354860f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/src/p2_olm.cpp",
+      "sha256": "f9acd8953f559fa0c5cec3ab79c1a022d7d5df25e1b012a4526f086e00410d90"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/src/p2_utils.cpp",
+      "sha256": "dbe4c1523e0e29704560dc25d7ead63442e3eccffecbb350345c718a372fdca3"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/src/p3_finish_motion.cpp",
+      "sha256": "528b2603e6032724f1c190f0c1246ff5f597a01503799b32fe278f6620ef4ffb"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/src/p3_vfx_filters.cpp",
+      "sha256": "5d715c327b2ac261bcb5580ac80c7792fa682cb97131ec4f806bb29052082032"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/src/rim_fill.cpp",
+      "sha256": "a9ff32c91d654d62615fb7c2e39efbd7242b98fd5d246ad5d29158662887d468"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/include/animecomp/blur_morph.h",
+      "sha256": "4c2d5a55035e418d48988fa19efcc06e5309a6d1e27c9f7b097119a129e2dc93"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/include/animecomp/filters.h",
+      "sha256": "33a41217cc40eb545b341059d7cecd9ed7b37236f7f9dbe910dedaaf866d1364"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/include/animecomp/grad_flare.h",
+      "sha256": "7b6f8f21612388010848340ef7b8daba181ecb9e069c1c66c9a88cdc76254ce0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/include/animecomp/image.h",
+      "sha256": "65739d7b9e65e204729ce1fb333f892b4d8d96d856a8437befd41c53bfa78ab6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/include/animecomp/inner_flare.h",
+      "sha256": "f5cc3a87e3ef520d658114eb8072839c063628a617c58e689546e216e4cb29fb"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/include/animecomp/light_wrap.h",
+      "sha256": "772bfc6584ca3b751848bad2761359336c56fbf08a0fc226cae9ca1db80e2b6d"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/include/animecomp/line_tools.h",
+      "sha256": "c2eb15d6f87b0ed158d457becc47434db76fa6ad3580cded8d53d07251bf8b57"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/include/animecomp/outline_emboss.h",
+      "sha256": "d1537d56206ccc307f619dd8c44f95f86b45f27345ab0fdb7ae4cfd18f498cf6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/include/animecomp/p2_olm.h",
+      "sha256": "c8d4b50a672a6112041856f3c39c26f969333de112ea67f7afbe0b7d61510f03"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/include/animecomp/p2_utils.h",
+      "sha256": "4cdcd21c651ed8236353eee2e3b40a5a4f26adfcc80995534883929a2ad0235c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/include/animecomp/p3_finish_motion.h",
+      "sha256": "792e021d6ce7f3ce47716289f9f88db68ed328c52011588a6e114876e4c4f6ae"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/include/animecomp/p3_vfx_filters.h",
+      "sha256": "bc0e23329aaee919a27479664d0605a47f5d88f68f5e670a8edd2b5f22950f15"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/include/animecomp/rim_fill.h",
+      "sha256": "5568b738d1ef9be9846ecf71b9263c4fde416e3b16cb966fb89771b30edd27f6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/include/celrestore/celrestore_core.h",
+      "sha256": "5a47e5e2c0b4889976a45c81f3ef2dbdac9b9abf06187135c018b2bb02bb00bc"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/trials/aaa-key-safe/core/include/celrestore/key_safe_boundaries.h",
+      "sha256": "b1368f5c464dd982a35cba29192855448bf09d1c62381973a48376d850931834"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/src/embedded_sparkle.h",
+      "sha256": "df959fb11c291dd4a18779c7cb2ead59b96d96e40435c397fe73bc310c5eae43"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/src/noise_core.h",
+      "sha256": "26a76e7a40bb0f076571a5d439644093105c9e89361ead8a6f29c94fbb63131a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/src/sparkle_abi.h",
+      "sha256": "37705b9ae1613176e6bb96b93f3fc081c50d04033290268f6012f5852dd2ff40"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/src/sparkle_core.h",
+      "sha256": "30a273821fdc5fe0d89c83371a328cc1cb7c51bd4a2ea125e8e153086e9fa542"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/src/sparkle_cuda.cu",
+      "sha256": "56e7865252e04e127622bcb936d80d4296d4885145ff6c4428b3f4ec495fa22a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/src/sparkle_gpu.cpp",
+      "sha256": "376ccef6cff2a53a31b2713458162220232af9d5be2521406f6e7cf196d4d57d"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/src/sparkle_gpu.h",
+      "sha256": "915fd731005cedd5f27fdc1da211cfcdc3cb50874702a82c7dd6d44ba473a6af"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/src/sparkle_ofx.cpp",
+      "sha256": "4ba1c13d400b17ff9c3436f5b53f9dd28d7e99eb10b90c7cb5e899578fffcebc"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/src/sparkle_ofx.original.cpp",
+      "sha256": "55562a5be3d04efa31c22cadc91a7a3ca0abf7040aadde55292e7c2dcf128689"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/src/sparkle_shared.h",
+      "sha256": "527f967dfa4e061235234ba22cfcecce5a3af261202ff437ad0b035b05078a9b"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/tests/host_scaffold.cpp",
+      "sha256": "4fbdd6d6fc9ad9d600905a5bd438c7f41d96bbe72be68d5a7f28056153493adf"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/tests/parity_scaffold.cpp",
+      "sha256": "f4ac7f430a94de340dfd4b412bf1882619c8fabee0af5e76cd1fcec30dbd447c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/tests/parity_test.cpp",
+      "sha256": "72d2dcc9cda6d56a4b8e764fc938ca9bb0cf642c8147cbffded841f07df7215f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/tests/sparkle_qa.cpp",
+      "sha256": "bce7af00ce96c0ac63efacbe02cfa9622fd6d900b3e7413f315e7878d5e72fe9"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/tools/compile_cuda.py",
+      "sha256": "da98dd3f37c72c1a2c910483dabd0a531efe216b68b7ae79bf0ab258fd974ab2"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/tools/host_analyze.py",
+      "sha256": "0df9d311db72f6d275bd0ff938f7eb68acd7fb6f4fd54dbac61948e357f8e08e"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/tools/host_create.py",
+      "sha256": "924c5ea76713ff7420d25c12b5ff2d207ea2d0ebafc774234a47b19231fce06b"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/tools/host_motion.py",
+      "sha256": "2613c2094d4c6d85a0fe2fde80a47f464eb3e116c067672dd8141dd6a3a9dac2"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/tools/host_motion_preview.py",
+      "sha256": "8896d98fa4d209c10434b799b2ded148b5f3aabe8f4962c2bce5fcdd408e28de"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/tools/host_render.py",
+      "sha256": "7aa6b97de9974b309cdd261130ec982249b85db9b38f1bc8c98b09cad37f4de7"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/tools/make_preview.py",
+      "sha256": "a72c65f24de06c15ea1d7f25bdf32e3854c7eca597a8a0ac457db6a748462a93"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACSparkle/tools/package.py",
+      "sha256": "1f1b57c41679fe2339988daf6f816e13ea3a67526310e3d84c93b114115f8677"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/src/edge_tile_cuda.cu",
+      "sha256": "1d48cc2dcde0925a986a02819cec52577754bed4372e792ef67f1f1a3b45eb8f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/src/edge_tile_host.h",
+      "sha256": "4f25beb90dfde99dd2132faf19b4a4d7081a6fd00576a607d3dd58b54440457f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/src/edge_tile_ofx.cpp",
+      "sha256": "fc54b7cd05b3a9822587123b8bf669a9ba8f2a25b0bc782be782dbfc6416b22f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/src/edge_tile_ofx.original.cpp",
+      "sha256": "fabeea22ebe1f43324ee8c4c37f91bca6a4abe1fafc2be7e572161e57a5f9f7d"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/src/edge_tile_shared.h",
+      "sha256": "e6870418ea951e8afc2b383e6a2b41a1a41fa54bcd8e462bbaa6ade67d354d78"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/src/embedded_ptx.h",
+      "sha256": "f8eca1754ebc3179e87f7a7f96a74add47e08ce27dbbcc14a102650af9742839"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/src/gpu_abi.h",
+      "sha256": "7776d8c5bdaf079beb172ecb2db6f50a49455fde091028cb91ac14a9d172536a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/src/gpu_bridge.h",
+      "sha256": "528a24028fef491a91d63745b8920fa565010ef9d4c12576e2d1ee4f41b89dd7"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/src/gpu_driver.cpp",
+      "sha256": "b3216c28126d5656adb684ec99ceba64766ab16579bd7be3d6f40ec7c33d107f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/src/gpu_driver.h",
+      "sha256": "8de0db425af160612de96081ff92a9b56aafdf26382681c55a8e8dfb04d6ea44"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/src/noise_core.h",
+      "sha256": "26a76e7a40bb0f076571a5d439644093105c9e89361ead8a6f29c94fbb63131a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/src/rough_plan.h",
+      "sha256": "89b97adec31eaf0963a0336e3cf2debaf0950b95a3eb28b06305771d2a89ca38"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/tests/bridge_contract.cpp",
+      "sha256": "1d23912ae789e3d9228d7917f5c27b39231ecc1751d53c1bbb704c563227ae76"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/tests/cache_exact.cpp",
+      "sha256": "37d36b8fb653e49d4f5d569ea2e8366b0320ee57b5e102dbd336cd79eb2a4c04"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/tests/fake_driver.h",
+      "sha256": "bb0119490bb8a21245e62f5a72ae742550558e4248754451c58bbb8c94196e25"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/tests/fake_driver_entry.cpp",
+      "sha256": "27b9e5ff5ae7d6e590293a5636a3ef551842c7e0cd11bd998710363c933f3528"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/tests/kernel_emulation.cpp",
+      "sha256": "a2c7cb000b5037874598e0567de023c6dfe83b98259bfa4e3bcc14166d8ccb02"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/tests/live_compare_adapter.cpp",
+      "sha256": "f6d7cffbd26f4b51c8747e5dc3f012521af37e181c40aa86b1f65643a81e6c56"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/tests/live_cuda_mock.cpp",
+      "sha256": "ade6852932dda3395e6265da607e8e0c932babe08d3de0751a222e0683188f4b"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/tests/live_small_single.cpp",
+      "sha256": "4abd13573ef56acd9e6ff8393fb2ab767230b64e7e51062e8847192f87dded90"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/tests/mock.cpp",
+      "sha256": "69d4c84ff1579f343010d9da6e42c681dffbea60420f635928d7ad836ceb1bf2"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/tests/mock_single.cpp",
+      "sha256": "64614aac559fff46e9f7a2895e303b014a47a15c7061945ddc600292b1afa54a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACRoughenEdgesSpeedTrial/tests/parity_test.cpp",
+      "sha256": "5ac7d0d71d146860e32d74801de9ff1d25ad5fcc6a4cb0754bdb1438c18c69c9"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACNoiseWarpCudaTrial/src/embedded_ptx.h",
+      "sha256": "eacc69ecf485027720e21aade5eaa56fca13f09dc84117f20ec9a89ddd8bc660"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACNoiseWarpCudaTrial/src/gpu_abi.h",
+      "sha256": "5b3faa91529ef2069c501bfb210ffc82061195f99a659bb9a44745dea365a87d"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACNoiseWarpCudaTrial/src/gpu_bridge.h",
+      "sha256": "c6c71b13032ccfada3600cbee1e20ffba63a70292381a65e24b9da1dd4bc64b8"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACNoiseWarpCudaTrial/src/gpu_driver.cpp",
+      "sha256": "4c860489bdb0336d892e0b0e199ef5edb58d9391dce7ea2d2f578eab2a015127"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACNoiseWarpCudaTrial/src/gpu_driver.h",
+      "sha256": "8de0db425af160612de96081ff92a9b56aafdf26382681c55a8e8dfb04d6ea44"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACNoiseWarpCudaTrial/src/noise_core.h",
+      "sha256": "26a76e7a40bb0f076571a5d439644093105c9e89361ead8a6f29c94fbb63131a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACNoiseWarpCudaTrial/src/noise_cuda_candidate.cu",
+      "sha256": "b6fdad7152330b408d5099d6d3768d2c5d5136a1fb1f568e1de041d1e2734530"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACNoiseWarpCudaTrial/src/noise_ofx.cpp",
+      "sha256": "648bac64a877d59fd93847efb977f1cfc022262db27b0846cd869d3597e96184"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACNoiseWarpCudaTrial/src/noise_ofx.original.cpp",
+      "sha256": "2209cbb64df253d1e01fa5d6fa71b9a613c3f41450cb4a3e017894e2db7b3fae"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACNoiseWarpCudaTrial/tests/bridge_contract.cpp",
+      "sha256": "5fb3b3f37e352eb23f2b6864743d47406e3fabd998aa4fdb86cac4ab22d0d7e3"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACNoiseWarpCudaTrial/tests/fake_driver.h",
+      "sha256": "a5503e118e47122a29d299d96afa2d56375c96e7abd2eba807534c7fa9710719"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACNoiseWarpCudaTrial/tests/fake_driver_entry.cpp",
+      "sha256": "170c1de1a58f70d04ab56dde17d3070e362494176e2fef8a05fe8a1d9818a73f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACNoiseWarpCudaTrial/tests/kernel_emulation.cpp",
+      "sha256": "3ec37729dd8ebb62332c345e00112b8d18f0811d3cf714224b6eb29ae273fedf"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACNoiseWarpCudaTrial/tests/live_cuda_mock.cpp",
+      "sha256": "be725eb76e35bc86bb664d95a7c201b30dcbdce710042f42f79c51f670860203"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACNoiseWarpCudaTrial/tests/mock.cpp",
+      "sha256": "4c78a1eb9e4b0087dfc5b68bda726870a4ae9e8c75934cce033cc239de38ca52"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACNoiseWarpCudaTrial/tests/parity_test.cpp",
+      "sha256": "713d15817d8f6da9d20f468e21b8f00fbae4fbeaa908a7cca47d082bd7e164d4"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACNoiseWarpCudaTrial/tools/compile_cuda.py",
+      "sha256": "2a1d181c90569db7b5e6ad5e7fee647d6f787e1db1804462ba09a28eab16d603"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACNoiseWarpCudaTrial/tools/embed_ptx.py",
+      "sha256": "35443f0159741a50b0db00b11355613836b06191ae3d885567e032451792ae53"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACNoiseWarpCudaTrial/tools/materialize_source.py",
+      "sha256": "fb959809c0886dd9444bcd1c8d41d112c142b7de4688d255cbd17bed737078b5"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/src/embedded_ptx.h",
+      "sha256": "d69e2a2e7a882d04fcb3efadfaeb70fdde753d1f4399944969b934c04899f0ba"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/src/gpu_abi.h",
+      "sha256": "3607842d7a2cb2730b6bc39b6ed5cc0af8225e1308a3c5dc9fc2db3085349f51"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/src/gpu_bridge.h",
+      "sha256": "d998ac1b8d381487df7daf74416ac3a2c71989ea9e62f3967f85d89c4dce6fd6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/src/gpu_driver.cpp",
+      "sha256": "b3216c28126d5656adb684ec99ceba64766ab16579bd7be3d6f40ec7c33d107f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/src/gpu_driver.h",
+      "sha256": "8de0db425af160612de96081ff92a9b56aafdf26382681c55a8e8dfb04d6ea44"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/src/map_cuda.cu",
+      "sha256": "973de4dae68f92f8be183cbc1fdd202a209637bff1c54d753319aaf0b7848253"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/src/map_host.h",
+      "sha256": "4893614d806ce7c7a047ada0ead60cc98da5cf466955aeb10933e65d93386660"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/src/map_ofx.cpp",
+      "sha256": "ac159647d7a30832ace15292977a567ded57bf469ebae37dd495705879f7cc44"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/src/map_ofx.original.cpp",
+      "sha256": "e7df94f7c9ec26b68cb3a562a2507ba5abb90adc9050f77faa10460f9888aa6e"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/src/map_shared.h",
+      "sha256": "b3e464f578756ce2e6bf3810dae8150a83826aa615e52c1053820a1b1f0bb44e"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/src/noise_core.h",
+      "sha256": "26a76e7a40bb0f076571a5d439644093105c9e89361ead8a6f29c94fbb63131a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/tests/bridge_contract.cpp",
+      "sha256": "4cdd623e6e39c332eb9724b3679f68124df37cf61a59d1a79fe9f55a0b1817fd"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/tests/fake_driver.h",
+      "sha256": "2337ee74b75aec1d6958768c564ab8f03d00397276684229889125bf60c33725"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/tests/fake_driver_entry.cpp",
+      "sha256": "99146538f3eafcd654b82cc48e78f56ba885ae68a4745f7c20d5502ca7249adc"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/tests/kernel_emulation.cpp",
+      "sha256": "be28e4061cc1d48a3307c10686799bf38901cf620c6067917ce9425b8602001f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/tests/live_compare_adapter.cpp",
+      "sha256": "dec3d93afd6b1cf170532921226ed765ec09419695ea638d6b18368775a85609"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/tests/live_cuda_mock.cpp",
+      "sha256": "f28eb3e8d311f75e544bf315503ad3179f64f47e258e8a53a52a4c8394079b7c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/tests/live_small_single.cpp",
+      "sha256": "990c5062150bcaa6e28b302c00531223f3dd7d6f0fb151084ea86e6d5854e809"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/tests/mock.cpp",
+      "sha256": "8b7eac24af5fa092a0edf143cc5742b33e758066c65347b915954e0edb13c700"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/tests/mock_single.cpp",
+      "sha256": "6b89438158bbb01cfac366081d9ca683f73780a5f46744ae4ad78fad1824952c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/tests/parity_test.cpp",
+      "sha256": "d0216bc81dcf3c1b964fb9ddfa85d100da527581037030b699b865bc402cf20e"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCompoundBlurSpeedTrial/tests/sat_scratch.cpp",
+      "sha256": "cad5d1b3b5581974954def696d363490b73d375ca52653cfd927c32d6d39b4bf"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCircleParticles/src/particles.h",
+      "sha256": "650ab3c293cdc4dec161fa11930642296a515a7a14d77e67d5e89629c5af97b2"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCircleParticles/src/particles_cpu.cpp",
+      "sha256": "68027a0eaa2334ced96f962f5675d3e96784b70fb22f11e03e7c8ed885bb9cad"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCircleParticles/src/particles_cuda.cu",
+      "sha256": "c1ed07ac38d2e6bc22ee8c0f1c72251f9ee034b48744fe7cabc22b14ff58d58b"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCircleParticles/src/particles_gpu.cpp",
+      "sha256": "31c6c66494bf97cdb76b119cef344ebb1bd9b9e1390e80325c792467c34c4550"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCircleParticles/src/particles_ofx.cpp",
+      "sha256": "57b7c964cbbc4923c6579f507adb8e513c93afb0b73d0425225d783157f826cb"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCircleParticles/src/particles_ofx.original.cpp",
+      "sha256": "2fb87ee58aa7319c4bb4a660be6be0a8a41e322b38e069f487c6513da15a2e2d"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCircleParticles/src/particles_ptx.h",
+      "sha256": "fb81a6cb62dc89dd591144edd7423688e562faa2c25e50bd45a3ff5ed7b76cd7"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCircleParticles/src/particles_shared.h",
+      "sha256": "c5ca0e04d7eb99d806a0811f0b011261f5c695914519b6712f91e676ebdf0665"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCircleParticles/tests/compile_ptx.py",
+      "sha256": "6fd62c74de35e40e00aa8bad034a53771d2834277634eaa4f508f89226f47957"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCircleParticles/tests/test_core.cpp",
+      "sha256": "f5b70d94f0e911bef27242ffe9d208734f7ebca9173b57a85034c049dd63cd83"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCircleParticles/tests/host/mock_cpu_small.cpp",
+      "sha256": "2535fdcd91b0de55b51917513f7995ad57276213feff8bf66e9af0e8a388065a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCircleParticles/tests/host/noise_core.h",
+      "sha256": "26a76e7a40bb0f076571a5d439644093105c9e89361ead8a6f29c94fbb63131a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCircleParticles/tests/host/parity_test.cpp",
+      "sha256": "0fc45046cebcda2d8c78693a3eb9ad3adc7b7dd8c997cfeba240633cb04499e4"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACCircleParticles/tests/host/qa_particles.cpp",
+      "sha256": "9a88f0f5829f2d89305bd83d915da1f7a8800de7d94222bbbf62ecfeca10de3c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/src/channel_sweep_cuda.cu",
+      "sha256": "7c63ca71fd881e404fd52ed187b8701a61c37155aaf9ed729bfea9dacba9d723"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/src/channel_sweep_host.h",
+      "sha256": "df180561fc57d3f0967bc3bf1237eb4bad4a289aaa9aa654bb667056678fcda7"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/src/channel_sweep_ofx.cpp",
+      "sha256": "9b6005c0a3f4dd100f5d9a8276838b0091895e22246b6a67f02141f61a445675"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/src/channel_sweep_ofx.original.cpp",
+      "sha256": "88a3db2cc91210938b98be5ba98296b19d7f4f1ea3137d414bd99ac2623f0f86"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/src/channel_sweep_shared.h",
+      "sha256": "85d16a635cf618b3921d4a9041e8de89c3c75ef3a6833610ba2d7ea3b84e5288"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/src/embedded_ptx.h",
+      "sha256": "8f9a3458b98d651d85dcef4003a2808779f2c9f1f1ac541ba63c2da88fb8da5e"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/src/gpu_abi.h",
+      "sha256": "ce332a2ab63eca6767e055a506a32dd6dade7b41b6453c43d3ee2750e647c69f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/src/gpu_bridge.h",
+      "sha256": "6a72fc81ea048b846e7a664316fa133ae4fb8428ebbc9d0c9a7ce11a81273c6f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/src/gpu_driver.cpp",
+      "sha256": "b3216c28126d5656adb684ec99ceba64766ab16579bd7be3d6f40ec7c33d107f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/src/gpu_driver.h",
+      "sha256": "8de0db425af160612de96081ff92a9b56aafdf26382681c55a8e8dfb04d6ea44"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/src/noise_core.h",
+      "sha256": "26a76e7a40bb0f076571a5d439644093105c9e89361ead8a6f29c94fbb63131a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/tests/bridge_contract.cpp",
+      "sha256": "84efdfc9d892917422a9d4a26ab7482025f84402e6888a4cb0b77f74ed3452a3"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/tests/fake_driver.h",
+      "sha256": "faafc368d54f8ede70669b00fa2d8e3164e2e3c6b0d78f743848227a41ffc290"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/tests/fake_driver_entry.cpp",
+      "sha256": "3cc9c35389333ef9b50b7a1caea5b75b5fa919418c4ffdf3f0341645f7253d01"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/tests/kernel_emulation.cpp",
+      "sha256": "018a18914af7f51585024535f74953278b67b88464b1feb06b3902ad9e2063d7"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/tests/live_cuda_mock.cpp",
+      "sha256": "4df51ed2b4fa7d92d759666b7f475042097c84b3f7f2b1ac9eb4b696ce62936c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/tests/mock.cpp",
+      "sha256": "9bcf23bae012891ee1d0ea1d778f011927b4efb05bf15252069131559f20722c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/tests/parity_test.cpp",
+      "sha256": "942d6747802bd3947bce32c1af3aebe4753de2dd7be6c7dcd25e41ee53ace61d"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/tools/compile_cuda.py",
+      "sha256": "320bd500041eb4c2d2b8026da5f22d75ce782a9e5536f254415a3742ca790c08"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/tools/embed_ptx.py",
+      "sha256": "914990f2d3e03bdac907758219750e4c99d08788f2d5d392a101716e82422279"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/shooting/ACChannelSweepTrial/tools/preview.py",
+      "sha256": "ecc0286ec0bc9dae4a870114fc9931ea474ba5d33418c548f984953d2fa2cf49"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Distance/CMakeLists.txt",
+      "sha256": "a195d4054fa554add88f5e2b6c72b078cf98b964a4aa7ecc4be0e450db4aaaf7"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Key-Smoother/CMakeLists.txt",
+      "sha256": "d19307b2d8b0c6486b4885a15c0d053a0156101bb80f8c31761850d7e6f98251"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/CMakeLists.txt",
+      "sha256": "30f954280474c3aa3704dad1de4cb4cc824ef7190a170a26f80ceef46e100f59"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_AlphaFill.fuse",
+      "sha256": "606f055310dcb598e74619ad6273d248e394693be626f9bb17955974e1961864"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_CameraShake.fuse",
+      "sha256": "e0f78dedae4a32f4a44230741e84535b92a9d32aabdb550d035505d796890899"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_ColorSwitch.fuse",
+      "sha256": "a1fd12164ed239437262fc148aad6cbdc1f16326a4cbdd6151a1901a992c7d35"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_EdgeLine.fuse",
+      "sha256": "7d3ff0d7cbde2c98c15a1029f490c1dca4c73bd411ed11b17224e1da954824bd"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_Grain.fuse",
+      "sha256": "dc1942fb8eef80d44499b67173861e069cda537ef4bef09bede26542734ec2c9"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_HeatHaze.fuse",
+      "sha256": "e172733d84ab51b1940294eddcb8764d6b49467505e313d6b95326b8c87f8f06"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_Jitter.fuse",
+      "sha256": "a2b76de90b82911176d8c6d56611c679aabfa30a413eaa23be8178edcb88efea"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_LightWrap.fuse",
+      "sha256": "bee7cbccc3df2ba763d7b37b5b0a6bf1574d8d4ff0c7266105ca0501c78a433f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_LineBoil.fuse",
+      "sha256": "9e07e61fc34ccafd98c0dbbbb9a2fa53628754b08ee98be37f8704089649f477"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_LineExtraction.fuse",
+      "sha256": "20d4050545c37c6f6359f416b1c2cc7d3c27020335f842526a892b4bb4ede9c2"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_MainLineRepaint.fuse",
+      "sha256": "962ce97e06f39f7d3da7b90ac34ed50001d03fd678d29e43810453d6a2b923b0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_Mosaic.fuse",
+      "sha256": "87d6af491d3055835c71cd38d8bb6f28f2f117b4c6297ae4c2d4aee7a91f9197"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_Outline.fuse",
+      "sha256": "c3dfc153adb209beb339444337cbea95a005a7e4f274bf277f02dc3aaf9e5acd"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_Passthrough.fuse",
+      "sha256": "59290b1b41cc689e4483170990e6caa436509fd8e3f1e6334d489ed60298adf0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_Posterization.fuse",
+      "sha256": "3af4d67a3041cc86409d991df0e788eb51fb0ff3ee57f62fc30f4e9bd504d7c6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_PremultiplyColor.fuse",
+      "sha256": "0bc7f7680e216c042af96a4cd719cd79b37fce845c9f9eb625db6cb42fbc9abb"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_RGBShifter.fuse",
+      "sha256": "02f41f4d9c1a2dfcdda6fb2dc6057de2661685994ff7a27f8877dbba6259d0d2"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_RimFill.fuse",
+      "sha256": "8553305986887a9f7e152a77d8b610a840fd0c89e8020cf01a67370f9749a756"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_SelectColor.fuse",
+      "sha256": "1cf4d3948a10d83a7298a276a9837076cfbdced20298abcca5c4dc9fa7e69ce4"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_SelectiveColorBlur.fuse",
+      "sha256": "1d4fe27ec4920479217d38a801bd4d323ed65a584b2de41c57a51b87acfd9d21"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_TargetGrad.fuse",
+      "sha256": "0c725fa51e91d9a5cdb5e14b43c0d426f4ee5cc858f357c66d8d1060305ec591"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_Thin.fuse",
+      "sha256": "b3f96e84896cc2714aef83c8d65d8127d69cb9e9821f1a857544fd8dce4799fb"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_Threshold.fuse",
+      "sha256": "35812e2beddd0f791ca02316b6c39e0d005655bcef022c453a5765f8c2298c85"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/fuse/AC_WhiteKeying.fuse",
+      "sha256": "f9eff093b16073d1cf9f999c5f32f53e7b718562395e7d8eb1e628dc6b394168"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tests/aaa_cuda_probe.cpp",
+      "sha256": "32476b2c1564e4cbb19796c753b1db0b04631bb2595c9e136c018340f5fc35d3"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tests/aaa_item219_gate.py",
+      "sha256": "9e227dc5384d1edd8e01140b70b9fab5fd05487b5304e3c7d6deddc006f66de0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tests/aaa_item219_perf_equivalence.py",
+      "sha256": "482e9bbc4131106d5975161897a93348c97209cfa1187133e01153313792d60c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tests/aaa_item219_verified_float_tests.cpp",
+      "sha256": "941cfb19c786e7e4881961e422c70e83de7177902d419c90ed3d8f87d847c849"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tests/p0_inner_flare_gate.py",
+      "sha256": "6ad90a39e02382aaf054c1cd3b0eb96a18725868e8129099b2091d9c26d58844"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tests/p0_light_wrap_gate.py",
+      "sha256": "d43fccd22f32fe04bb3ac77606f5df29b0fce71a069dadc162a2acce485516c1"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tests/p0_rim_fill_gate.py",
+      "sha256": "a0cc64f5140dc51595c9fb322c179563a81762275395f13c38c81f9c0c7b2612"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tests/p1_blur_morph_gate.py",
+      "sha256": "dd0fbd0393ce8baf4c50caa9939b2bfbdc43690b0ae1fdfc91c61f84d2c9c957"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tests/p1_grad_flare_gate.py",
+      "sha256": "543116be7965b99fa13bf80ae3f1ce8e7abe5ab230958db9fe068ecc3779d758"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tests/p1_line_tools_gate.py",
+      "sha256": "10c8e4d7dcb44d193a67fec52b1feb66a23c9ecc84d317fdad0b2f44372915de"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tests/p1_outline_emboss_gate.py",
+      "sha256": "abd26e04cede314ebb3fe2e20e25f89e9e87b9e0e379b79d79da04966a0cf8c9"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tests/p2_olm_gate.py",
+      "sha256": "e1c6f5d5e40f3685e998d08251fd879c9e918df6250fd6494aca369bcbef2736"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tests/p2_utils_gate.py",
+      "sha256": "b7a81ceb6cf98927bc3a68a19ffb0e1ea6d52e636d292f57839b02df7f9ff345"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tests/p3_finish_motion_gate.py",
+      "sha256": "f75776a71c3b23ac6be7652a47e67a0e5663dadb1e71391b90d182c9942a1c20"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tests/p3_vfx_filters_gate.py",
+      "sha256": "2e9fc0b40f693a033994855c7460e903ef20cd65e99f0be56ca483097ce89516"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tests/phase0_core_tests.cpp",
+      "sha256": "3002b5fe131c93d8f4272f0aa848ba1f2abd6e7c5e59e94e711e83e79984a3a9"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tests/phase0_gate_check.py",
+      "sha256": "c5a017cff35816e5158cfbb00dd429d998d2a72cb7d3d7ba0638639dcad92808"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tools/generate_aaa_sm86.py",
+      "sha256": "2a07315557cad4d7a849ec27fbfb297119879508f1eedf4ba5c21c2785cf34dd"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tests/harness/ofx_host_runner.cpp",
+      "sha256": "214e990293562e70ee3e8e5e3972f8c0bf168dd579ab3e892b5e28b2a180ad36"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tests/harness/resolve_smoke.py",
+      "sha256": "184eee067a453f9f294a740ccd72bab19a996153a4e544fcfd801665dbf86b2a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/tests/harness/verify_suite.py",
+      "sha256": "9d4c76c0980b699247686efc0fd3f06a20fb3bc1e1b360ceb982f272b16c67a1"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/blur_morph/cel_blur_ofx.cpp",
+      "sha256": "2b69e7833fe7b5eefe7b79f88086602650efdfdfeb24db8dd396721b17838354"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/blur_morph/max_blur_ofx.cpp",
+      "sha256": "31985cdf523e68b77ce63bffd7e425c5d19f85627a2060bc1155dc8e5cba7f9b"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/common/ofx_cuda_filters.cpp",
+      "sha256": "02018ad3b8db53dcb47021a542c656b02953892e9fcac0bbe2b92a506b49ce14"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/common/ofx_cuda_filters.h",
+      "sha256": "f94a2e2b92fe89c324469200f9c1e317dc47834d237182bb17fea2a4c6ef7ef0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/common/ofx_cuda_runtime.cpp",
+      "sha256": "3229d994d0d5947a18ec8c228103038d8b93b16a73ba2f7b669038205c0cc487"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/common/ofx_cuda_runtime.h",
+      "sha256": "c5d0a043af44f478f6b90d771bb33a41b70637ca43ec9f6cedec161bc27ef5f9"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/common/ofx_dll_init.cpp",
+      "sha256": "f8c8454c3a6ac9ce4b58ef01d59d418b4fe4a84388ad171e8c7827d6a9f5cb43"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/common/ofx_plugin_base.h",
+      "sha256": "312310fce85c4213ed0a03c1a4513313c80b6c2eca5bd159c25b5784661f42a0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/grad_flare/fs_flare_ofx.cpp",
+      "sha256": "0311bdcd87b8e0533d1f1b3d8ca7be8d79f23752e3a894a5ef26ccc5b19e3a05"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/grad_flare/target_grad_ofx.cpp",
+      "sha256": "387ff4c79537fd921a84c256fe9f544a2892b96bdd49a5b7db9ed30d96c0ec13"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/inner_flare/inner_flare_ofx.cpp",
+      "sha256": "2f52b04ec680952167fce1c42c9a0632a512540b3d6a756050e0daaf51188009"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/inner_flare/inner_flare_rot_ofx.cpp",
+      "sha256": "97070838da6144592ac28f9368cae3e5718fe6adbaf668459254dfd169a78f86"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/light_wrap/light_wrap_ofx.cpp",
+      "sha256": "101dcf556ca25446b4d9b06337667a70b86e60f32c51467b20d4b43b747490a1"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/line_tools/cell_line_eraser_ofx.cpp",
+      "sha256": "3d4862c33170b0cac74bdfcf8f4ee3982ed56ace2541db62e47b55a18cd7c5b3"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/line_tools/inking_line_blur_ofx.cpp",
+      "sha256": "ea2d803604f44fc5cc0e25f6e822dd1b229e74dff4b152aed2b711b27fd0ca53"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/outline_emboss/cell_emboss_ofx.cpp",
+      "sha256": "d3db8f304ba4c9504a6c2f2749e8ebc740af8d76a9c4b87db0daba4127396114"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/outline_emboss/outline_ofx.cpp",
+      "sha256": "37a70aec49d80cc60935472dade3a916a170c75354df13e2b5050ad12c7a25da"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/p2_olm/aaa_cuda.cpp",
+      "sha256": "1ff2ef466935a0f6f36f0ec3ccd3925d00931d688cb3e5343f25a5bc4e18509c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/p2_olm/aaa_cuda.h",
+      "sha256": "17ead29bafc7e2ec2a93e5cc153567228e292aec5249b982f7d01a9eadd7df90"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/p2_olm/aaa_cuda_kernels.h",
+      "sha256": "f9640c94990dd4cd625a6a49ba2c6df8ace38c60d3a1585c1f65b9d983b313a3"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/p2_olm/aaa_cuda_sm86.h",
+      "sha256": "44b41350cf0510832c619515c163bc729638c924a6862fe2d14350e8a24ee8b5"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/p2_olm/anime_smoother_ofx.cpp",
+      "sha256": "834057ab5b76d33ad8a64b5948990fbbdafdef43fa44e104d80104768c2a80bf"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/p2_olm/anti_anti_alias_ofx.cpp",
+      "sha256": "219b8f22e04b4df7d938873565e1ee234768ce49d65b064e221c75904cac5510"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/p2_olm/uv_map_ofx.cpp",
+      "sha256": "4878bcbf0cacc6c48d002bed2d50a63ae0b53e65dcd20cf449b8d15ae77de0a6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/p2_utils/color_tools_ofx.cpp",
+      "sha256": "6369b35d549fec587e8e88511912d9afc903c9a1ac975ebab008102d506d35c4"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/p2_utils/line_alpha_tools_ofx.cpp",
+      "sha256": "adbf5325c903c1e31de29faff939fc875388095494d89e91d88cda4549396205"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/p3_finish_motion/action_lines_ofx.cpp",
+      "sha256": "666b37d96e79ae39fadb9565da46a74a3e6eebf1a60957220d1d46cfb47f2c20"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/p3_finish_motion/anime_motion_ofx.cpp",
+      "sha256": "62cdefb88780c07d5a2aa6b661f74d6fe7fd5f9d2a3b158fb06ce2bbdcf06aae"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/p3_finish_motion/finish_fx_ofx.cpp",
+      "sha256": "28f504e643d8bd6a9109fa0ce5def9cce3af2e30b19b97d940fc2b7901e0bb73"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/p3_vfx_filters/filters_ofx.cpp",
+      "sha256": "a4fb663fe5a5a3b7f71005a1a9acf041aa5e86a0c80ab5a45e31bd18d57fa0e4"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/p3_vfx_filters/vfx_ofx.cpp",
+      "sha256": "a131d8bd6698fac315aea221af37124ce92214a59043bea04367cfb9ab223efd"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/rim_fill/rim_fill_ofx.cpp",
+      "sha256": "fd70f87fc828ab1c235377882a174eab47304ef768d493e25b5eeaa92a42b052"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/ofx/template_passthrough/passthrough_ofx.cpp",
+      "sha256": "47d04dfa2bb7354a35251a2559874533c4c9601966345a83b237d0a1d18d1e99"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/src/blur_morph.cpp",
+      "sha256": "8fe96ab1502e4b095e6dccf8ba11ea20b630a32a80691e21655a8a0931d7b47c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/src/celrestore_core.cpp",
+      "sha256": "94117e310de314c114fa1e99af66e4e50f38f733bba6ccf66db658ee61ef959c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/src/filters.cpp",
+      "sha256": "f196067976fabc9c2bd2231dcaa6caa1c0de25a21462f55b92c8c147b3538d65"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/src/grad_flare.cpp",
+      "sha256": "01aaebd98886c8dd5509b65f5647b3f3abc18a62255cdd06f1ebeaa3883f5a8a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/src/inner_flare.cpp",
+      "sha256": "28626c512272a67e2460b83e6e2a88d60f8219d12642a7fbeada60d1a260e209"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/src/light_wrap.cpp",
+      "sha256": "5ad997cdab8374bce073c8173cc9b7719d1fc9d8503a5a9d327aa81dd2c948f9"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/src/line_tools.cpp",
+      "sha256": "58d164051e4468cfd4e6b377abd3dd28717ca32266afc8c01e950ff4c76592b1"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/src/outline_emboss.cpp",
+      "sha256": "a0d60730874d768a325880c8fe05b28e8454268dfd1c163b7bd7618b9354860f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/src/p2_olm.cpp",
+      "sha256": "f9acd8953f559fa0c5cec3ab79c1a022d7d5df25e1b012a4526f086e00410d90"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/src/p2_utils.cpp",
+      "sha256": "dbe4c1523e0e29704560dc25d7ead63442e3eccffecbb350345c718a372fdca3"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/src/p3_finish_motion.cpp",
+      "sha256": "2a684b9b59a078e34df8c3f4519ac293f1664bd68572f82436494d0c7aa2f76d"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/src/p3_vfx_filters.cpp",
+      "sha256": "5d715c327b2ac261bcb5580ac80c7792fa682cb97131ec4f806bb29052082032"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/src/rim_fill.cpp",
+      "sha256": "a9ff32c91d654d62615fb7c2e39efbd7242b98fd5d246ad5d29158662887d468"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/include/animecomp/blur_morph.h",
+      "sha256": "4c2d5a55035e418d48988fa19efcc06e5309a6d1e27c9f7b097119a129e2dc93"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/include/animecomp/filters.h",
+      "sha256": "33a41217cc40eb545b341059d7cecd9ed7b37236f7f9dbe910dedaaf866d1364"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/include/animecomp/grad_flare.h",
+      "sha256": "7b6f8f21612388010848340ef7b8daba181ecb9e069c1c66c9a88cdc76254ce0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/include/animecomp/image.h",
+      "sha256": "65739d7b9e65e204729ce1fb333f892b4d8d96d856a8437befd41c53bfa78ab6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/include/animecomp/inner_flare.h",
+      "sha256": "f5cc3a87e3ef520d658114eb8072839c063628a617c58e689546e216e4cb29fb"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/include/animecomp/light_wrap.h",
+      "sha256": "772bfc6584ca3b751848bad2761359336c56fbf08a0fc226cae9ca1db80e2b6d"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/include/animecomp/line_tools.h",
+      "sha256": "c2eb15d6f87b0ed158d457becc47434db76fa6ad3580cded8d53d07251bf8b57"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/include/animecomp/outline_emboss.h",
+      "sha256": "d1537d56206ccc307f619dd8c44f95f86b45f27345ab0fdb7ae4cfd18f498cf6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/include/animecomp/p2_olm.h",
+      "sha256": "c8d4b50a672a6112041856f3c39c26f969333de112ea67f7afbe0b7d61510f03"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/include/animecomp/p2_utils.h",
+      "sha256": "4cdcd21c651ed8236353eee2e3b40a5a4f26adfcc80995534883929a2ad0235c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/include/animecomp/p3_finish_motion.h",
+      "sha256": "792e021d6ce7f3ce47716289f9f88db68ed328c52011588a6e114876e4c4f6ae"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/include/animecomp/p3_vfx_filters.h",
+      "sha256": "bc0e23329aaee919a27479664d0605a47f5d88f68f5e670a8edd2b5f22950f15"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/include/animecomp/rim_fill.h",
+      "sha256": "5568b738d1ef9be9846ecf71b9263c4fde416e3b16cb966fb89771b30edd27f6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Suite/core/include/celrestore/celrestore_core.h",
+      "sha256": "493e9f93d541fc6b4507075e1ec3bb49e94fdd6ddbeffe8ed0afe92db631a9dc"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Key-Smoother/src/ac_colorkey_core.cpp",
+      "sha256": "d48d9982fc1b32518ce57220e7c9a43cff79d1e2d0cf3e90cfb7f22b7af78bfa"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Key-Smoother/src/ac_colorkey_core.h",
+      "sha256": "e45af04ea17601f4747ab21c04b148bb76f9b00c5490f7060ec38bf072a36731"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Key-Smoother/src/ac_colorkey_ofx.cpp",
+      "sha256": "59e1e386f1fb96fe852dfad435ea200cf614b43d3790cc195fc7823a40a3cda0"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Key-Smoother/src/ac_common.h",
+      "sha256": "11a78d6d66af62c7004a979707b3db0127f31316f94b3aeabf4fa951f5de687f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Key-Smoother/src/ac_cuda.cpp",
+      "sha256": "83c09a5a2349f540695f8355f883fb9b067b31789f988a6154206c2e2a728ebc"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Key-Smoother/src/ac_cuda.h",
+      "sha256": "311cc8645384bbad72e8b119618e6ef6c0df1501cd5c0a5c28ac3a872799d0b8"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Key-Smoother/src/ac_smoother_core.cpp",
+      "sha256": "ab0a0bdc1091ec3a12b72a7bddcabdda9827a89f39c0f1b61121451135d86de8"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Key-Smoother/src/ac_smoother_core.h",
+      "sha256": "c654a31531fbf141517feb219ecf2e387959e3fa9e9fbb44b18df9d55e8c4c72"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Key-Smoother/src/ac_smoother_ofx.cpp",
+      "sha256": "f6c82eaae812e44f4136a5d439948088fda2527a6fe99bbc944b56871a8c7ef8"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Key-Smoother/tests/ac_bench.cpp",
+      "sha256": "185d2ba6354ba9469798f4aa0b83bdd25de4b8e2f8972eee0e5e04ad922e1441"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Key-Smoother/tests/contract_tests.cpp",
+      "sha256": "39ee749b59e197a13005d6b79cceefd030385e2ec012e0daeb6a41b3474e4046"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Key-Smoother/tests/ofx_host_test.cpp",
+      "sha256": "f285622fe8df5791ab24a31967a0220d67ee5d49e3bba9abd58b73601d4d55fc"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Distance/src/distance_gradation_core.cpp",
+      "sha256": "eb67bfad1885af93b6fc2b8eb5ab443ca7800dbe2c1c093d98e90816d685cb64"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Distance/src/distance_gradation_core.h",
+      "sha256": "b0e3df4bc8cb51ae801a03b4e12de8fccc31309c9a05162da83a68a57886854a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Distance/src/distance_gradation_cuda.cpp",
+      "sha256": "e0b82a7a9c407560350579951b62c2c9b004dccc440cebc5e25bb3bbbeab83e9"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Distance/src/distance_gradation_cuda.h",
+      "sha256": "43a56bdbf4e1d66318aa41ee4dcd9ca0275fc1fb3234d072dbc17435ea6b45ed"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Distance/src/distance_gradation_ofx.cpp",
+      "sha256": "8af9d8d1324f311cef9388589033226519493b43db11c30d4ea3f28248c9c92a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Distance/tests/contract_tests.cpp",
+      "sha256": "bde11e539695ebecf9d5e9fa7a8abf82484302909f9f02710f9cf9415bc9dde1"
+    },
+    {
+      "path": "20261231-pre-formal/rename/source/base/Distance/tests/ofx_host_test.cpp",
+      "sha256": "f4de3e44c778302d8b3d0ae1fea052dc4f99680575bbcd06bb0db9c041eb23e8"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACActionLines.patch",
+      "sha256": "febba1d0542a42dcbe3a60ac1d26d76b6b1841d111d5371a84a18a89ae378d4c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACAnimeMotion.patch",
+      "sha256": "dba522ddcadffe7c2cd30b98371afc69f289b1e3820bf2365c54394c8037ac8c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACAnimeSmoother.patch",
+      "sha256": "ec4562a1ad2ec37faae5a9c858436b8b7b3291c7e3805b151be3f10a417c7e99"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACAntiAntiAliasKeySafeSpeedTrial.patch",
+      "sha256": "c217e86ee68d571cb6637753942eaf0d04fad677427697872e16338873538519"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACCelBlur.patch",
+      "sha256": "1225d1a23a3ff78324cce0dd4b4d5f60e191901438485ed4893632040443767e"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACCelBlurContactTrial.patch",
+      "sha256": "0d57778a0796dfadbb19bb2009326b4c34a261eb5177f5726a01c4f663999d3c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACCelComponentReplaceTrial.patch",
+      "sha256": "26fd8be4d0263eb63895f9209a72774588bb540a619564c8b9a18ae01a69a26c"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACCelFastBoundaryTrial.patch",
+      "sha256": "01214f7750db8b5f2bb71d6c2d0235ede74af6006d9d754151839ca86e369d77"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACCellEmboss.patch",
+      "sha256": "7556a0c88e47ddc975b7402f433464dbdd04986e53919e323df820270c28f068"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACCellLineEraser.patch",
+      "sha256": "5dc9246f22dd7fb58b74335c90f1cef18817c26f271f5419f1d110d856348a88"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACColorKey.patch",
+      "sha256": "5cc30a2b212cc31ae9717c31b6bebe6a8d23b874056c4b503d547dc593a29e9f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACColorKeyRegionTrial.patch",
+      "sha256": "7dac3487423bd258b9a2f479f1397e90fbd8b07a2bc22e1b115639061566fd03"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACColorTools.patch",
+      "sha256": "c234ce9987d1ea8c19429bf0fdaa8737689c6fbf6ec76c3fa9a60a2d91d0d086"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACDistanceGradation.patch",
+      "sha256": "7822e2d33303314c4152a6304563abc4e4c76f6a81cb161d363d557474f71639"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACFilters.patch",
+      "sha256": "dd298fd6c17dc4ef136c2cb56079d987931c5ee88b23c16f1071d20a5880fa21"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACFinishFX.patch",
+      "sha256": "9b98ddfd7c802b225d0d976e533a18726751f9e69b750ac6836b3e5a8a006864"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACFsFlare.patch",
+      "sha256": "8f84c7e4ffe2dfb36ee7e7844e4e773e2eab421f2d58c4ef0ca44d1be877aa22"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACInkingLineBlur.patch",
+      "sha256": "51b9a6757101442b6ec8c3390204e2ce9bce710503f7938ffa03c6bd87ac5e89"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACInnerFlare.patch",
+      "sha256": "9c2cb7b9cb412878969a1d3dccfc2ebb3739c1cd0031859d08b89ced57c17b4f"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACInnerFlareRot.patch",
+      "sha256": "880df5aeff01650399faa271585b6c7d5074a4fd0d9645814da3a56c03c14129"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACLightWrap.patch",
+      "sha256": "58bf25e68dda611a1c3462eca9411064553cf7ee37a28ac5b1f1ce0af3c51989"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACLineAlphaTools.patch",
+      "sha256": "e07707f58ded488fe02783267572afdde0603aad05a24468a6f509a961f0325e"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACMaxBlur.patch",
+      "sha256": "7369ae0bd84917da5a8596ebe1b26f6e0c1b84bc7d84346a0c4d98464e46bc2e"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACMLAAPreserveTrial.patch",
+      "sha256": "3f1a221edab214d447ae38d1a0c38f827bff0cca84c9554ece6213010afbecc4"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACOutline.patch",
+      "sha256": "5d5393064c16835ef70210d33b9b5a9bb57b1a3a7c058da60e0aaaa21907bc14"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACRimFill.patch",
+      "sha256": "04eb94ccdbcb8b2943484fdb435b87d754860ce459d750534d1e70875be6aedf"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACSmoother.patch",
+      "sha256": "4908f11da898be7a9479fd208febebba99151ffe4c386a389056e515745cb535"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACTargetGrad.patch",
+      "sha256": "6939cc3698bddafb46169cc1cf32cf06fb3d4956f02d78b7066cb372acc98809"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACUVMap.patch",
+      "sha256": "835dcd3fb6f089720008a53d9e84d1ef317a7534d51b33704a1325a862d3974a"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/base-and-trials/ACVFX.patch",
+      "sha256": "49dd5c30e5d18333bdcce6e2370b296af772ad0661183d9a1f19a813833096f6"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/shooting/ACChannelSweepTrial.ofx.patch",
+      "sha256": "490fd7aa36b12eff19f016fe6c826299b4eb87fd5cefb221ee9accdaf815c01e"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/shooting/ACCircleParticles.ofx.patch",
+      "sha256": "88ac248962d003e809311592af071e6a2cd3e2b26fc51eb83a09b41a84c28ce4"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/shooting/ACCompoundBlurSpeedTrial.ofx.patch",
+      "sha256": "c1be51766bca58fc61d27ea8929cd5b1d1f8db027be41a07cd3bbb1948fe3de1"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/shooting/ACNoiseWarpCudaTrial.ofx.patch",
+      "sha256": "1115363055ce6e95bd3427c65606b5b2ecabc852333e9c7ba467371fb3c7ed8e"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/shooting/ACRoughenEdgesSpeedTrial.ofx.patch",
+      "sha256": "63b5d76e6a13a871a0d0f00a18fdf248f6bdf43ccf60925ba7e87bd33dcc5729"
+    },
+    {
+      "path": "20261231-pre-formal/rename/patches/shooting/ACSparkle.ofx.patch",
+      "sha256": "42f1dab892eb91300d39e28d2efbf3cce2890a35318d3610c6c680b3e3c1fcf7"
+    },
+    {
+      "path": "20261231-pre-formal/pixel/src/CMakeLists.txt",
+      "sha256": "4f70df62ad81e70db99bea1b62c9f342e43575740d33084a8881b554afda144b"
+    },
+    {
+      "path": "20261231-pre-formal/pixel/src/compile_cuda_cds.py",
+      "sha256": "ac4355ba44e355990cbb2a9af7fd46b1bf9a49e46c793b9b36697ffaa6272b23"
+    },
+    {
+      "path": "20261231-pre-formal/pixel/src/cuda_bind.cpp",
+      "sha256": "8f7ecc944779a733a560f1b5245846a570dc13e939c614d8bc16e3654700e2dc"
+    },
+    {
+      "path": "20261231-pre-formal/pixel/src/cuda_bind.h",
+      "sha256": "6b1d3d92c36038d2f9decaa41dabc5e16e9ee5acaddeb2658b900ddcee297d61"
+    },
+    {
+      "path": "20261231-pre-formal/pixel/src/cuda_driver_abi.h",
+      "sha256": "8e61440b390a0289525f2d8888613402f77e156358dd583f37ad7593e29f6b2e"
+    },
+    {
+      "path": "20261231-pre-formal/pixel/src/embed_ptx.py",
+      "sha256": "8b28d0c524ebf90e6a4f207a62627009a050e9b108e56c4861f5dedb56bc3feb"
+    },
+    {
+      "path": "20261231-pre-formal/pixel/src/gpu_qa.cpp",
+      "sha256": "22862fe7f48369777d81bd59f51ba152696199f3957c62a92a6c385ea6c5dd12"
+    },
+    {
+      "path": "20261231-pre-formal/pixel/src/mock_host.cpp",
+      "sha256": "c10c12ed232684834be5738cbe744956331a87a34a3c4c1223d31f9c6e47e6e0"
+    },
+    {
+      "path": "20261231-pre-formal/pixel/src/pixel_sort_common.h",
+      "sha256": "7175721420ed364ac09d8a9a0d0b38f1461a7fe8cf26bae65a07fb1918f6c0ef"
+    },
+    {
+      "path": "20261231-pre-formal/pixel/src/pixel_sort_core.cpp",
+      "sha256": "60ec3e9313c667770f041e85aaf5be46af4f3d87680913ffa0fc40655ff9358e"
+    },
+    {
+      "path": "20261231-pre-formal/pixel/src/pixel_sort_core.h",
+      "sha256": "846bd4f97c1efdfa2fca36cf0c29c9768687108fad42be760669a4f8a3dee89d"
+    },
+    {
+      "path": "20261231-pre-formal/pixel/src/pixel_sort_cuda.cu",
+      "sha256": "abc8e48c1585e1b0d81cf1cdfbab24f5062af7568011909379b89954ce291125"
+    },
+    {
+      "path": "20261231-pre-formal/pixel/src/pixel_sort_ofx.cpp",
+      "sha256": "75a67880513ddc584ec64b535730e565715d36cc240f0e106c06d333c7079e4b"
+    },
+    {
+      "path": "20261231-pre-formal/pixel/src/test_core.py",
+      "sha256": "b22629b2e69a0a88162b0f691279e72dc6e680d9dd66c52c6ba606425b189123"
+    },
+    {
+      "path": "20261231-pre-formal/pattern/src/embedded_ptx.h",
+      "sha256": "123848d016bb99d8a3523eac9776ce9b41990ef850e5743191cd5cfab3180507"
+    },
+    {
+      "path": "20261231-pre-formal/pattern/src/gpu_abi.h",
+      "sha256": "64a66410bbb29bc385ec6ee49285f4f6af8eecff771ede22779f3da2d45538a9"
+    },
+    {
+      "path": "20261231-pre-formal/pattern/src/gpu_bridge.h",
+      "sha256": "fef1f0adb7e288d739b2a01b0111ea47849829bc1437e9ac9c869f15607d75c3"
+    },
+    {
+      "path": "20261231-pre-formal/pattern/src/gpu_driver.cpp",
+      "sha256": "4c860489bdb0336d892e0b0e199ef5edb58d9391dce7ea2d2f578eab2a015127"
+    },
+    {
+      "path": "20261231-pre-formal/pattern/src/gpu_driver.h",
+      "sha256": "8de0db425af160612de96081ff92a9b56aafdf26382681c55a8e8dfb04d6ea44"
+    },
+    {
+      "path": "20261231-pre-formal/pattern/src/noise_core.h",
+      "sha256": "1112cc7170261147d1062a705f980b2e08c4723c92c5b30ad4f57104f39d2e92"
+    },
+    {
+      "path": "20261231-pre-formal/pattern/src/noise_cuda_candidate.cu",
+      "sha256": "ee07980a95b1872cf9995657817b67adf585925cce7986195aa542b8e97809d7"
+    },
+    {
+      "path": "20261231-pre-formal/pattern/src/noise_ofx.cpp",
+      "sha256": "771a2aff7b0c176d3c16fdad048eaa380f747cb849e91797fa2f48b982841245"
+    },
+    {
+      "path": "20261231-pre-formal/pattern/src/pattern_shared.h",
+      "sha256": "81ab365c4fdf7cf3f915ae5dd4e740597b29375303e3aaa7511ffec3fae00b05"
+    },
+    {
+      "path": "20261231-pre-formal/pattern/tests/bridge_contract.cpp",
+      "sha256": "5fb3b3f37e352eb23f2b6864743d47406e3fabd998aa4fdb86cac4ab22d0d7e3"
+    },
+    {
+      "path": "20261231-pre-formal/pattern/tests/fake_driver.h",
+      "sha256": "a5503e118e47122a29d299d96afa2d56375c96e7abd2eba807534c7fa9710719"
+    },
+    {
+      "path": "20261231-pre-formal/pattern/tests/fake_driver_entry.cpp",
+      "sha256": "170c1de1a58f70d04ab56dde17d3070e362494176e2fef8a05fe8a1d9818a73f"
+    },
+    {
+      "path": "20261231-pre-formal/pattern/tests/kernel_emulation.cpp",
+      "sha256": "36aeca7f16dcfc13fb307733c5b26626fbc38c628bfd5533a4087c1eae49ede7"
+    },
+    {
+      "path": "20261231-pre-formal/pattern/tests/live_cuda_mock.cpp",
+      "sha256": "2b9a9d343dfe05293e01a09c42512a984b263f24d33909e09e52b528830b40e3"
+    },
+    {
+      "path": "20261231-pre-formal/pattern/tests/mock.cpp",
+      "sha256": "0b28847027407afa424e9e19e57bc6082a17481460a814332a5560c6d90ee3ac"
+    },
+    {
+      "path": "20261231-pre-formal/pattern/tests/pattern_qa.cpp",
+      "sha256": "bb0ea69097c2751c7e3f9c84bd628b6b223511c0e3de1a8b9c1473397a616da1"
+    }
+  ],
+  "scope": "WS-installed formal sources and preceding source/patch bases; no compiled artifacts",
+  "source_packages": [
+    "20270101-ws",
+    "20261231-pre-formal"
+  ],
+  "omissions": "Five host-dependent test/build files with absolute paths remain in private preservation."
+}

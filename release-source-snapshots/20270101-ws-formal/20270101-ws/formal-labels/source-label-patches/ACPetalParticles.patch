@@ -1,0 +1,11 @@
+--- a/src/particles_ofx.cpp
++++ b/src/particles_ofx.cpp
+@@ -78,7 +78,7 @@
+   d.setLabel("AC Circle Particles (Preview)");d.setPluginGrouping("AC - Motion and FX");
+   d.setPluginDescription("Transparent white antialiased circles. Optional independently tilting disks. Rotation off preserves original v0.2 rendering. Source provides extent only.");
+ #else
+-  d.setLabel("AC Petal Particles (Preview)");d.setPluginGrouping("AC - Motion and FX");
++  d.setLabel("AC Petal Particles");d.setPluginGrouping("AC - Motion and FX");
+   d.setPluginDescription("White projected petals and quadrilaterals that flutter independently. Direction 0 right, 90 up. Size and speed use 1080-height reference pixels. Source provides extent only.");
+ #endif
+   d.addSupportedContext(OFX::eContextGenerator);d.addSupportedContext(OFX::eContextFilter);d.addSupportedContext(OFX::eContextGeneral);

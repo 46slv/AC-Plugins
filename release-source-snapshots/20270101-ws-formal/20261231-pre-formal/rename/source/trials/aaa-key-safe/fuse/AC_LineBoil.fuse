@@ -1,0 +1,147 @@
+-- AC LineBoil Fuse (DCTL)
+-- Category: AC. hold-quantized line boil (A1)
+
+FuRegisterClass("AC_LineBoil", CT_Tool, {
+    REGS_Name = "AC LineBoil",
+    REGS_Category = "AC",
+    REGS_ToolTip = "AC LineBoil (hold-quantized line boil (A1))",
+    REG_Icon = "",
+    REG_NoTile = true,
+    REG_NoToolMenu = false,
+})
+
+function Create()
+    self:AddInput("Input", "Input", {
+        LINK_Main = edef("Input"),
+        INP_ID = "Input",
+        LINKID_DataType = "Image",
+        LINK_Max = 1,
+    })
+    self:AddInput("Amplitude", "Amplitude", {
+        LINK_Main = 1, INP_ID = "Amplitude", INPN_Default = 2.0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 50.0,
+        INP_Integer = false, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("Frequency", "Frequency", {
+        LINK_Main = 1, INP_ID = "Frequency", INPN_Default = 12.0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.5, INP_MaxScale = 100.0,
+        INP_Integer = false, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("HoldFrames", "Hold Frames", {
+        LINK_Main = 1, INP_ID = "HoldFrames", INPN_Default = 3,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 1, INP_MaxScale = 24,
+        INP_Integer = true, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("Frame", "Frame", {
+        LINK_Main = 1, INP_ID = "Frame", INPN_Default = 0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0, INP_MaxScale = 99999,
+        INP_Integer = true, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("Seed", "Seed", {
+        LINK_Main = 1, INP_ID = "Seed", INPN_Default = 1,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0, INP_MaxScale = 99999,
+        INP_Integer = true, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("LineMaskProtect", "Line Mask Protect", {
+        LINK_Main = 1, INP_ID = "LineMaskProtect", INPN_Default = 0,
+        INPID_InputControl = "CheckboxControl",
+        INP_Integer = true, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddOutput("Output", "Output", {
+        LINK_Main = 1,
+        INP_ID = "Output",
+        LINKID_DataType = "Image",
+    })
+end
+
+local DCTLKernel = [==[
+
+float hash12(float2 p, float s)
+{
+    float3 p3 = fract(float3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33 + s);
+    return fract((p3.x + p3.y) * p3.z);
+}
+float vnoise(float2 p, float seed, float q)
+{
+    float2 i = floor(p); float2 f = p - i;
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash12(i, seed * 0.173 + q * 0.913) * 2.0 - 1.0;
+    float b = hash12(i + float2(1.0, 0.0), seed * 0.173 + q * 0.913) * 2.0 - 1.0;
+    float c = hash12(i + float2(0.0, 1.0), seed * 0.173 + q * 0.913) * 2.0 - 1.0;
+    float d = hash12(i + float2(1.0, 1.0), seed * 0.173 + q * 0.913) * 2.0 - 1.0;
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+void sanitize_out(inout float4 o)
+{
+    if (!isfinite(o.x)) o.x = 0.0;
+    if (!isfinite(o.y)) o.y = 0.0;
+    if (!isfinite(o.z)) o.z = 0.0;
+    if (!isfinite(o.w)) o.w = 0.0;
+    o.w = clamp(o.w, 0.0, 1.0);
+    if (o.w <= 0.0) o = (float4)(0.0, 0.0, 0.0, 0.0);
+}
+
+
+__KERNEL__ void line_boil(__IMAGE__ fg, sampler_t sampler, float amplitude, float frequency, float holdFrames, float frame, float seed, float protect, out __IMAGE__ dst)
+{
+    float hold = max(holdFrames, 1.0);
+    float q = floor(max(frame, 0.0) / hold);
+    float cell = max(frequency, 1.0);
+    float4 center = read_imagef(fg, sampler, coords);
+    float weight = 1.0;
+    if (protect > 0.5) {
+        float a = clamp(center.w, 0.0, 1.0);
+        float luma = 0.0;
+        if (a > 0.000001) { float3 st = center.xyz / a; luma = 0.2126 * st.x + 0.7152 * st.y + 0.0722 * st.z; }
+        weight = (luma < 0.25) ? 1.0 : 0.12;
+        if (a <= 0.0) weight = 0.0;
+    }
+    float n1 = vnoise(coords / cell, seed, q);
+    float n2 = vnoise(coords / cell + 37.0, seed, q);
+    float2 disp = float2(n1, n2) * amplitude * weight;
+    float4 outpx = read_imagef(fg, sampler, coords + disp);
+    sanitize_out(outpx);
+    write_imagef(dst, coords, outpx);
+}
+
+]==]
+
+function Process(req)
+    local img = self.Input:GetValue(req)
+    if not img then return end
+    local function num(id, def)
+        local v = self[id]:GetValue(req)
+        if v == nil then return def end
+        return v
+    end
+    local amplitude = num("Amplitude", 2.0)
+    local frequency = num("Frequency", 12.0)
+    local holdFrames = math.floor(num("HoldFrames", 3))
+    local frame = num("Frame", 0)
+    local seed = num("Seed", 1)
+    local protect = math.floor(num("LineMaskProtect", 0))
+    local ok, node = pcall(function()
+        return DVIPComputeNode({Name = "ACLineBoilDCTL", Kernel = DCTLKernel})
+    end)
+    if ok and node then
+        local outimg = node:Process(req, img, amplitude, frequency, holdFrames, frame, seed, protect)
+        if outimg then
+            self.Output:Set(req, outimg)
+            return
+        end
+    end
+    -- CPU fallback: pass foreground through unchanged (premultiplied-safe).
+    self.Output:Set(req, img)
+end

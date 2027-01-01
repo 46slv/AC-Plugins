@@ -1,0 +1,40 @@
+--- src/ac_smoother_ofx.cpp
++++ src/ac_smoother_ofx.cpp
+@@ -13,8 +13,8 @@
+ #include <string>
+ #include <vector>
+ 
+-#define kPluginName "AC Smoother"
+-#define kPluginGrouping "AC"
++#define kPluginName "AC Cel Boundary Smoother"
++#define kPluginGrouping "AC - Cel Preparation"
+ #define kPluginDescription "AC Smoother: mask-guided cel boundary smoother (Staircase AA + Boundary Soften) for DaVinci Resolve."
+ #define kPluginIdentifier "com.46slv.ac.smoother"
+ #define kPluginVersionMajor 1
+@@ -450,7 +450,7 @@
+     et->setParent(*gSmooth); page->addChild(*et);
+ 
+     OFX::DoubleParamDescriptor* cp = desc.defineDoubleParam("cornerPreserve");
+-    cp->setLabel("Corner Preserve"); cp->setDefault(0.75); cp->setRange(0.0, 1.0);
++    cp->setLabel("Preserve Sharp Corners"); cp->setDefault(0.75); cp->setRange(0.0, 1.0);
+     cp->setParent(*gSmooth); page->addChild(*cp);
+ 
+     OFX::BooleanParamDescriptor* aa = desc.defineBooleanParam("alphaAware");
+@@ -458,7 +458,7 @@
+     aa->setParent(*gSmooth); page->addChild(*aa);
+ 
+     OFX::DoubleParamDescriptor* sr = desc.defineDoubleParam("softenRadius");
+-    sr->setLabel("Soften Radius"); sr->setDefault(2.0); sr->setRange(0.5, 16.0);
++    sr->setLabel("Boundary Soften Radius (px)"); sr->setDefault(2.0); sr->setRange(0.5, 16.0);
+     sr->setParent(*gBound); page->addChild(*sr);
+ 
+     OFX::IntParamDescriptor* srange = desc.defineIntParam("searchRange");
+@@ -488,7 +488,7 @@
+     pdl->setParent(*gMask); page->addChild(*pdl);
+ 
+     OFX::DoubleParamDescriptor* lt = desc.defineDoubleParam("lineThreshold");
+-    lt->setLabel("Line Threshold"); lt->setDefault(0.12); lt->setRange(0.0, 0.5); lt->setDisplayRange(0.0, 0.4);
++    lt->setLabel("Dark Line Threshold"); lt->setDefault(0.12); lt->setRange(0.0, 0.5); lt->setDisplayRange(0.0, 0.4);
+     lt->setParent(*gMask); page->addChild(*lt);
+ }
+ 

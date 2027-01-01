@@ -1,0 +1,22 @@
+--- ofx/p2_utils/line_alpha_tools_ofx.cpp
++++ ofx/p2_utils/line_alpha_tools_ofx.cpp
+@@ -20,8 +20,8 @@
+ namespace {
+ 
+ const char* kPluginId = "com.46slv.ac.linealphatools";
+-const char* kPluginLabel = "AC LineAlphaTools";
+-const char* kPluginGroup = "AC";
++const char* kPluginLabel = "AC Line Alpha Tools";
++const char* kPluginGroup = "AC - Matte & Channels";
+ const char* kCudaKey = "linealphatools_v1";
+ 
+ // Kernels mirror render_line_alpha_tools after the OFX premul read:
+@@ -496,7 +496,7 @@
+ 
+         {
+             OFX::ChoiceParamDescriptor* tm = desc.defineChoiceParam("toolMode"); tm->setLabel("Tool Mode"); tm->setScriptName("toolMode");
+-            tm->appendOption("LineExtraction"); tm->appendOption("WhiteKeying_LineMatte"); tm->appendOption("Thin"); tm->appendOption("AlphaFill"); tm->appendOption("PremultiplyColor");
++            tm->appendOption("Extract Lines"); tm->appendOption("White Key (Line Matte)"); tm->appendOption("Thin Lines"); tm->appendOption("Alpha Fill"); tm->appendOption("Premultiply Color");
+             tm->setDefault(0); tm->setEnabled(true);
+         }
+         auto defineDouble = [&](const char* n, const char* lbl, double def, double lo, double hi) {

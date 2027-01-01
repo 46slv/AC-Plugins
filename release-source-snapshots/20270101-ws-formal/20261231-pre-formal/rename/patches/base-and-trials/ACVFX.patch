@@ -1,0 +1,28 @@
+--- ofx/p3_vfx_filters/vfx_ofx.cpp
++++ ofx/p3_vfx_filters/vfx_ofx.cpp
+@@ -20,8 +20,8 @@
+ namespace {
+ 
+ const char* kPluginId = "com.46slv.ac.vfx";
+-const char* kPluginLabel = "AC VFX";
+-const char* kPluginGroup = "AC";
++const char* kPluginLabel = "AC Graphic VFX";
++const char* kPluginGroup = "AC - Motion & FX";
+ const char* kCudaKey = "vfx_v1";
+ 
+ // Kernels mirror render_vfx after the OFX premul read: exact 32-bit hash,
+@@ -717,12 +717,12 @@
+         };
+         {
+             OFX::ChoiceParamDescriptor* m = desc.defineChoiceParam("vfxMode"); m->setLabel("VFX Mode"); m->setScriptName("vfxMode");
+-            m->appendOption("Sputtering"); m->appendOption("Star"); m->appendOption("Lightning"); m->appendOption("MuzzleFlash");
++            m->appendOption("Sputtering"); m->appendOption("Star"); m->appendOption("Lightning"); m->appendOption("Muzzle Flash");
+             m->setDefault(0); m->setEnabled(true);
+         }
+         defineDouble("centerX", "Center X", 0.5, 0.0, 1.0);
+         defineDouble("centerY", "Center Y", 0.5, 0.0, 1.0);
+-        defineDouble("radius", "Radius", 0.25, 0.01, 1.0);
++        defineDouble("radius", "Effect Radius (short-side ratio)", 0.25, 0.01, 1.0);
+         defineDouble("density", "Density", 1.0, 0.1, 5.0);
+         defineDouble("intensity", "Intensity", 1.0, 0.0, 5.0);
+         {

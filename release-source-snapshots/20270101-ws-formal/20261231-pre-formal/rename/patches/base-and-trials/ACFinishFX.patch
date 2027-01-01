@@ -1,0 +1,35 @@
+--- ofx/p3_finish_motion/finish_fx_ofx.cpp
++++ ofx/p3_finish_motion/finish_fx_ofx.cpp
+@@ -21,8 +21,8 @@
+ namespace {
+ 
+ const char* kPluginId = "com.46slv.ac.finishfx";
+-const char* kPluginLabel = "AC FinishFX";
+-const char* kPluginGroup = "AC";
++const char* kPluginLabel = "AC Finish FX";
++const char* kPluginGroup = "AC - Motion & FX";
+ const char* kCudaKey = "finishfx_v1";
+ 
+ // Host copy of the core hash (bit-identical; second mix shift is >>15).
+@@ -485,16 +485,16 @@
+         };
+         {
+             OFX::ChoiceParamDescriptor* m = desc.defineChoiceParam("fxMode"); m->setLabel("FX Mode"); m->setScriptName("fxMode");
+-            m->appendOption("CameraShake"); m->appendOption("RGBShifter"); m->appendOption("Chroma"); m->appendOption("Grain"); m->appendOption("SimplexNoise");
++            m->appendOption("Camera Shake"); m->appendOption("RGB Shift"); m->appendOption("Chroma"); m->appendOption("Grain"); m->appendOption("Simplex Noise");
+             m->setDefault(0); m->setEnabled(true);
+         }
+         defineDouble("amplitude", "Amplitude", 4.0, 0.0, 100.0);
+-        defineDouble("shiftX", "Shift X", 3.0, -100.0, 100.0);
+-        defineDouble("shiftY", "Shift Y", 0.0, -100.0, 100.0);
+-        defineDouble("amount", "Amount", 0.15, 0.0, 1.0);
++        defineDouble("shiftX", "Shift X (px)", 3.0, -100.0, 100.0);
++        defineDouble("shiftY", "Shift Y (px)", 0.0, -100.0, 100.0);
++        defineDouble("amount", "Effect Amount", 0.15, 0.0, 1.0);
+         defineDouble("scale", "Scale", 16.0, 1.0, 200.0);
+         defineInt("seed", "Seed", 1, 0, 99999);
+-        defineInt("frame", "Frame", 0, 0, 99999);
++        defineInt("frame", "Frame Index", 0, 0, 99999);
+     }
+     OFX::ImageEffect* createInstance(OfxImageEffectHandle handle, OFX::ContextEnum) override { return new Effect(handle); }
+ };

@@ -1,0 +1,28 @@
+--- ofx/outline_emboss/outline_ofx.cpp
++++ ofx/outline_emboss/outline_ofx.cpp
+@@ -22,7 +22,7 @@
+ 
+ const char* kPluginId = "com.46slv.ac.outline";
+ const char* kPluginLabel = "AC Outline";
+-const char* kPluginGroup = "AC";
++const char* kPluginGroup = "AC - Cel Shading";
+ const char* kCudaKey = "outline_v1";
+ 
+ // Kernels mirror render_outline after the OFX premul read: alpha plane,
+@@ -495,14 +495,14 @@
+         dstClip->setOptional(false);
+ 
+         OFX::IntParamDescriptor* thick = desc.defineIntParam("thickness");
+-        thick->setLabel("Thickness"); thick->setScriptName("thickness"); thick->setDefault(2);
++        thick->setLabel("Thickness (px)"); thick->setScriptName("thickness"); thick->setDefault(2);
+         thick->setRange(0, 64); thick->setDisplayRange(0, 64); thick->setEnabled(true);
+         OFX::ChoiceParamDescriptor* pos = desc.defineChoiceParam("position");
+         pos->setLabel("Position"); pos->setScriptName("position");
+         pos->appendOption("Outer"); pos->appendOption("Inner"); pos->appendOption("Center");
+         pos->setDefault(0); pos->setEnabled(true);
+         OFX::DoubleParamDescriptor* soft = desc.defineDoubleParam("softness");
+-        soft->setLabel("Softness"); soft->setScriptName("softness"); soft->setDefault(0.0);
++        soft->setLabel("Edge Softness (px)"); soft->setScriptName("softness"); soft->setDefault(0.0);
+         soft->setRange(0.0, 32.0); soft->setDisplayRange(0.0, 32.0);
+         soft->setDoubleType(OFX::eDoubleTypeScale); soft->setEnabled(true);
+         OFX::RGBParamDescriptor* col = desc.defineRGBParam("outlineColor");

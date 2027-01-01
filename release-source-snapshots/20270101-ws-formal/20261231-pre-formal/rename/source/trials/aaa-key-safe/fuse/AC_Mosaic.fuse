@@ -1,0 +1,95 @@
+-- AC Mosaic Fuse (DCTL, P3-19)
+-- Category: AC. Block-average mosaic (premultiplied average).
+-- Uses CT_Tool (required in DaVinci Resolve Fusion).
+
+FuRegisterClass("AC_Mosaic", CT_Tool, {
+    REGS_Name = "AC Mosaic",
+    REGS_Category = "AC",
+    REGS_ToolTip = "AC Mosaic (block average)",
+    REG_Icon = "",
+    REG_NoTile = true,
+    REG_NoToolMenu = false,
+})
+
+function Create()
+    self:AddInput("Input", "Input", {
+        LINK_Main = edef("Input"),
+        INP_ID = "Input",
+        LINKID_DataType = "Image",
+        LINK_Max = 1,
+    })
+    self:AddInput("BlockSize", "Block Size (px)", {
+        LINK_Main = 1, INP_ID = "BlockSize", INPN_Default = 8,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 1.0, INP_MaxScale = 128.0, INP_Integer = true, INP_Scaled = false,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddInput("Opacity", "Opacity", {
+        LINK_Main = 1, INP_ID = "Opacity", INPN_Default = 1.0,
+        INPID_InputControl = "SliderControl",
+        INP_MinScale = 0.0, INP_MaxScale = 1.0, INP_Integer = false, INP_Scaled = true,
+        ICS_ControlPage = "Controls",
+    })
+    self:AddOutput("Output", "Output", {
+        LINK_Main = 1,
+        INP_ID = "Output",
+        LINKID_DataType = "Image",
+    })
+end
+
+local DCTLKernel = [==[
+// Mosaic DCTL kernel (AC): sample a 4x4 grid inside the
+// pixel's block and average; premultiplied RGBA average.
+__KERNEL__ void mosaic(__IMAGE__ fg, sampler_t sampler, int blockSize, float opacity, out __IMAGE__ dst)
+{
+    float4 f = read_imagef(fg, sampler, coords);
+    float bs = clamp((float)blockSize, 1.0, 128.0);
+    float bx = floor(coords.x / bs) * bs + bs * 0.5;
+    float by = floor(coords.y / bs) * bs + bs * 0.5;
+    float4 acc = (float4)(0.0, 0.0, 0.0, 0.0);
+    float wsum = 0.0;
+    for (int j = 0; j < 4; j++) {
+        for (int i = 0; i < 4; i++) {
+            float ox = ((float)i / 3.0 - 0.5) * max(bs - 1.0, 0.0);
+            float oy = ((float)j / 3.0 - 0.5) * max(bs - 1.0, 0.0);
+            float4 p = read_imagef(fg, sampler, (float2)(bx + ox, by + oy));
+            acc += clamp(p, 0.0, 1.0);
+            wsum += 1.0;
+        }
+    }
+    float4 avg = acc / max(wsum, 1.0);
+    float op = clamp(opacity, 0.0, 1.0);
+    float4 outpx = f * (1.0 - op) + avg * op;
+    if (!isfinite(outpx.x)) outpx.x = 0.0;
+    if (!isfinite(outpx.y)) outpx.y = 0.0;
+    if (!isfinite(outpx.z)) outpx.z = 0.0;
+    if (!isfinite(outpx.w)) outpx.w = 0.0;
+    outpx.w = clamp(outpx.w, 0.0, 1.0);
+    if (outpx.w <= 0.0) { outpx.xyz = 0.0; outpx.w = 0.0; }
+    write_imagef(dst, coords, outpx);
+}
+]==]
+
+function Process(req)
+    local img = self.Input:GetValue(req)
+    if not img then return end
+    local function num(id, def)
+        local v = self[id]:GetValue(req)
+        if v == nil then return def end
+        return v
+    end
+    local blockSize = math.floor(num("BlockSize", 8))
+    local opacity = num("Opacity", 1.0)
+    local ok, node = pcall(function()
+        return DVIPComputeNode({Name = "ACMosaicDCTL", Kernel = DCTLKernel})
+    end)
+    if ok and node then
+        local outimg = node:Process(req, img, blockSize, opacity)
+        if outimg then
+            self.Output:Set(req, outimg)
+            return
+        end
+    end
+    -- CPU fallback: pass foreground through unchanged (premultiplied-safe).
+    self.Output:Set(req, img)
+end

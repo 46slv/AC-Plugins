@@ -1,0 +1,28 @@
+--- particles_ofx.cpp
++++ particles_ofx.cpp
+@@ -50,7 +50,7 @@
+ public:
+  Factory():OFX::PluginFactoryHelper<Factory>(ID,0,1){}
+  void describe(OFX::ImageEffectDescriptor&d)override{
+-  d.setLabel("AC Circle Particles");d.setPluginGrouping("AC Trials");
++  d.setLabel("AC Circle Particles (Preview)");d.setPluginGrouping("AC - Motion & FX");
+   d.setPluginDescription("Transparent white antialiased 2D circles flowing smoothly in a fixed random field. Direction 0 right, 90 up. Speed and diameter in 1080-height reference pixels. Source only provides extent, never its colors.");
+   d.addSupportedContext(OFX::eContextGenerator);d.addSupportedContext(OFX::eContextFilter);d.addSupportedContext(OFX::eContextGeneral);
+   d.addSupportedBitDepth(OFX::eBitDepthFloat);d.setSupportsTiles(true);d.setSupportsMultiResolution(true);d.setRenderThreadSafety(OFX::eRenderFullySafe);
+@@ -64,11 +64,11 @@
+   auto number=[&](const char*id,const char*label,double v,double lo,double hi,double displayLo,double displayHi,double step,const char*hint){
+    auto*p=d.defineDoubleParam(id);p->setLabel(label);p->setDefault(v);p->setRange(lo,hi);p->setDisplayRange(displayLo,displayHi);p->setIncrement(step);p->setHint(hint);
+   };
+-  number("speed","Speed",100,0,2000,0,500,1,"1080-height reference pixels per second. Zero freezes motion.");
+-  number("direction","Direction",90,-360,360,-180,180,1,"Degrees, 0 right, +90 up.");
+-  number("directionRandom","Direction Randomness",30,0,100,0,100,1,"Percent. Per-particle heading spread and continuous lateral sway.");
+-  number("size","Circle Size",14,.5,256,.5,80,.5,"Diameter in 1080-height reference pixels.");
+-  number("sizeRandom","Size Randomness",60,0,100,0,100,1,"Percent, 0 uniform; 100 from a minimum subpixel size to twice the base diameter.");
++  number("speed","Move Speed (1080h px/s)",100,0,2000,0,500,1,"1080-height reference pixels per second. Zero freezes motion.");
++  number("direction","Direction (deg)",90,-360,360,-180,180,1,"Degrees, 0 right, +90 up.");
++  number("directionRandom","Direction Randomness (%)",30,0,100,0,100,1,"Percent. Per-particle heading spread and continuous lateral sway.");
++  number("size","Circle Diameter (1080h px)",14,.5,256,.5,80,.5,"Diameter in 1080-height reference pixels.");
++  number("sizeRandom","Size Randomness (%)",60,0,100,0,100,1,"Percent, 0 uniform; 100 from a minimum subpixel size to twice the base diameter.");
+  }
+  OFX::ImageEffect* createInstance(OfxImageEffectHandle h,OFX::ContextEnum)override{return new Effect(h);}
+ };

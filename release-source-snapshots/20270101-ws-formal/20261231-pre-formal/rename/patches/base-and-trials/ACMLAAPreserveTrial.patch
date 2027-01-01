@@ -1,0 +1,11 @@
+--- src/mlaa_preserve_ofx.cpp
++++ src/mlaa_preserve_ofx.cpp
+@@ -46,7 +46,7 @@
+ class Factory final:public OFX::PluginFactoryHelper<Factory>{
+ public:Factory():OFX::PluginFactoryHelper<Factory>(ID,0,1){}
+  void describe(OFX::ImageEffectDescriptor&d)override{
+-  d.setLabel("AC MLAA Preserve (OFX Trial)");d.setPluginGrouping("AC Trials");
++  d.setLabel("AC MLAA Preserve (Preview)");d.setPluginGrouping("AC - Cel Preparation");
+   d.setPluginDescription("Existing MLAA morphology on internal opaque cel boundaries; source alpha fixed, transparent/HDR neighborhood preserved. Optional fine detail and diagnostic edges.");
+   d.addSupportedContext(OFX::eContextFilter);d.addSupportedContext(OFX::eContextGeneral);
+   d.addSupportedBitDepth(OFX::eBitDepthFloat);d.setSupportsTiles(false);d.setSupportsMultiResolution(true);d.setRenderThreadSafety(OFX::eRenderFullySafe);d.setSupportsMultipleClipDepths(false);d.setSupportsMultipleClipPARs(false);

@@ -1,0 +1,11 @@
+--- a/AC-OFX-Rename-Candidate-20261231/src-trials/region/src/ac_colorkey_ofx.cpp
++++ b/AC-OFX-Rename-Candidate-20261231/src-trials/region/src/ac_colorkey_ofx.cpp
+@@ -14,7 +14,7 @@
+ #include <string>
+ #include <vector>
+ 
+-#define kPluginName "AC Color Key Region (Preview)"
++#define kPluginName "AC Color Key Region"
+ #define kPluginGrouping "AC - Matte and Channels"
+ #define kPluginDescription "AC ColorKey: cel-accurate multi-color keyer (1-8 colors, Fill/Seam/Edge, matte refine) for DaVinci Resolve."
+ #define kPluginIdentifier "com.46slv.ac.colorkey.regiontrial"
